@@ -13,7 +13,13 @@ export const site = {
   fullName: "Agriculture, Fisheries, Livestock & Environment Consulting",
   founder: "Tonie Sedrique MILATSARA",
   city: "Antsiranana, Madagascar",
-  url: process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000",
+  url:
+    process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_ENV === "production" && process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+      : process.env.VERCEL_URL
+        ? `https://${process.env.VERCEL_URL}`
+        : "http://localhost:3000"),
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || "",
   contactPhone: process.env.NEXT_PUBLIC_CONTACT_PHONE || "",
   /** Délai de réponse annoncé (heures) : à confirmer par le propriétaire. */
