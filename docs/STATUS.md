@@ -11,12 +11,17 @@ Dernière mise à jour : Prompt A (catalogue, fiches, contact, leads, admin).
 - `pnpm test` (12 tests), `pnpm typecheck`, `pnpm lint` (0 erreur), `pnpm build` : OK. Codes HTTP vérifiés en local sur `pnpm start`.
 - CI GitHub (`ci.yml`) et workflow de migration (`db-migrate.yml`) écrits, non exécutés.
 
+## Base de données (vérifié)
+- Migration 0001 appliquée le 2026-12-08 au projet Supabase AFLEC (`zivdjhnrngvbnubowvfj`, dédié, distinct de Dukaa) et inscrite dans `supabase_migrations.schema_migrations`. Les 3 tables ont la RLS activée ; 5 politiques.
+- Test avec la clé publique : lecture de `leads` = liste vide (200), insertion refusée (RLS, 401), lecture de `services` = 6 lignes. Types générés dans `src/lib/supabase/database.types.ts`.
+- Pas encore d'administrateur dans `admins` : à ajouter après la première connexion par lien magique.
+
 ## Logo
 - Les 9 SVG officiels du fichier A sont dans `public/brand/`, extraits octet pour octet (hachages identiques aux fichiers servis). `pnpm brand:build` (sharp) génère les PNG, `src/app/icon.png`, `apple-icon.png`, `favicon.ico` et `public/brand/og.png` (1200x630, fond #F7F6F1) sans toucher aux SVG.
 - Compact clair dans l'en-tête, compact sombre dans le pied de page (fond Ink), horizontal avec slogan sur l'accueil, PNG dans l'e-mail d'accusé.
 
 ## Non fait / bloqué
-- Rien n'est en ligne : pas de dépôt GitHub poussé, pas de projet Vercel, pas de base Supabase liée.
+- Rien n'est en ligne : pas de dépôt GitHub poussé, pas de projet Vercel.
 - Le formulaire n'a pas été testé de bout en bout (pas de Supabase ni de Resend configurés).
 - Anglais à relire. Lighthouse non mesuré.
 - Panier, commande, paiement : Prompts B et C.
