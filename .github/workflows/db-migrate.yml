@@ -11,7 +11,21 @@ jobs:
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
     steps:
+      # Sans secrets GitHub, la migration automatique est ignorée (et non en échec) :
+      # les migrations sont alors appliquées à la main (voir docs/STATUS.md).
+      - id: guard
+        run: |
+          if [ -z "$SUPABASE_ACCESS_TOKEN" ] || [ -z "$SUPABASE_DB_PASSWORD" ] || [ -z "$SUPABASE_PROJECT_ID" ]; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::Secrets Supabase absents : migration automatique ignorée."
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
       - uses: actions/checkout@v4
+        if: steps.guard.outputs.run == 'true'
       - uses: supabase/setup-cli@v1
+        if: steps.guard.outputs.run == 'true'
       - run: supabase link --project-ref "$SUPABASE_PROJECT_ID"
+        if: steps.guard.outputs.run == 'true'
       - run: supabase db push
+        if: steps.guard.outputs.run == 'true'
