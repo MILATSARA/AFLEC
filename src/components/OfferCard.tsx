@@ -1,10 +1,10 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Offer } from "@/config/site";
-import { site } from "@/config/site";
-import { formatPrice } from "@/lib/format";
+import type { SiteSettings } from "@/lib/settings";
+import { Price } from "./Price";
 
-export function OfferCard({ offer, locale }: { offer: Offer; locale: string }) {
+export function OfferCard({ offer, locale, settings }: { offer: Offer; locale: string; settings: SiteSettings }) {
   const t = useTranslations();
   const key = `offers.${offer.slug}` as const;
   return (
@@ -12,9 +12,7 @@ export function OfferCard({ offer, locale }: { offer: Offer; locale: string }) {
       <h3 className="text-lg font-bold">{t(`${key}.name`)}</h3>
       <p className="mt-2 flex-1 text-sm text-muted">{t(`${key}.summary`)}</p>
       <p className="mt-4 text-sm font-semibold">
-        {site.showPrices
-          ? `${t("common.from")} ${formatPrice(offer.priceMga, locale)}${offer.monthly ? ` ${t("common.perMonth")}` : ""}`
-          : t("common.onQuote")}
+        <Price offer={offer} locale={locale} settings={settings} />
       </p>
       <p className="mt-1 text-xs text-muted">{offer.byLots ? t("common.deliveryLots") : t("common.delivery")}</p>
       <div className="mt-4 flex flex-wrap gap-2">

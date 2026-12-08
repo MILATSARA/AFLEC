@@ -6,6 +6,7 @@ import { getMessages, getTranslations, setRequestLocale } from "next-intl/server
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { routing } from "@/i18n/routing";
+import { ogLocale } from "@/lib/seo";
 import { site } from "@/config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -25,14 +26,12 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     metadataBase: new URL(site.url),
     title: { default: t("title"), template: "%s | AFLEC" },
     description: t("description"),
-    alternates: {
-      languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
-    },
     openGraph: {
       title: t("title"),
       description: t("description"),
       type: "website",
-      locale,
+      siteName: "AFLEC",
+      locale: ogLocale[locale as keyof typeof ogLocale] ?? "fr_FR",
       images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "AFLEC" }],
     },
     twitter: { card: "summary_large_image", images: ["/brand/og.png"] },
@@ -53,16 +52,34 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
   // Seuls les composants client ont besoin de messages : on n'envoie pas tout le JSON au navigateur.
   const all = await getMessages();
-  const clientMessages = { contact: all.contact, errors: all.errors };
+  const clientMessages = { contact: all.contact, errors: all.errors, newsletter: all.newsletter };
 
+  const address = { "@type": "PostalAddress", addressLocality: "Antsiranana", addressCountry: "MG" };
   const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
-    name: site.name,
-    url: site.url,
-    founder: site.founder,
-    address: { "@type": "PostalAddress", addressLocality: "Antsiranana", addressCountry: "MG" },
-    ...(site.contactEmail ? { email: site.contactEmail } : {}),
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": `${site.url}/#organization`,
+        name: site.name,
+        alternateName: site.fullName,
+        url: site.url,
+        logo: `${site.url}/brand/logo-compact-clair.png`,
+        founder: { "@type": "Person", name: site.founder },
+        address,
+        ...(site.contactEmail ? { email: site.contactEmail } : {}),
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": `${site.url}/#service`,
+        name: site.name,
+        url: `${site.url}/${locale}`,
+        inLanguage: locale,
+        areaServed: "MG",
+        address,
+        parentOrganization: { "@id": `${site.url}/#organization` },
+      },
+    ],
   };
 
   return (
@@ -77,7 +94,7 @@ export default async function LocaleLayout({
           <main id="main" className="mx-auto max-w-5xl px-4 py-10">
             {children}
           </main>
-          <Footer />
+          <Footer locale={locale} />
         </NextIntlClientProvider>
         <Analytics />
         <SpeedInsights />
