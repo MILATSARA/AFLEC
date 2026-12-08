@@ -1,0 +1,374 @@
+{
+  "meta": {
+    "title": "AFLEC: biraon'ny fanadihadiana ekonometrika sy angon-drakitra",
+    "description": "Angon-drakitra tany an-tsaha, ovaina ho fanapahan-kevitra. Diagnostika, tabilao fanaraha-maso, fanaraha-maso sy fanombanana ary fanadihadiana, atolotra ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana."
+  },
+  "nav": {
+    "home": "Fandraisana",
+    "offers": "Tolotra",
+    "method": "Fomba fiasa",
+    "sectors": "Sehatra",
+    "work": "Asa vita",
+    "resources": "Loharano",
+    "faq": "Fanontaniana mahazatra",
+    "about": "Momba anay",
+    "contact": "Fifandraisana",
+    "language": "Fiteny",
+    "menu": "Menio",
+    "main": "Fototra",
+    "skip": "Mankanesa amin'ny votoaty"
+  },
+  "common": {
+    "order": "Mandefa baiko",
+    "orderSoon": "Ho avy tsy ho ela ny fandefasana baiko an-tserasera",
+    "custom": "Mangataha tolotra manokana",
+    "seeOffers": "Jereo ny tolotra",
+    "from": "Manomboka amin'ny",
+    "perMonth": "isam-bolana",
+    "onQuote": "Araka ny tolo-bidy",
+    "delivery": "Fanatontosana: 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana",
+    "deliveryLots": "Atolotra isaky ny ampahany: ny ampahany tsirairay ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana",
+    "deliverables": "Izay horaisinao",
+    "back": "Hiverina any amin'ny tolotra",
+    "toComplete": "[ATAO FENO]",
+    "priceNote": "Vidiny fanombohana fotsiny, hamafisina ao amin'ny tolo-bidy.",
+    "approx": "eo ho eo {amount}",
+    "contactUs": "Mifandraisa aminay"
+  },
+  "home": {
+    "title": "Angon-drakitra tany an-tsaha, ovaina ho fanapahan-kevitra.",
+    "subtitle": "Ny AFLEC dia manampy ireo fikambanana handrefy ny vokatra azony: fanadihadiana ekonometrika, tabilao fanaraha-maso ary fanaraha-maso sy fanombanana.",
+    "catalogTitle": "Ny lisitry ny tolotranay",
+    "catalogIntro": "Mifidiana tolotra iray: hitanao ny vidiny, ny fotoana ary izay horaisinao.",
+    "howTitle": "Ny fomba fiasa",
+    "steps": [
+      { "title": "Diagnostika", "text": "Ianarantsika ny angon-drakitrao sy ny filànao amin'ny fanapahan-kevitra." },
+      { "title": "Fitaovana", "text": "Manamboatra ny tabilao fanaraha-maso, ny tahiry na ny fanadihadiana mifanaraka aminao izahay." },
+      { "title": "Fanarahana", "text": "Mamaritra ny angon-drakitrao indray izahay ary manao tatitra tsy tapaka." }
+    ],
+    "commitTitle": "Ny fanoloran-tenanay",
+    "commits": [
+      "Ny zavatra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana.",
+      "Ny tetikasa lehibe dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
+      "Tazonina ho tsiambaratelo ny angon-drakitra."
+    ],
+    "domainsTitle": "Sehatra iasanay",
+    "domains": ["Fambolena", "Jono", "Fiompiana", "Tontolo iainana", "Sehatra hafa rehetra manana angon-drakitra"],
+    "moreTitle": "Hianatra bebe kokoa",
+    "more": {
+      "method": "Ny fomba fiasanay",
+      "sectors": "Ny sehatra arahinay",
+      "faq": "Fanontaniana mahazatra"
+    }
+  },
+  "offers": {
+    "title": "Tolotra",
+    "intro": "Tolotra enina, fotoana mazava.",
+    "diagnostic": {
+      "name": "Diagnostika angon-drakitra",
+      "summary": "Tolotra fidirana: fanamarinana ny angon-drakitrao sy drafitra fiasa.",
+      "deliverables": ["Fanamarinana ny angon-drakitra efa misy", "Famantarana mazava 5 hatramin'ny 10", "Drafitra fiasa"]
+    },
+    "tableau-de-bord": {
+      "name": "Tabilao fanaraha-maso",
+      "summary": "Tabilao fanaraha-maso Power BI na Excel hanaraha-maso ny famantaranao.",
+      "deliverables": ["Tabilao fanaraha-maso Power BI na Excel", "Fampifandraisana amin'ny angon-drakitrao", "Fampiofanana hampiasa azy"]
+    },
+    "pack-meal": {
+      "name": "Pack MEAL",
+      "summary": "Rafitra fanaraha-maso sy fanombanana feno, atolotra isaky ny ampahany.",
+      "deliverables": ["Fanangonana angon-drakitra amin'ny Kobo", "Tahiry angon-drakitra", "Tabilao fanaraha-maso", "Fampiofanana ny ekipa"]
+    },
+    "etude": {
+      "name": "Fanadihadiana ekonometrika na fanotaniana",
+      "summary": "Fanadihadiana henjana hanazava fanapahan-kevitra, atolotra isaky ny ampahany.",
+      "deliverables": ["Famolavolana ny fomba", "Famakafakana ekonometrika", "Tatitra momba ny vokatra"]
+    },
+    "site-impact": {
+      "name": "Tranokala na pejy fanehoana vokatra",
+      "summary": "Fanampiana ny tabilao fanaraha-maso na ny pack MEAL: aseho an-tserasera ny vokatrao.",
+      "deliverables": ["Tranokala na pejy fanehoana vokatra", "Fametrahana an-tserasera"]
+    },
+    "abonnement": {
+      "name": "Famandrihana AFLEC Fanarahana",
+      "summary": "Fanavaozana isam-bolana ny angon-drakitra sy tatitra isam-bolana.",
+      "deliverables": ["Fanavaozana isam-bolana ny angon-drakitra", "Tatitra isam-bolana"]
+    }
+  },
+  "method": {
+    "title": "Ny fomba fiasanay",
+    "intro": "Manomboka amin'ny fanapahan-kevitra tsy maintsy raisinao izahay, avy eo manamboatra ny fitaovana tsotra indrindra mahavita izany.",
+    "steps": [
+      { "title": "Famaritana", "text": "Mamaritra miaraka aminao izahay ny fanapahan-kevitra hazavaina sy ny famantarana ilaina." },
+      { "title": "Angon-drakitra", "text": "Mandinika, manadio ary manamboatra ny angon-drakitrao izahay, na mamolavola ny fanangonana azy." },
+      { "title": "Famakafakana sy fitaovana", "text": "Manao ny famakafakana izahay ary manamboatra ny tabilao fanaraha-maso, ny tahiry na ny tatitra." },
+      { "title": "Fanatontosana sy fanarahana", "text": "Manatanteraka ao anatin'ny fotoana nambara izahay ary afaka manaraka mandritra ny fotoana lava." }
+    ],
+    "deliveryTitle": "Fotoana mazava",
+    "deliveryText": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana. Ny tetikasa lehibe kokoa dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
+    "cta": "Jereo ny tolotra"
+  },
+  "sectors": {
+    "title": "Sehatra",
+    "intro": "Miasa amin'ny angon-drakitra momba ny fambolena, ny jono, ny fiompiana ary ny tontolo iainana ny AFLEC.",
+    "agriculture": {
+      "name": "Fambolena",
+      "text": "Angon-drakitra momba ny tanimbary sy ny tany, ny taom-pambolena ary ny fanotaniana ireo mpamokatra."
+    },
+    "peche": {
+      "name": "Jono",
+      "text": "Angon-drakitra momba ny jono azo, ny ezaka amin'ny jono, ny fampidinana vokatra ary ny rojom-barotra."
+    },
+    "elevage": {
+      "name": "Fiompiana",
+      "text": "Angon-drakitra momba ny biby fiompy, ny fahasalaman'ny biby, ny famokarana ary ny rojom-barotra fiompiana."
+    },
+    "environnement": {
+      "name": "Tontolo iainana",
+      "text": "Angon-drakitra momba ny toetrandro, ny harena voajanahary ary ny famantarana momba ny tontolo iainana."
+    },
+    "autre": {
+      "name": "Sehatra hafa",
+      "text": "Ny fikambanana rehetra manana angon-drakitra ary tsy maintsy mandray fanapahan-kevitra dia afaka mangataka torohevitra aminay."
+    },
+    "cta": "Lazao anay ny sehatrao"
+  },
+  "work": {
+    "title": "Asa vita",
+    "banner": "Tetikasa fanehoana",
+    "intro": "Tranga telo fanehoana milaza fomba iray ankapobeny. Tsy misy mpanjifa tena izy ao, ary tsy misy isa tena izy ao.",
+    "problem": "Olana",
+    "method": "Fomba",
+    "result": "Vokatra tadiavina",
+    "tool": "Fitaovana atolotra",
+    "cases": {
+      "meal": {
+        "title": "Sehatra fanaraha-maso sy fanombanana (MEAL)",
+        "problem": "Mamory angon-drakitra miely tany an-tsaha ny fikambanana iray ary tsy afaka manaraka ny famantarana ataony.",
+        "method": "Taratasy fanontaniana fanangonana, tahiry afovoany, fanamarinana ny kalitaon'ny angon-drakitra, famantarana faritana miaraka amin'ny ekipa.",
+        "result": "Famantarana vaovao mandrakariva, hita amin'ny toerana iray.",
+        "tool": "Tahiry angon-drakitra sy tabilao fanaraha-maso."
+      },
+      "climat": {
+        "title": "Sehatra angon-drakitra momba ny toetrandro amin'ny faritra maro",
+        "problem": "Sarotra ampitahaina ny andiany angon-drakitra momba ny toetrandro avy amin'ny faritra maro.",
+        "method": "Fampifanarahana ny loharano, fanangonana isaky ny faritra, fampisehoana fampitahana.",
+        "result": "Fijerena mampitaha ny faritra mba hanampy ny fandaharana.",
+        "tool": "Sehatra fijerena sy fakana angon-drakitra."
+      },
+      "anomalies": {
+        "title": "Fahitana ny tsy fahamarinan'ny toetrandro",
+        "problem": "Mitaky asa tanana be ny fitadiavana ny fiovana tsy mahazatra ao amin'ny andiany angon-drakitra momba ny toetrandro.",
+        "method": "Famaritana fototra ara-tantara, fomba statistika hitadiavana ny fiovana, fanamarinana miaraka amin'ny manam-pahaizana.",
+        "result": "Lisitry ny fampitandremana laharana aloha hodinihina.",
+        "tool": "Môdily famakafakana sy tatitra momba ny fahitana."
+      }
+    }
+  },
+  "about": {
+    "title": "Momba anay",
+    "founderTitle": "Ny mpanorina",
+    "founderText": "Tonie Sedrique MILATSARA, mpahay toe-karena sy statistika, mahazo Master 2 roa amin'ny Ekonometrika sy Statistika ary amin'ny Agroekolojia.",
+    "photo": "Hisy sary tsy ho ela",
+    "methodTitle": "Fomba fiasa",
+    "method": "Manomboka amin'ny fanapahan-kevitra tsy maintsy raisinao izahay, mitady ny angon-drakitra manazava izany, manamboatra ny fitaovana tsotra indrindra mahavita izany, ary manatanteraka ao anatin'ny fotoana fohy sy mazava.",
+    "valuesTitle": "Soatoavina",
+    "values": ["Fahamarinan'ny statistika", "Fahitsiana amin'izay azo ambara avy amin'ny angon-drakitra", "Tsiambaratelon'ny angon-drakitra", "Fotoana tanterahina"]
+  },
+  "faq": {
+    "title": "Fanontaniana mahazatra",
+    "intro": "Ireto valiny ireto dia mamerina ny fitsipika fototry ny tolotranay.",
+    "items": [
+      {
+        "q": "Impiry andro ny fotoana fanatontosana?",
+        "a": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana."
+      },
+      {
+        "q": "Ahoana raha lehibe loatra ny tetikasako ho an'ny 5 andro?",
+        "a": "Zaraina ho ampahany izy. Ny ampahany tsirairay dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana, tsy mihoatra."
+      },
+      {
+        "q": "Mari-bidy farany ve ny vidiny aseho?",
+        "a": "Vidiny fanombohana fotsiny ireny. Hamafisina ao amin'ny tolo-bidy alefanay aminao izy ireny."
+      },
+      {
+        "q": "Afaka mangataka tetikasa tsy ao amin'ny lisitra ve aho?",
+        "a": "Eny. Lazao ao amin'ny taratasy fifandraisana ny filànao: hamaly anao amin'ny tolo-bidy manokana izahay."
+      },
+      {
+        "q": "Inona avy ny sehatra iasanareo?",
+        "a": "Fambolena, jono, fiompiana, tontolo iainana ary sehatra hafa rehetra manana angon-drakitra."
+      },
+      {
+        "q": "Amin'ny fiteny inona no afaka manoratra aminareo?",
+        "a": "Ny tranokala dia misy amin'ny teny frantsay, anglisy ary malagasy. Lazao ao amin'ny hafatrao ny fiteny fiasanao."
+      },
+      {
+        "q": "Ahoana no fiarovana ny angon-drakitro?",
+        "a": "Tazonina ho tsiambaratelo izy ary ampiasaina fotsiny hamaliana ny fangatahanao. Ao amin'ny politikam-pitsinjovana ny antsipiriany."
+      }
+    ],
+    "moreTitle": "Fanontaniana hafa?",
+    "more": "Soraty any aminay avy amin'ny pejin'ny fifandraisana."
+  },
+  "contact": {
+    "title": "Mangataha diagnostika ny angon-drakitrao",
+    "intro": "Faritao ny filànao, na angataho ny tolotra manokana. Hamaly anao afaka ora {hours} izahay (hamafisina).",
+    "fullName": "Anarana feno",
+    "organisation": "Fikambanana",
+    "email": "Mailaka",
+    "phone": "Telefaona na WhatsApp",
+    "sector": "Sehatra",
+    "service": "Filàna",
+    "message": "Hafatra",
+    "consent": "Manaiky aho fa hampiasaina ny angon-drakitro hamaliana ny fangatahako, araka ny politikam-pitsinjovana.",
+    "privacyLink": "Politikam-pitsinjovana",
+    "submit": "Alefaso ny fangatahako",
+    "sending": "Eo am-pandefasana…",
+    "successTitle": "Voaray ny fangatahana",
+    "successText": "Misaotra. Voasoratra ny fangatahanao; hahazo taratasy fanamarinana ianao.",
+    "optional": "tsy voatery",
+    "sectors": {
+      "agriculture": "Fambolena",
+      "peche": "Jono",
+      "elevage": "Fiompiana",
+      "environnement": "Tontolo iainana",
+      "autre": "Hafa"
+    },
+    "services": {
+      "diagnostic": "Diagnostika angon-drakitra",
+      "tableau_de_bord": "Tabilao fanaraha-maso",
+      "meal": "Pack MEAL",
+      "etude": "Fanadihadiana na fanotaniana",
+      "site": "Tranokala na pejy fanehoana vokatra",
+      "abonnement": "Famandrihana AFLEC Fanarahana",
+      "autre": "Hafa (manokana)"
+    },
+    "errors": {
+      "fullName": "Soraty ny anaranao.",
+      "email": "Soraty mailaka marina.",
+      "message": "Tsy maintsy eo anelanelan'ny litera 20 sy 2000 ny hafatra.",
+      "consent": "Takiana ny fanekena.",
+      "rate": "Be loatra ny fangatahana. Andramo indray any aoriana.",
+      "generic": "Nisy fahadisoana. Voatahiry ny fampahalalana nosoratanao, andramo indray."
+    }
+  },
+  "legal": {
+    "mentionsTitle": "Fampahalalana ara-dalàna",
+    "mentionsIntro": "Fampahalalana ara-dalàna momba ny mpandraharaha tsirairay. Tsy maintsy fenoina ireo faritra [ATAO FENO] alohan'ny hanombohana.",
+    "owner": "Mpandraharaha tsirairay",
+    "nif": "NIF",
+    "stat": "STAT",
+    "address": "Adiresy",
+    "host": "Mpampiantrano",
+    "privacyTitle": "Politikam-pitsinjovana",
+    "privacySections": [
+      {
+        "title": "Tompon'andraikitra amin'ny fikarakarana",
+        "text": "AFLEC, orinasa tsirairay, [ATAO FENO]."
+      },
+      {
+        "title": "Rafitra ara-dalàna",
+        "text": "Ity politika ity dia mifototra amin'ny fitsipiky ny lalàna malagasy laharana 2014-038 momba ny fiarovana ny angon-drakitra manokana ary, ho an'ny mpanjifa ao amin'ny Vondrona Eoropeana, ny RGPD: tanjona voafaritra, fampihenana ny angon-drakitra, fotoana voafetra, ary zo hijery, hanitsy ary hamafa."
+      },
+      {
+        "title": "Angon-drakitra angonina sy tanjony",
+        "text": "Ny angon-drakitra soratana ao amin'ny taratasy fifandraisana dia ampiasaina hamaliana ny fangatahanao ihany. Tahiry voasoratra amin'ny kaody ny adiresy IP no tazonina mba hampihenana ny fanararaotana; tsy tahirizina mazava ny adiresy IP."
+      },
+      {
+        "title": "Taratasy fanairana",
+        "text": "Raha misoratra anarana ianao, tazonin'izahay ny mailakao sy ny fitenynao. Tsy manan-kery ny fisoratana anarana raha tsy ekenao amin'ny mailaka (fanekena indroa). Misy rohy hijanonana tsy handray ao amin'ny mailaka rehetra alefa."
+      },
+      {
+        "title": "Mpamatsy teknika",
+        "text": "Ny tranokala dia ampiantranoin'i Vercel, tahirizina any amin'i Supabase ny angon-drakitra ary alefan'i Resend ny mailaka. [ATAO FENO: firenena itahirizana ny angon-drakitra]"
+      },
+      {
+        "title": "Fotoana itahirizana",
+        "text": "[ATAO FENO]"
+      },
+      {
+        "title": "Ny zonao",
+        "text": "Afaka mangataka ny hijery, hanitsy na hamafa ny angon-drakitrao ianao amin'ny fifandraisana aminay. [ATAO FENO: adiresy fifandraisana]"
+      },
+      {
+        "title": "Frefesana ny mpitsidika",
+        "text": "Ny tranokala dia mampiasa Vercel Web Analytics sy Speed Insights, tsy misy cookie fanarahana."
+      }
+    ],
+    "draft": "Modely tsy maintsy hamarinin'ny mpahay lalàna alohan'ny hanombohana."
+  },
+  "cgv": {
+    "title": "Fepetra ankapobeny amin'ny varotra",
+    "draft": "Drafitra tsy maintsy hamarinin'ny mpahay lalàna alohan'ny varotra tena izy. Tsy voasoratra ireo ampahany [ATAO FENO].",
+    "sections": [
+      { "title": "Tanjona", "text": "[ATAO FENO: tanjon'ny fepetra sy sahan'asa]" },
+      { "title": "Tolotra sy vidiny", "text": "Vidiny fanombohana fotsiny ny vidiny aseho, hamafisina ao amin'ny tolo-bidy. [ATAO FENO: vola, hetra, faharetan'ny vidiny]" },
+      { "title": "Baiko sy fanekena", "text": "[ATAO FENO: fiforonan'ny fifanarahana, fanekena elektronika]" },
+      { "title": "Fandoavam-bola", "text": "[ATAO FENO: tombon-trosa aloha, fomba fandoavam-bola, fe-potoana]" },
+      { "title": "Fotoana fanatontosana", "text": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana; ny tetikasa lehibe dia atolotra isaky ny ampahany, samy ao anatin'io fotoana io. [ATAO FENO: fepetra mazava, fahatarana, tranga tsy azo ihodivirana]" },
+      { "title": "Andraikitry ny mpanjifa", "text": "[ATAO FENO: fanomezana ny angon-drakitra sy ny fampahalalana ilaina]" },
+      { "title": "Fananana ara-tsaina", "text": "[ATAO FENO]" },
+      { "title": "Tsiambaratelo", "text": "[ATAO FENO]" },
+      { "title": "Andraikitra", "text": "[ATAO FENO]" },
+      { "title": "Lalàna ampiharina sy fifandirana", "text": "[ATAO FENO]" }
+    ]
+  },
+  "resources": {
+    "title": "Loharano",
+    "intro": "Lahatsoratra sy naotra momba ny famakafakana angon-drakitra sy ny fanaraha-maso sy fanombanana.",
+    "empty": "Mbola tsy misy lahatsoratra navoaka.",
+    "readMore": "Vakio ny lahatsoratra",
+    "back": "Hiverina any amin'ny loharano",
+    "publishedOn": "Navoaka tamin'ny {date}",
+    "originalLang": "Mbola tsy voadika ity lahatsoratra ity: aseho amin'ny fitenin'ny tena izy ({lang}).",
+    "languages": { "fr": "frantsay", "en": "anglisy", "mg": "malagasy" },
+    "rss": "Fandefasana RSS"
+  },
+  "newsletter": {
+    "title": "Taratasy fanairana",
+    "text": "Mahazoa ny lahatsoratray vaovao. Afaka mijanona tsy handray ianao amin'ny fotoana rehetra.",
+    "email": "Ny mailakao",
+    "consent": "Manaiky aho handray ny taratasy fanairan'ny AFLEC. Hamafiko amin'ny mailaka ny fisoratako anarana.",
+    "submit": "Hisoratra anarana",
+    "sending": "Eo am-pandefasana…",
+    "sent": "Misaotra. Raha marina ity adiresy ity dia hahazo mailaka ianao hanamafisana ny fisoratanao anarana.",
+    "errors": {
+      "email": "Soraty mailaka marina.",
+      "consent": "Takiana ny fanekena.",
+      "rate": "Be loatra ny fangatahana. Andramo indray any aoriana.",
+      "generic": "Nisy fahadisoana. Andramo indray."
+    },
+    "confirm": {
+      "title": "Ekeo ny fisoratanao anarana",
+      "text": "Tsindrio ny bokotra hanamafisana ny fisoratanao anarana amin'ny taratasy fanairan'ny AFLEC.",
+      "button": "Hanamafy ny fisoratako anarana",
+      "done": "Voamafy ny fisoratana anarana. Misaotra!",
+      "invalid": "Tsy manan-kery intsony ity rohy ity na efa nampiasaina."
+    },
+    "unsubscribe": {
+      "title": "Hijanona tsy handray",
+      "text": "Tsindrio ny bokotra mba tsy handray intsony ny taratasy fanairan'ny AFLEC.",
+      "button": "Ajanony ny fandraisako",
+      "done": "Tsy handray intsony ianao. Tsy hahazo ny taratasy fanairana intsony.",
+      "invalid": "Tsy mety ity rohy hijanonana tsy handray ity."
+    }
+  },
+  "footer": {
+    "tagline": "Biraon'ny fanadihadiana ekonometrika sy angon-drakitra",
+    "legal": "Fampahalalana ara-dalàna",
+    "privacy": "Fitsinjovana",
+    "terms": "Fepetra ankapobeny amin'ny varotra",
+    "rights": "AFLEC. Voaaro ny zo rehetra.",
+    "explore": "Hamantatra",
+    "information": "Fampahalalana"
+  },
+  "errors": {
+    "notFoundTitle": "Tsy hita ny pejy",
+    "notFoundText": "Tsy misy ity pejy ity na nafindra.",
+    "serverTitle": "Nisy fahadisoana",
+    "serverText": "Andramo indray afaka fotoana fohy.",
+    "home": "Hiverina any amin'ny fandraisana",
+    "retry": "Andramo indray"
+  }
+}

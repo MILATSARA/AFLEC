@@ -6,11 +6,16 @@
   "nav": {
     "home": "Accueil",
     "offers": "Offres",
+    "method": "Méthode",
+    "sectors": "Secteurs",
     "work": "Réalisations",
+    "resources": "Ressources",
+    "faq": "FAQ",
     "about": "À propos",
     "contact": "Contact",
     "language": "Langue",
     "menu": "Menu",
+    "main": "Principal",
     "skip": "Aller au contenu"
   },
   "common": {
@@ -26,7 +31,9 @@
     "deliverables": "Ce que vous recevez",
     "back": "Retour aux offres",
     "toComplete": "[À COMPLÉTER]",
-    "priceNote": "Prix indicatifs de départ, confirmés dans la proposition."
+    "priceNote": "Prix indicatifs de départ, confirmés dans la proposition.",
+    "approx": "environ {amount}",
+    "contactUs": "Nous contacter"
   },
   "home": {
     "title": "Des données de terrain, transformées en décisions.",
@@ -46,7 +53,13 @@
       "Données traitées avec confidentialité."
     ],
     "domainsTitle": "Domaines d'intervention",
-    "domains": ["Agriculture", "Pêche", "Élevage", "Environnement", "Tout autre secteur disposant de données"]
+    "domains": ["Agriculture", "Pêche", "Élevage", "Environnement", "Tout autre secteur disposant de données"],
+    "moreTitle": "En savoir plus",
+    "more": {
+      "method": "Notre méthode de travail",
+      "sectors": "Les secteurs que nous couvrons",
+      "faq": "Questions fréquentes"
+    }
   },
   "offers": {
     "title": "Offres",
@@ -81,6 +94,44 @@
       "summary": "Mise à jour mensuelle de vos données et rapport mensuel.",
       "deliverables": ["Mise à jour mensuelle des données", "Rapport mensuel"]
     }
+  },
+  "method": {
+    "title": "Notre méthode",
+    "intro": "Nous partons de la décision que vous devez prendre, puis nous construisons l'outil le plus simple qui suffit.",
+    "steps": [
+      { "title": "Cadrage", "text": "Nous définissons avec vous la décision à éclairer et les indicateurs utiles." },
+      { "title": "Données", "text": "Nous examinons, nettoyons et structurons vos données, ou nous concevons leur collecte." },
+      { "title": "Analyse et outil", "text": "Nous menons l'analyse et construisons le tableau de bord, la base ou le rapport." },
+      { "title": "Livraison et suivi", "text": "Nous livrons dans le délai annoncé et pouvons assurer le suivi dans la durée." }
+    ],
+    "deliveryTitle": "Un délai clair",
+    "deliveryText": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat. Un projet plus large est découpé en lots, chacun livré dans ce délai.",
+    "cta": "Voir les offres"
+  },
+  "sectors": {
+    "title": "Secteurs",
+    "intro": "AFLEC travaille sur les données des secteurs liés à l'agriculture, à la pêche, à l'élevage et à l'environnement.",
+    "agriculture": {
+      "name": "Agriculture",
+      "text": "Données d'exploitations, de parcelles, de campagnes agricoles et d'enquêtes auprès des producteurs."
+    },
+    "peche": {
+      "name": "Pêche",
+      "text": "Données de captures, d'effort de pêche, de débarquements et de filières."
+    },
+    "elevage": {
+      "name": "Élevage",
+      "text": "Données de cheptels, de santé animale, de production et de filières d'élevage."
+    },
+    "environnement": {
+      "name": "Environnement",
+      "text": "Données climatiques, de ressources naturelles et d'indicateurs environnementaux."
+    },
+    "autre": {
+      "name": "Autre secteur",
+      "text": "Toute organisation qui dispose de données et doit prendre une décision peut nous consulter."
+    },
+    "cta": "Parlez-nous de votre secteur"
   },
   "work": {
     "title": "Réalisations",
@@ -123,6 +174,42 @@
     "method": "Nous partons de la décision que vous devez prendre, puis nous cherchons les données qui l'éclairent, nous construisons l'outil le plus simple qui suffit, et nous le livrons dans un délai court et clair.",
     "valuesTitle": "Valeurs",
     "values": ["Rigueur statistique", "Honnêteté sur ce que les données permettent de conclure", "Confidentialité des données", "Délais tenus"]
+  },
+  "faq": {
+    "title": "Questions fréquentes",
+    "intro": "Les réponses ci-dessous reprennent les règles de base de nos offres.",
+    "items": [
+      {
+        "q": "Quel est le délai de livraison ?",
+        "a": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat."
+      },
+      {
+        "q": "Et si mon projet est trop grand pour 5 jours ?",
+        "a": "Il est découpé en lots. Chaque lot est livré en 5 jours maximum à compter de la signature du contrat, jamais plus."
+      },
+      {
+        "q": "Les prix affichés sont-ils définitifs ?",
+        "a": "Ce sont des prix indicatifs de départ. Ils sont confirmés dans la proposition que nous vous envoyons."
+      },
+      {
+        "q": "Puis-je demander un projet hors catalogue ?",
+        "a": "Oui. Décrivez votre besoin dans le formulaire de contact : nous vous répondons avec une proposition sur mesure."
+      },
+      {
+        "q": "Dans quels secteurs intervenez-vous ?",
+        "a": "Agriculture, pêche, élevage, environnement, et tout autre secteur disposant de données."
+      },
+      {
+        "q": "Dans quelle langue puis-je vous écrire ?",
+        "a": "Le site est disponible en français, en anglais et en malagasy. Indiquez votre langue de travail dans votre message."
+      },
+      {
+        "q": "Comment mes données sont-elles protégées ?",
+        "a": "Elles sont traitées avec confidentialité et utilisées uniquement pour répondre à votre demande. Le détail figure dans la politique de confidentialité."
+      }
+    ],
+    "moreTitle": "Une autre question ?",
+    "more": "Écrivez-nous depuis la page de contact."
   },
   "contact": {
     "title": "Demander un diagnostic de vos données",
@@ -176,19 +263,105 @@
     "host": "Hébergeur",
     "privacyTitle": "Politique de confidentialité",
     "privacySections": [
-      { "title": "Responsable du traitement", "text": "AFLEC, entreprise individuelle, [À COMPLÉTER]." },
-      { "title": "Données collectées et finalité", "text": "Les données saisies dans le formulaire de contact servent uniquement à répondre à votre demande. Une empreinte chiffrée de l'adresse IP est conservée pour limiter les abus ; l'adresse IP n'est pas stockée en clair." },
-      { "title": "Durée de conservation", "text": "[À COMPLÉTER]" },
-      { "title": "Vos droits", "text": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous contactant. [À COMPLÉTER : adresse de contact]" },
-      { "title": "Mesure d'audience", "text": "Le site utilise Vercel Web Analytics et Speed Insights, sans cookie de suivi." }
+      {
+        "title": "Responsable du traitement",
+        "text": "AFLEC, entreprise individuelle, [À COMPLÉTER]."
+      },
+      {
+        "title": "Cadre juridique",
+        "text": "Cette politique s'inspire des principes de la loi malgache n° 2014-038 sur la protection des données à caractère personnel et, pour les clients situés dans l'Union européenne, du RGPD : finalité précise, minimisation des données, durée limitée, droits d'accès, de rectification et de suppression."
+      },
+      {
+        "title": "Données collectées et finalité",
+        "text": "Les données saisies dans le formulaire de contact servent uniquement à répondre à votre demande. Une empreinte chiffrée de l'adresse IP est conservée pour limiter les abus ; l'adresse IP n'est pas stockée en clair."
+      },
+      {
+        "title": "Newsletter",
+        "text": "Si vous vous abonnez, nous conservons votre adresse e-mail et votre langue. L'inscription n'est valide qu'après votre confirmation par e-mail (double consentement). Chaque envoi contient un lien de désinscription."
+      },
+      {
+        "title": "Prestataires techniques",
+        "text": "Le site est hébergé par Vercel, les données sont stockées chez Supabase et les e-mails sont envoyés par Resend. [À COMPLÉTER : pays de stockage des données]"
+      },
+      {
+        "title": "Durée de conservation",
+        "text": "[À COMPLÉTER]"
+      },
+      {
+        "title": "Vos droits",
+        "text": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous contactant. [À COMPLÉTER : adresse de contact]"
+      },
+      {
+        "title": "Mesure d'audience",
+        "text": "Le site utilise Vercel Web Analytics et Speed Insights, sans cookie de suivi."
+      }
     ],
     "draft": "Gabarit à faire valider par un juriste avant la mise en service."
+  },
+  "cgv": {
+    "title": "Conditions générales de vente",
+    "draft": "Squelette à faire valider par un juriste avant toute vente réelle. Les passages [À COMPLÉTER] ne sont pas rédigés.",
+    "sections": [
+      { "title": "Objet", "text": "[À COMPLÉTER : objet des conditions et champ d'application]" },
+      { "title": "Offres et prix", "text": "Les prix affichés sont des prix indicatifs de départ, confirmés dans la proposition. [À COMPLÉTER : devise, taxes, validité des prix]" },
+      { "title": "Commande et acceptation", "text": "[À COMPLÉTER : formation du contrat, acceptation électronique]" },
+      { "title": "Paiement", "text": "[À COMPLÉTER : acompte, moyens de paiement, échéances]" },
+      { "title": "Délais de livraison", "text": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat ; un projet large est livré par lots, chacun dans ce délai. [À COMPLÉTER : conditions précises, retards, cas de force majeure]" },
+      { "title": "Obligations du client", "text": "[À COMPLÉTER : fourniture des données et informations nécessaires]" },
+      { "title": "Propriété intellectuelle", "text": "[À COMPLÉTER]" },
+      { "title": "Confidentialité", "text": "[À COMPLÉTER]" },
+      { "title": "Responsabilité", "text": "[À COMPLÉTER]" },
+      { "title": "Droit applicable et litiges", "text": "[À COMPLÉTER]" }
+    ]
+  },
+  "resources": {
+    "title": "Ressources",
+    "intro": "Articles et notes sur l'analyse de données et le suivi-évaluation.",
+    "empty": "Aucun article publié pour le moment.",
+    "readMore": "Lire l'article",
+    "back": "Retour aux ressources",
+    "publishedOn": "Publié le {date}",
+    "originalLang": "Cet article n'est pas encore traduit : il s'affiche dans sa langue d'origine ({lang}).",
+    "languages": { "fr": "français", "en": "anglais", "mg": "malagasy" },
+    "rss": "Flux RSS"
+  },
+  "newsletter": {
+    "title": "Newsletter",
+    "text": "Recevez nos nouveaux articles. Désinscription possible à tout moment.",
+    "email": "Votre e-mail",
+    "consent": "J'accepte de recevoir la newsletter d'AFLEC. Je confirmerai mon inscription par e-mail.",
+    "submit": "S'abonner",
+    "sending": "Envoi…",
+    "sent": "Merci. Si cette adresse est valide, vous allez recevoir un e-mail pour confirmer votre inscription.",
+    "errors": {
+      "email": "Indiquez une adresse e-mail valide.",
+      "consent": "Le consentement est obligatoire.",
+      "rate": "Trop de demandes. Réessayez plus tard.",
+      "generic": "Une erreur est survenue. Réessayez."
+    },
+    "confirm": {
+      "title": "Confirmer votre inscription",
+      "text": "Cliquez sur le bouton pour confirmer votre inscription à la newsletter d'AFLEC.",
+      "button": "Confirmer mon inscription",
+      "done": "Inscription confirmée. Merci !",
+      "invalid": "Ce lien n'est plus valide ou a déjà été utilisé."
+    },
+    "unsubscribe": {
+      "title": "Se désinscrire",
+      "text": "Cliquez sur le bouton pour ne plus recevoir la newsletter d'AFLEC.",
+      "button": "Me désinscrire",
+      "done": "Vous êtes désinscrit. Vous ne recevrez plus la newsletter.",
+      "invalid": "Ce lien de désinscription n'est pas valide."
+    }
   },
   "footer": {
     "tagline": "Cabinet d'études économétriques et de données",
     "legal": "Mentions légales",
     "privacy": "Confidentialité",
-    "rights": "AFLEC. Tous droits réservés."
+    "terms": "Conditions générales de vente",
+    "rights": "AFLEC. Tous droits réservés.",
+    "explore": "Explorer",
+    "information": "Informations"
   },
   "errors": {
     "notFoundTitle": "Page introuvable",
