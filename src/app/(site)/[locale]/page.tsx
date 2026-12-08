@@ -4,6 +4,7 @@ import { use } from "react";
 import { Link } from "@/i18n/navigation";
 import { offers } from "@/config/site";
 import { OfferCard } from "@/components/OfferCard";
+import { Logo } from "@/components/Logo";
 
 export default function HomePage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);
@@ -17,7 +18,8 @@ export default function HomePage({ params }: { params: Promise<{ locale: string 
   return (
     <div className="space-y-16">
       <section>
-        <h1 className="max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">{t("title")}</h1>
+        <Logo variant="horizontalClair" height={72} priority />
+        <h1 className="mt-8 max-w-3xl text-4xl font-bold leading-tight sm:text-5xl">{t("title")}</h1>
         <p className="mt-4 max-w-2xl text-lg text-muted">{t("subtitle")}</p>
         <div className="mt-6 flex flex-wrap gap-3">
           <a href="#catalogue" className="rounded bg-ink px-5 py-3 font-semibold text-paper">

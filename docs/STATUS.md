@@ -11,10 +11,14 @@ Dernière mise à jour : Prompt A (catalogue, fiches, contact, leads, admin).
 - `pnpm test` (12 tests), `pnpm typecheck`, `pnpm lint` (0 erreur), `pnpm build` : OK. Codes HTTP vérifiés en local sur `pnpm start`.
 - CI GitHub (`ci.yml`) et workflow de migration (`db-migrate.yml`) écrits, non exécutés.
 
+## Logo
+- Les 9 SVG officiels du fichier A sont dans `public/brand/`, extraits octet pour octet (hachages identiques aux fichiers servis). `pnpm brand:build` (sharp) génère les PNG, `src/app/icon.png`, `apple-icon.png`, `favicon.ico` et `public/brand/og.png` (1200x630, fond #F7F6F1) sans toucher aux SVG.
+- Compact clair dans l'en-tête, compact sombre dans le pied de page (fond Ink), horizontal avec slogan sur l'accueil, PNG dans l'e-mail d'accusé.
+
 ## Non fait / bloqué
 - Rien n'est en ligne : pas de dépôt GitHub poussé, pas de projet Vercel, pas de base Supabase liée.
 - Le formulaire n'a pas été testé de bout en bout (pas de Supabase ni de Resend configurés).
-- Anglais à relire. Lighthouse non mesuré. Pas d'icônes ni d'image Open Graph (le pack logo n'a pas été fourni ; logo SVG de secours dans `src/components/Logo.tsx`).
+- Anglais à relire. Lighthouse non mesuré.
 - Panier, commande, paiement : Prompts B et C.
 
 ## Variables d'environnement (voir `.env.example`)

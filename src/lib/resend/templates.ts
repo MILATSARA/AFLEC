@@ -67,9 +67,14 @@ export function applicantMail(d: LeadEmailData, replyDelayHours: number, service
         "As a reminder, every deliverable is handed over within 5 days of contract signature.",
         "AFLEC, econometrics and data consulting",
       ];
+  // Logo en PNG hébergé sur le site (pas de SVG dans les e-mails).
+  const base = (process.env.NEXT_PUBLIC_SITE_URL || "").replace(/\/$/, "");
+  const logo = base
+    ? `<p><img src="${base}/brand/logo-compact-clair.png" width="160" alt="AFLEC" style="height:auto"></p>`
+    : "";
   return {
     subject,
-    html: wrap(lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")),
+    html: wrap(logo + lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("")),
     text: lines.join("\n\n"),
   };
 }

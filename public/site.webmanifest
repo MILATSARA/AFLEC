@@ -1,0 +1,11 @@
+{
+  "name": "AFLEC",
+  "short_name": "AFLEC",
+  "icons": [
+    { "src": "/brand/logo-icone-carree-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/brand/logo-icone-carree-1024.png", "sizes": "1024x1024", "type": "image/png" }
+  ],
+  "theme_color": "#14302A",
+  "background_color": "#F7F6F1",
+  "display": "browser"
+}

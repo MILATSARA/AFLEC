@@ -28,8 +28,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     alternates: {
       languages: Object.fromEntries(routing.locales.map((l) => [l, `/${l}`])),
     },
-    openGraph: { title: t("title"), description: t("description"), type: "website", locale },
-    twitter: { card: "summary_large_image" },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      type: "website",
+      locale,
+      images: [{ url: "/brand/og.png", width: 1200, height: 630, alt: "AFLEC" }],
+    },
+    twitter: { card: "summary_large_image", images: ["/brand/og.png"] },
+    manifest: "/site.webmanifest",
   };
 }
 

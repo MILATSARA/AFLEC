@@ -16,7 +16,7 @@ export function Header() {
     <header className="border-b border-line bg-paper">
       <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
         <Link href="/" aria-label="AFLEC">
-          <Logo />
+          <Logo variant="compactClair" height={36} priority />
         </Link>
         <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
           {links.map((l) => (
