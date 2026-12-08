@@ -1,6 +1,6 @@
 # AFLEC : état d'avancement
 
-Dernière mise à jour : fin du Prompt A (déployé). Prochaine étape : Prompt B.
+Dernière mise à jour : Prompt A terminé, déployé et vérifié (e-mails reçus par le propriétaire). Prochaine étape : Prompt B (fichier 03).
 
 ## En ligne et vérifié (requêtes réelles, 2026-12-08)
 - Site : https://aflec.vercel.app (Vercel, projet `milatsara/aflec`, déploiement automatique depuis `main`).
@@ -16,7 +16,7 @@ Dernière mise à jour : fin du Prompt A (déployé). Prochaine étape : Prompt 
 - Formulaire de contact testé en production : enregistrement en base OK (empreinte d'IP de 64 caractères, jamais l'IP en clair) ; 3 demandes acceptées puis la 4e refusée (« Trop de demandes »). Les 3 lignes de test ont été supprimées.
 
 ## Non terminé : à faire par le propriétaire
-1. ~~`RESEND_API_KEY`~~ : en place (production et preview). Test du 2026-12-08 : demande enregistrée, aucune erreur d'envoi dans les journaux Vercel ; la réception réelle des 2 e-mails est à confirmer dans la boîte de réception du propriétaire. Une ligne de test (« TEST AFLEC e-mails ») reste dans `leads` : à supprimer.
+1. ~~`RESEND_API_KEY`~~ : en place. Test réel du 2026-12-08 : notification interne et accusé de réception bien reçus. La ligne de test a été supprimée de `leads`.
 2. Révoquer la clé Resend collée dans le chat ; en créer une nouvelle (accès « Sending access »).
 3. Vérifier un domaine d'envoi dans Resend (SPF, DKIM, DMARC) ; sinon les e-mails ne partent qu'à l'adresse du compte Resend (`RESEND_FROM` = expéditeur de test).
 4. E-mails de connexion admin : l'envoi intégré de Supabase est limité (2 par heure). Brancher Resend en SMTP dans Supabase après la vérification du domaine.
@@ -27,7 +27,7 @@ Dernière mise à jour : fin du Prompt A (déployé). Prochaine étape : Prompt 
 Mentions légales : identité, NIF, STAT, adresse. Confidentialité : responsable, durée de conservation, contact. E-mail et téléphone publics (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`). Délai de réponse (48 h à confirmer). Photo du fondateur. Anglais à faire relire. Textes légaux à valider par un juriste.
 
 ## Non fait (hors Prompt A)
-Panier, commande, paiement, trilingue mg, newsletter, devis, contrats, factures (Prompts B à D). CSP stricte et test E2E Playwright (Prompt 7). Réception réelle des e-mails à confirmer par le propriétaire.
+Panier, commande, paiement, trilingue mg, newsletter, devis, contrats, factures (Prompts B à D). CSP stricte et test E2E Playwright (Prompt 7). Domaine d'envoi Resend à vérifier pour écrire à n'importe quel visiteur.
 
 ## Variables d'environnement
 Déjà dans Vercel : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `IP_HASH_SALT`, `LEAD_NOTIFY_TO`, `RESEND_FROM`. Toutes les variables requises sont en place. Optionnelles : `NEXT_PUBLIC_SITE_URL` (sinon déduite de Vercel), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`.
