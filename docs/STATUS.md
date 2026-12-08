@@ -13,8 +13,10 @@ Dernière mise à jour : fin du Prompt A (déployé). Prochaine étape : Prompt 
 - Compte administrateur créé (e-mail de notification) et inscrit dans `admins`.
 - Logo : 9 SVG officiels du fichier A dans `public/brand/`, intacts ; PNG, icônes et image Open Graph générés par `pnpm brand:build`.
 
+- Formulaire de contact testé en production : enregistrement en base OK (empreinte d'IP de 64 caractères, jamais l'IP en clair) ; 3 demandes acceptées puis la 4e refusée (« Trop de demandes »). Les 3 lignes de test ont été supprimées.
+
 ## Non terminé : à faire par le propriétaire
-1. **`SUPABASE_SERVICE_ROLE_KEY` et `RESEND_API_KEY` dans Vercel** (production et preview, type secret). Tant qu'elles manquent, le formulaire de contact affiche une erreur et rien n'est enregistré ni envoyé.
+1. **`RESEND_API_KEY` dans Vercel** (production et preview, type secret). `SUPABASE_SERVICE_ROLE_KEY` est déjà en place. Tant que `RESEND_API_KEY` manque, la demande est enregistrée mais aucun e-mail (interne ni accusé de réception) n'est envoyé.
 2. Révoquer la clé Resend collée dans le chat ; en créer une nouvelle (accès « Sending access »).
 3. Vérifier un domaine d'envoi dans Resend (SPF, DKIM, DMARC) ; sinon les e-mails ne partent qu'à l'adresse du compte Resend (`RESEND_FROM` = expéditeur de test).
 4. E-mails de connexion admin : l'envoi intégré de Supabase est limité (2 par heure). Brancher Resend en SMTP dans Supabase après la vérification du domaine.
@@ -25,8 +27,8 @@ Dernière mise à jour : fin du Prompt A (déployé). Prochaine étape : Prompt 
 Mentions légales : identité, NIF, STAT, adresse. Confidentialité : responsable, durée de conservation, contact. E-mail et téléphone publics (`NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`). Délai de réponse (48 h à confirmer). Photo du fondateur. Anglais à faire relire. Textes légaux à valider par un juriste.
 
 ## Non fait (hors Prompt A)
-Panier, commande, paiement, trilingue mg, newsletter, devis, contrats, factures (Prompts B à D). CSP stricte et test E2E Playwright (Prompt 7). Formulaire non testé de bout en bout faute de clés serveur.
+Panier, commande, paiement, trilingue mg, newsletter, devis, contrats, factures (Prompts B à D). CSP stricte et test E2E Playwright (Prompt 7). Envoi réel des e-mails non testé (clé Resend absente).
 
 ## Variables d'environnement
-Déjà dans Vercel : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `IP_HASH_SALT`, `LEAD_NOTIFY_TO`, `RESEND_FROM`. À ajouter : `SUPABASE_SERVICE_ROLE_KEY`, `RESEND_API_KEY`. Optionnelles : `NEXT_PUBLIC_SITE_URL` (sinon déduite de Vercel), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`.
+Déjà dans Vercel : `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `IP_HASH_SALT`, `LEAD_NOTIFY_TO`, `RESEND_FROM`. À ajouter : `RESEND_API_KEY`. Optionnelles : `NEXT_PUBLIC_SITE_URL` (sinon déduite de Vercel), `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`.
 Secrets GitHub pour la migration automatique : `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_ID`.
