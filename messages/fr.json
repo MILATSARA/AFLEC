@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "AFLEC : cabinet d'études économétriques et de données",
+    "description": "Des données de terrain, transformées en décisions. Diagnostic, tableaux de bord, suivi-évaluation et études, livrés en 5 jours maximum à compter de la signature du contrat."
+  },
+  "nav": {
+    "home": "Accueil",
+    "offers": "Offres",
+    "work": "Réalisations",
+    "about": "À propos",
+    "contact": "Contact",
+    "language": "Langue",
+    "menu": "Menu",
+    "skip": "Aller au contenu"
+  },
+  "common": {
+    "order": "Commander",
+    "orderSoon": "Commande en ligne bientôt disponible",
+    "custom": "Demander du sur-mesure",
+    "seeOffers": "Voir les offres",
+    "from": "À partir de",
+    "perMonth": "par mois",
+    "onQuote": "Sur devis",
+    "delivery": "Livraison : 5 jours maximum à compter de la signature du contrat",
+    "deliveryLots": "Livré par lots : chaque lot en 5 jours maximum à compter de la signature du contrat",
+    "deliverables": "Ce que vous recevez",
+    "back": "Retour aux offres",
+    "toComplete": "[À COMPLÉTER]",
+    "priceNote": "Prix indicatifs de départ, confirmés dans la proposition."
+  },
+  "home": {
+    "title": "Des données de terrain, transformées en décisions.",
+    "subtitle": "AFLEC accompagne les organisations dans la mesure de leurs résultats : études économétriques, tableaux de bord et suivi-évaluation.",
+    "catalogTitle": "Notre catalogue de forfaits",
+    "catalogIntro": "Choisissez un forfait : vous voyez le prix, le délai et ce que vous recevez.",
+    "howTitle": "Comment ça marche",
+    "steps": [
+      { "title": "Diagnostic", "text": "Nous examinons vos données et vos besoins de décision." },
+      { "title": "Outil", "text": "Nous construisons le tableau de bord, la base ou l'étude adaptés." },
+      { "title": "Suivi", "text": "Nous mettons à jour vos données et produisons un rapport régulier." }
+    ],
+    "commitTitle": "Nos engagements",
+    "commits": [
+      "Livrable remis 5 jours maximum à compter de la signature du contrat.",
+      "Projets larges découpés en lots, chacun livré dans ce délai.",
+      "Données traitées avec confidentialité."
+    ],
+    "domainsTitle": "Domaines d'intervention",
+    "domains": ["Agriculture", "Pêche", "Élevage", "Environnement", "Tout autre secteur disposant de données"]
+  },
+  "offers": {
+    "title": "Offres",
+    "intro": "Six forfaits, un délai clair.",
+    "diagnostic": {
+      "name": "Diagnostic Data",
+      "summary": "Offre d'entrée : un audit de vos données et un plan d'action.",
+      "deliverables": ["Audit de vos données existantes", "5 à 10 indicateurs clairs", "Plan d'action"]
+    },
+    "tableau-de-bord": {
+      "name": "Tableau de bord",
+      "summary": "Un tableau de bord Power BI ou Excel pour suivre vos indicateurs.",
+      "deliverables": ["Tableau de bord Power BI ou Excel", "Connexion à vos données", "Prise en main"]
+    },
+    "pack-meal": {
+      "name": "Pack MEAL",
+      "summary": "Un système de suivi-évaluation complet, livré par lots.",
+      "deliverables": ["Collecte de données avec Kobo", "Base de données", "Tableau de bord", "Formation de l'équipe"]
+    },
+    "etude": {
+      "name": "Étude économétrique ou enquête",
+      "summary": "Une étude rigoureuse pour éclairer une décision, livrée par lots.",
+      "deliverables": ["Conception de la méthode", "Analyse économétrique", "Rapport de résultats"]
+    },
+    "site-impact": {
+      "name": "Site ou page d'impact",
+      "summary": "Complément du tableau de bord ou du pack MEAL : présentez vos résultats en ligne.",
+      "deliverables": ["Site ou page web d'impact", "Mise en ligne"]
+    },
+    "abonnement": {
+      "name": "Abonnement AFLEC Suivi",
+      "summary": "Mise à jour mensuelle de vos données et rapport mensuel.",
+      "deliverables": ["Mise à jour mensuelle des données", "Rapport mensuel"]
+    }
+  },
+  "work": {
+    "title": "Réalisations",
+    "banner": "Projet de démonstration",
+    "intro": "Trois études de cas de démonstration, décrivant une méthode générique. Elles ne représentent aucun client réel et ne contiennent aucun chiffre réel.",
+    "problem": "Problème",
+    "method": "Méthode",
+    "result": "Résultat visé",
+    "tool": "Outil livré",
+    "cases": {
+      "meal": {
+        "title": "Plateforme de suivi-évaluation (MEAL)",
+        "problem": "Une organisation collecte des données de terrain dispersées et ne peut pas suivre ses indicateurs.",
+        "method": "Questionnaires de collecte, base centralisée, contrôles de qualité des données, indicateurs définis avec l'équipe.",
+        "result": "Des indicateurs à jour, consultables en un seul endroit.",
+        "tool": "Base de données et tableau de bord de suivi."
+      },
+      "climat": {
+        "title": "Plateforme de données climatiques multi-régions",
+        "problem": "Des séries climatiques provenant de plusieurs régions sont difficiles à comparer.",
+        "method": "Harmonisation des sources, agrégation par région, visualisation comparative.",
+        "result": "Une vue comparée des régions pour appuyer la planification.",
+        "tool": "Plateforme de consultation et d'export."
+      },
+      "anomalies": {
+        "title": "Détection d'anomalies climatiques",
+        "problem": "Repérer des écarts inhabituels dans des séries climatiques demande beaucoup de travail manuel.",
+        "method": "Définition d'une référence historique, méthode statistique de détection d'écarts, validation avec des experts.",
+        "result": "Une liste d'alertes priorisées pour examen.",
+        "tool": "Module d'analyse et rapport de détection."
+      }
+    }
+  },
+  "about": {
+    "title": "À propos",
+    "founderTitle": "Le fondateur",
+    "founderText": "Tonie Sedrique MILATSARA, économiste-statisticien, titulaire d'un double Master 2 en Économétrie et Statistique et en Agroécologie.",
+    "photo": "Photo à venir",
+    "methodTitle": "Méthode de travail",
+    "method": "Nous partons de la décision que vous devez prendre, puis nous cherchons les données qui l'éclairent, nous construisons l'outil le plus simple qui suffit, et nous le livrons dans un délai court et clair.",
+    "valuesTitle": "Valeurs",
+    "values": ["Rigueur statistique", "Honnêteté sur ce que les données permettent de conclure", "Confidentialité des données", "Délais tenus"]
+  },
+  "contact": {
+    "title": "Demander un diagnostic de vos données",
+    "intro": "Décrivez votre besoin, ou demandez du sur-mesure. Nous revenons vers vous sous {hours} h (à confirmer).",
+    "fullName": "Nom complet",
+    "organisation": "Organisation",
+    "email": "E-mail",
+    "phone": "Téléphone ou WhatsApp",
+    "sector": "Secteur",
+    "service": "Besoin",
+    "message": "Message",
+    "consent": "J'accepte que mes données soient utilisées pour répondre à ma demande, conformément à la politique de confidentialité.",
+    "privacyLink": "Politique de confidentialité",
+    "submit": "Envoyer ma demande",
+    "sending": "Envoi en cours…",
+    "successTitle": "Demande reçue",
+    "successText": "Merci. Votre demande est enregistrée ; vous recevrez un accusé de réception.",
+    "optional": "facultatif",
+    "sectors": {
+      "agriculture": "Agriculture",
+      "peche": "Pêche",
+      "elevage": "Élevage",
+      "environnement": "Environnement",
+      "autre": "Autre"
+    },
+    "services": {
+      "diagnostic": "Diagnostic Data",
+      "tableau_de_bord": "Tableau de bord",
+      "meal": "Pack MEAL",
+      "etude": "Étude ou enquête",
+      "site": "Site ou page d'impact",
+      "abonnement": "Abonnement AFLEC Suivi",
+      "autre": "Autre (sur-mesure)"
+    },
+    "errors": {
+      "fullName": "Indiquez votre nom.",
+      "email": "Indiquez une adresse e-mail valide.",
+      "message": "Le message doit contenir entre 20 et 2000 caractères.",
+      "consent": "Le consentement est obligatoire.",
+      "rate": "Trop de demandes. Réessayez plus tard.",
+      "generic": "Une erreur est survenue. Vos informations sont conservées, réessayez."
+    }
+  },
+  "legal": {
+    "mentionsTitle": "Mentions légales",
+    "mentionsIntro": "Informations légales de l'entrepreneur individuel. Les champs [À COMPLÉTER] doivent être renseignés avant la mise en service.",
+    "owner": "Entrepreneur individuel",
+    "nif": "NIF",
+    "stat": "STAT",
+    "address": "Adresse",
+    "host": "Hébergeur",
+    "privacyTitle": "Politique de confidentialité",
+    "privacySections": [
+      { "title": "Responsable du traitement", "text": "AFLEC, entreprise individuelle, [À COMPLÉTER]." },
+      { "title": "Données collectées et finalité", "text": "Les données saisies dans le formulaire de contact servent uniquement à répondre à votre demande. Une empreinte chiffrée de l'adresse IP est conservée pour limiter les abus ; l'adresse IP n'est pas stockée en clair." },
+      { "title": "Durée de conservation", "text": "[À COMPLÉTER]" },
+      { "title": "Vos droits", "text": "Vous pouvez demander l'accès, la rectification ou la suppression de vos données en nous contactant. [À COMPLÉTER : adresse de contact]" },
+      { "title": "Mesure d'audience", "text": "Le site utilise Vercel Web Analytics et Speed Insights, sans cookie de suivi." }
+    ],
+    "draft": "Gabarit à faire valider par un juriste avant la mise en service."
+  },
+  "footer": {
+    "tagline": "Cabinet d'études économétriques et de données",
+    "legal": "Mentions légales",
+    "privacy": "Confidentialité",
+    "rights": "AFLEC. Tous droits réservés."
+  },
+  "errors": {
+    "notFoundTitle": "Page introuvable",
+    "notFoundText": "Cette page n'existe pas ou a été déplacée.",
+    "serverTitle": "Une erreur est survenue",
+    "serverText": "Réessayez dans un instant.",
+    "home": "Retour à l'accueil",
+    "retry": "Réessayer"
+  }
+}

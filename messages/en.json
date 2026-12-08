@@ -1,0 +1,201 @@
+{
+  "meta": {
+    "title": "AFLEC: econometrics and data consulting",
+    "description": "Field data turned into decisions. Diagnostics, dashboards, monitoring & evaluation and studies, delivered within 5 days of contract signature."
+  },
+  "nav": {
+    "home": "Home",
+    "offers": "Offers",
+    "work": "Case studies",
+    "about": "About",
+    "contact": "Contact",
+    "language": "Language",
+    "menu": "Menu",
+    "skip": "Skip to content"
+  },
+  "common": {
+    "order": "Order",
+    "orderSoon": "Online ordering coming soon",
+    "custom": "Request a custom project",
+    "seeOffers": "See offers",
+    "from": "From",
+    "perMonth": "per month",
+    "onQuote": "On quote",
+    "delivery": "Delivery: 5 days maximum from contract signature",
+    "deliveryLots": "Delivered in lots: each lot within 5 days maximum from contract signature",
+    "deliverables": "What you receive",
+    "back": "Back to offers",
+    "toComplete": "[TO COMPLETE]",
+    "priceNote": "Indicative starting prices, confirmed in the proposal."
+  },
+  "home": {
+    "title": "Field data, turned into decisions.",
+    "subtitle": "AFLEC helps organisations measure their results: econometric studies, dashboards and monitoring & evaluation.",
+    "catalogTitle": "Our package catalogue",
+    "catalogIntro": "Pick a package: you see the price, the lead time and what you receive.",
+    "howTitle": "How it works",
+    "steps": [
+      { "title": "Diagnostic", "text": "We review your data and your decision needs." },
+      { "title": "Tool", "text": "We build the dashboard, database or study that fits." },
+      { "title": "Follow-up", "text": "We update your data and produce a regular report." }
+    ],
+    "commitTitle": "Our commitments",
+    "commits": [
+      "Deliverable handed over within 5 days of contract signature.",
+      "Larger projects split into lots, each delivered within that time.",
+      "Your data is handled confidentially."
+    ],
+    "domainsTitle": "Fields of work",
+    "domains": ["Agriculture", "Fisheries", "Livestock", "Environment", "Any other sector with data"]
+  },
+  "offers": {
+    "title": "Offers",
+    "intro": "Six packages, one clear lead time.",
+    "diagnostic": {
+      "name": "Data Diagnostic",
+      "summary": "Entry offer: an audit of your data and an action plan.",
+      "deliverables": ["Audit of your existing data", "5 to 10 clear indicators", "Action plan"]
+    },
+    "tableau-de-bord": {
+      "name": "Dashboard",
+      "summary": "A Power BI or Excel dashboard to track your indicators.",
+      "deliverables": ["Power BI or Excel dashboard", "Connection to your data", "Hands-on introduction"]
+    },
+    "pack-meal": {
+      "name": "MEAL Pack",
+      "summary": "A complete monitoring & evaluation system, delivered in lots.",
+      "deliverables": ["Data collection with Kobo", "Database", "Dashboard", "Team training"]
+    },
+    "etude": {
+      "name": "Econometric study or survey",
+      "summary": "A rigorous study to inform a decision, delivered in lots.",
+      "deliverables": ["Method design", "Econometric analysis", "Results report"]
+    },
+    "site-impact": {
+      "name": "Impact website or page",
+      "summary": "Complements the dashboard or MEAL pack: present your results online.",
+      "deliverables": ["Impact website or web page", "Going live"]
+    },
+    "abonnement": {
+      "name": "AFLEC Follow-up subscription",
+      "summary": "Monthly data update and monthly report.",
+      "deliverables": ["Monthly data update", "Monthly report"]
+    }
+  },
+  "work": {
+    "title": "Case studies",
+    "banner": "Demonstration project",
+    "intro": "Three demonstration case studies describing a generic method. They represent no real client and contain no real figures.",
+    "problem": "Problem",
+    "method": "Method",
+    "result": "Intended result",
+    "tool": "Tool delivered",
+    "cases": {
+      "meal": {
+        "title": "Monitoring & evaluation platform (MEAL)",
+        "problem": "An organisation collects scattered field data and cannot track its indicators.",
+        "method": "Collection questionnaires, a central database, data-quality checks, indicators defined with the team.",
+        "result": "Up-to-date indicators, available in one place.",
+        "tool": "Database and monitoring dashboard."
+      },
+      "climat": {
+        "title": "Multi-region climate data platform",
+        "problem": "Climate series from several regions are hard to compare.",
+        "method": "Harmonising sources, aggregating by region, comparative visualisation.",
+        "result": "A side-by-side view of regions to support planning.",
+        "tool": "Browsing and export platform."
+      },
+      "anomalies": {
+        "title": "Climate anomaly detection",
+        "problem": "Spotting unusual deviations in climate series takes a lot of manual work.",
+        "method": "Defining a historical baseline, a statistical method for detecting deviations, validation with experts.",
+        "result": "A prioritised list of alerts to review.",
+        "tool": "Analysis module and detection report."
+      }
+    }
+  },
+  "about": {
+    "title": "About",
+    "founderTitle": "The founder",
+    "founderText": "Tonie Sedrique MILATSARA, economist-statistician, holding a double Master 2 in Econometrics & Statistics and in Agroecology.",
+    "photo": "Photo coming soon",
+    "methodTitle": "Way of working",
+    "method": "We start from the decision you must make, find the data that informs it, build the simplest tool that is enough, and deliver it within a short, clear lead time.",
+    "valuesTitle": "Values",
+    "values": ["Statistical rigour", "Honesty about what the data can support", "Data confidentiality", "Deadlines kept"]
+  },
+  "contact": {
+    "title": "Request a diagnostic of your data",
+    "intro": "Describe your need, or ask for a custom project. We reply within {hours} h (to be confirmed).",
+    "fullName": "Full name",
+    "organisation": "Organisation",
+    "email": "Email",
+    "phone": "Phone or WhatsApp",
+    "sector": "Sector",
+    "service": "Need",
+    "message": "Message",
+    "consent": "I agree that my data is used to answer my request, in line with the privacy policy.",
+    "privacyLink": "Privacy policy",
+    "submit": "Send my request",
+    "sending": "Sending…",
+    "successTitle": "Request received",
+    "successText": "Thank you. Your request is saved; you will receive an acknowledgement.",
+    "optional": "optional",
+    "sectors": {
+      "agriculture": "Agriculture",
+      "peche": "Fisheries",
+      "elevage": "Livestock",
+      "environnement": "Environment",
+      "autre": "Other"
+    },
+    "services": {
+      "diagnostic": "Data Diagnostic",
+      "tableau_de_bord": "Dashboard",
+      "meal": "MEAL Pack",
+      "etude": "Study or survey",
+      "site": "Impact website or page",
+      "abonnement": "AFLEC Follow-up subscription",
+      "autre": "Other (custom)"
+    },
+    "errors": {
+      "fullName": "Enter your name.",
+      "email": "Enter a valid email address.",
+      "message": "The message must be between 20 and 2000 characters.",
+      "consent": "Consent is required.",
+      "rate": "Too many requests. Try again later.",
+      "generic": "Something went wrong. Your input is kept, please try again."
+    }
+  },
+  "legal": {
+    "mentionsTitle": "Legal notice",
+    "mentionsIntro": "Legal details of the sole proprietor. Fields marked [TO COMPLETE] must be filled in before going live.",
+    "owner": "Sole proprietor",
+    "nif": "NIF (tax ID)",
+    "stat": "STAT",
+    "address": "Address",
+    "host": "Host",
+    "privacyTitle": "Privacy policy",
+    "privacySections": [
+      { "title": "Data controller", "text": "AFLEC, sole proprietorship, [TO COMPLETE]." },
+      { "title": "Data collected and purpose", "text": "Data entered in the contact form is used only to answer your request. A hashed fingerprint of the IP address is kept to limit abuse; the IP address is not stored in clear." },
+      { "title": "Retention period", "text": "[TO COMPLETE]" },
+      { "title": "Your rights", "text": "You may request access, correction or deletion of your data by contacting us. [TO COMPLETE: contact address]" },
+      { "title": "Audience measurement", "text": "The site uses Vercel Web Analytics and Speed Insights, without tracking cookies." }
+    ],
+    "draft": "Template to be reviewed by a lawyer before going live."
+  },
+  "footer": {
+    "tagline": "Econometrics and data consulting",
+    "legal": "Legal notice",
+    "privacy": "Privacy",
+    "rights": "AFLEC. All rights reserved."
+  },
+  "errors": {
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page does not exist or has moved.",
+    "serverTitle": "Something went wrong",
+    "serverText": "Please try again in a moment.",
+    "home": "Back to home",
+    "retry": "Try again"
+  }
+}

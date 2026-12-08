@@ -1,0 +1,28 @@
+# AFLEC : état d'avancement
+
+Dernière mise à jour : Prompt A (catalogue, fiches, contact, leads, admin).
+
+## Fait et vérifié localement
+- Next.js 16 (App Router), TypeScript strict, Tailwind 4, next-intl (fr par défaut, en), pnpm.
+- Pages : accueil (catalogue de 6 forfaits, prix visibles), liste et fiches d'offres, réalisations (3 démonstrations, bandeau « Projet de démonstration »), à propos, contact, mentions légales, confidentialité, 404, erreur, sitemap, robots, JSON-LD `ProfessionalService`.
+- Formulaire de contact : validation zod, honeypot, délai minimal de 3 s, limite de 3 demandes/heure par empreinte d'IP, enregistrement via `service_role`, e-mails Resend (interne + accusé), l'échec d'e-mail n'annule pas la demande.
+- Admin : `/admin/login` (lien magique, réponse neutre), liste filtrable, détail avec statut et note, export CSV. `noindex`, exclu du sitemap.
+- Migration `supabase/migrations/0001_init.sql` : `leads`, `admins`, `services` (colonnes `orderable`, `price_mga`, `price_eur_cents`, `delivery_days` 1 à 5, `deliverables`, `required_inputs`), RLS activée, prix de départ en hypothèses.
+- `pnpm test` (12 tests), `pnpm typecheck`, `pnpm lint` (0 erreur), `pnpm build` : OK. Codes HTTP vérifiés en local sur `pnpm start`.
+- CI GitHub (`ci.yml`) et workflow de migration (`db-migrate.yml`) écrits, non exécutés.
+
+## Non fait / bloqué
+- Rien n'est en ligne : pas de dépôt GitHub poussé, pas de projet Vercel, pas de base Supabase liée.
+- Le formulaire n'a pas été testé de bout en bout (pas de Supabase ni de Resend configurés).
+- Anglais à relire. Lighthouse non mesuré. Pas d'icônes ni d'image Open Graph (le pack logo n'a pas été fourni ; logo SVG de secours dans `src/components/Logo.tsx`).
+- Panier, commande, paiement : Prompts B et C.
+
+## Variables d'environnement (voir `.env.example`)
+`NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY` (serveur seulement), `RESEND_API_KEY`, `RESEND_FROM`, `LEAD_NOTIFY_TO`, `IP_HASH_SALT`, `NEXT_PUBLIC_CONTACT_EMAIL`, `NEXT_PUBLIC_CONTACT_PHONE`.
+Secrets GitHub pour les migrations : `SUPABASE_ACCESS_TOKEN`, `SUPABASE_DB_PASSWORD`, `SUPABASE_PROJECT_ID`.
+
+## À compléter (`[À COMPLÉTER]`)
+Mentions légales : identité, NIF, STAT, adresse. Confidentialité : responsable, durée de conservation, contact. E-mail et téléphone publics. Délai de réponse (48 h, à confirmer). Photo du fondateur.
+
+## Prochaines étapes
+Décisions : nouveau projet Supabase dédié, dépôt GitHub, domaine. Puis liaison, déploiement de prévisualisation, test réel du formulaire, Lighthouse.
