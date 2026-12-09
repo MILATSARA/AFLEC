@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       admins: {
@@ -82,6 +107,114 @@ export type Database = {
         }
         Relationships: []
       }
+      newsletter_campaigns: {
+        Row: {
+          body: NonNullable<Json>
+          id: string
+          mode: string
+          recipients: number
+          sent_at: string
+          sent_by: string | null
+          subject: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          body: NonNullable<Json>
+          id?: string
+          mode: string
+          recipients?: number
+          sent_at?: string
+          sent_by?: string | null
+          subject: NonNullable<Json>
+        }
+        Update: {
+          body?: NonNullable<Json>
+          id?: string
+          mode?: string
+          recipients?: number
+          sent_at?: string
+          sent_by?: string | null
+          subject?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      newsletter_subscribers: {
+        Row: {
+          confirmed_at: string | null
+          created_at: string
+          email: string
+          id: string
+          ip_hash: string | null
+          locale: string
+          token_hash: string | null
+          token_sent_at: string | null
+          unsubscribed_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          confirmed_at?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          ip_hash?: string | null
+          locale?: string
+          token_hash?: string | null
+          token_sent_at?: string | null
+          unsubscribed_at?: string | null
+        }
+        Update: {
+          confirmed_at?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          ip_hash?: string | null
+          locale?: string
+          token_hash?: string | null
+          token_sent_at?: string | null
+          unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
+      posts: {
+        Row: {
+          body: NonNullable<Json>
+          cover_path: string | null
+          created_at: string
+          excerpt: NonNullable<Json>
+          id: string
+          published_at: string | null
+          slug: string
+          status: string
+          tags: string[]
+          title: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          body?: NonNullable<Json>
+          cover_path?: string | null
+          created_at?: string
+          excerpt?: NonNullable<Json>
+          id?: string
+          published_at?: string | null
+          slug: string
+          status?: string
+          tags?: string[]
+          title?: NonNullable<Json>
+        }
+        Update: {
+          body?: NonNullable<Json>
+          cover_path?: string | null
+          created_at?: string
+          excerpt?: NonNullable<Json>
+          id?: string
+          published_at?: string | null
+          slug?: string
+          status?: string
+          tags?: string[]
+          title?: NonNullable<Json>
+        }
+        Relationships: []
+      }
       services: {
         Row: {
           active: boolean
@@ -125,6 +258,25 @@ export type Database = {
           price_eur_cents?: number | null
           price_mga?: number | null
           required_inputs?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      site_settings: {
+        Row: {
+          key: string
+          updated_at: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          key: string
+          updated_at?: string
+          value: NonNullable<Json>
+        }
+        Update: {
+          key?: string
+          updated_at?: string
+          value?: NonNullable<Json>
         }
         Relationships: []
       }
@@ -262,6 +414,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

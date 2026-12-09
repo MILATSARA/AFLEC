@@ -1,6 +1,14 @@
 import { use } from "react";
 import { useTranslations } from "next-intl";
-import { setRequestLocale } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { asLocale, pageMetadata } from "@/lib/seo";
+
+export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "about" });
+  return pageMetadata({ locale: asLocale(locale), path: "/a-propos", title: t("title"), description: t("method") });
+}
 
 export default function AboutPage({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = use(params);

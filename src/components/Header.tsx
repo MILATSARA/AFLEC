@@ -1,31 +1,26 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { Logo } from "./Logo";
-import { LanguageSwitcher } from "./LanguageSwitcher";
+import { NavMenu, type NavItem } from "./NavMenu";
 
 export function Header() {
   const t = useTranslations("nav");
-  const links = [
-    { href: "/", label: t("home") },
+  const items: NavItem[] = [
     { href: "/offres", label: t("offers") },
+    { href: "/methode", label: t("method") },
+    { href: "/secteurs", label: t("sectors") },
     { href: "/realisations", label: t("work") },
+    { href: "/ressources", label: t("resources") },
     { href: "/a-propos", label: t("about") },
     { href: "/contact", label: t("contact") },
-  ] as const;
+  ];
   return (
     <header className="border-b border-line bg-paper">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" aria-label="AFLEC">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3">
+        <Link href="/" aria-label={`AFLEC, ${t("home")}`}>
           <Logo variant="compactClair" height={36} priority />
         </Link>
-        <nav aria-label="Principal" className="flex flex-wrap items-center gap-x-5 gap-y-1 text-sm">
-          {links.map((l) => (
-            <Link key={l.href} href={l.href} className="py-2 text-muted hover:text-ink">
-              {l.label}
-            </Link>
-          ))}
-          <LanguageSwitcher label={t("language")} />
-        </nav>
+        <NavMenu items={items} menuLabel={t("menu")} mainLabel={t("main")} languageLabel={t("language")} />
       </div>
     </header>
   );

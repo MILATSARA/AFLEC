@@ -7,8 +7,7 @@ import { sendMail } from "@/lib/resend/send";
 import { applicantMail, ownerMail } from "@/lib/resend/templates";
 import { fieldErrors, leadSchema } from "@/lib/validation/lead";
 import { filledTooFast, hashIp, isRateLimited } from "@/lib/rate-limit";
-import frMessages from "../../../../../messages/fr.json";
-import enMessages from "../../../../../messages/en.json";
+import { getTranslations } from "next-intl/server";
 
 export interface ContactState {
   status: "idle" | "ok" | "error";
@@ -70,11 +69,11 @@ export async function submitLead(_prev: ContactState, formData: FormData): Promi
     }
 
     // E-mails : un échec n'annule pas la demande déjà enregistrée.
-    const messages = lead.locale === "fr" ? frMessages : enMessages;
-    const serviceLabel = messages.contact.services[lead.service];
+    const t = await getTranslations({ locale: lead.locale, namespace: "contact" });
+    const serviceLabel = t(`services.${lead.service}`);
     const data = { ...lead, organisation: lead.organisation ?? "", phone: lead.phone ?? "" };
     const notifyTo = process.env.LEAD_NOTIFY_TO;
-    if (notifyTo) await sendMail(notifyTo, ownerMail(data), lead.email);
+    if (notifyTo) await sendMail(notifyTo, ownerMail(data), { replyTo: lead.email });
     await sendMail(lead.email, applicantMail(data, site.replyDelayHours, serviceLabel));
   } catch {
     console.error("[lead] erreur inattendue");

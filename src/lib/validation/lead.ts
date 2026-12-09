@@ -11,7 +11,7 @@ export const leadSchema = z.object({
   service: z.enum(leadServices),
   message: z.string().trim().min(20, "message").max(2000, "message"),
   consent: z.literal(true, { error: "consent" }),
-  locale: z.enum(["fr", "en"]),
+  locale: z.enum(["fr", "en", "mg"]),
 });
 
 export type LeadInput = z.infer<typeof leadSchema>;

@@ -1,10 +1,12 @@
 import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
+import { cache } from "react";
+import type { Database } from "./database.types";
 
 export async function createSessionClient() {
   const cookieStore = await cookies();
-  return createServerClient(
+  return createServerClient<Database>(
     process.env.NEXT_PUBLIC_SUPABASE_URL!,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
@@ -23,7 +25,9 @@ export async function createSessionClient() {
 }
 
 /** Renvoie l'utilisateur seulement s'il est dans la table admins (RLS). */
-export async function getAdminUser() {
+export const getAdminUser = cache(async () => {
+  // Lire les cookies rend toute page admin dynamique, même si Supabase n'est pas configuré au build.
+  await cookies();
   if (!process.env.NEXT_PUBLIC_SUPABASE_URL || !process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY) return null;
   try {
     const supabase = await createSessionClient();
@@ -34,4 +38,4 @@ export async function getAdminUser() {
   } catch {
     return null;
   }
-}
+});

@@ -1,0 +1,39 @@
+import { site } from "@/config/site";
+import { createPublicClient } from "@/lib/supabase/public";
+
+export interface SiteSettings {
+  showPrices: boolean;
+  showEur: boolean;
+  /** Ariary pour 1 euro, saisi par l'admin. */
+  eurRate: number | null;
+}
+
+export const defaultSettings: SiteSettings = {
+  showPrices: site.showPrices,
+  showEur: false,
+  eurRate: null,
+};
+
+/** Convertit les lignes de site_settings en objet typé, en ignorant les valeurs invalides. */
+export function parseSettings(rows: { key: string; value: unknown }[]): SiteSettings {
+  const out: SiteSettings = { ...defaultSettings };
+  for (const { key, value } of rows) {
+    if (key === "showPrices" && typeof value === "boolean") out.showPrices = value;
+    if (key === "showEur" && typeof value === "boolean") out.showEur = value;
+    if (key === "eurRate" && typeof value === "number" && value > 0 && Number.isFinite(value)) out.eurRate = value;
+  }
+  return out;
+}
+
+/** Lecture des réglages publics ; repli sur les valeurs par défaut si la base est injoignable. */
+export async function getSettings(): Promise<SiteSettings> {
+  try {
+    const db = createPublicClient();
+    if (!db) return defaultSettings;
+    const { data, error } = await db.from("site_settings").select("key,value");
+    if (error || !data) return defaultSettings;
+    return parseSettings(data);
+  } catch {
+    return defaultSettings;
+  }
+}
