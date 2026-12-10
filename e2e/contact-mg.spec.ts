@@ -19,7 +19,7 @@ test.describe("formulaire de contact en malagasy", () => {
       await page.locator("#fullName").fill("Test E2E malagasy");
       await page.locator("#email").fill(email);
       await page.locator("#message").fill("Fitsapana automatique: fangatahana nosoratana amin'ny teny malagasy.");
-      await page.locator("input[name=consent]").check();
+      await page.locator("main input[name=consent]").check();
 
       // Le formulaire refuse un envoi plus rapide que 3 s (anti-robot) : on attend un peu plus.
       await page.waitForTimeout(3500);
