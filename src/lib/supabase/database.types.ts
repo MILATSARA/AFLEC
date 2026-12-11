@@ -207,6 +207,7 @@ export type Database = {
           body_snapshot: NonNullable<Json>
           client_id: string
           clock_start_at: string | null
+          content_hash: string | null
           created_at: string
           deposit_percent: number
           deposit_received_at: string | null
@@ -225,6 +226,7 @@ export type Database = {
           body_snapshot: NonNullable<Json>
           client_id: string
           clock_start_at?: string | null
+          content_hash?: string | null
           created_at?: string
           deposit_percent?: number
           deposit_received_at?: string | null
@@ -242,6 +244,7 @@ export type Database = {
           body_snapshot?: NonNullable<Json>
           client_id?: string
           clock_start_at?: string | null
+          content_hash?: string | null
           created_at?: string
           deposit_percent?: number
           deposit_received_at?: string | null
@@ -995,11 +998,11 @@ export type Database = {
           p_brief: Json
           p_client: Json
           p_deposit_percent: number
+          p_expected_total_cents: number
           p_idempotency_key: string
           p_ip_hash: string
           p_items: Json
           p_locale: string
-          p_signature_hash: string
           p_signer_name: string
           p_terms_version: string
           p_token_hash: string
@@ -1008,8 +1011,16 @@ export type Database = {
       }
       expire_quotes: { Args: Record<PropertyKey, never>; Returns: number }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      issue_balance_invoice: {
+        Args: { p_actor: string; p_contract_id: string }
+        Returns: string
+      }
       mark_deposit_received: {
         Args: { p_actor: string; p_contract_id: string }
+        Returns: undefined
+      }
+      mark_invoice_paid: {
+        Args: { p_actor: string; p_invoice_id: string }
         Returns: undefined
       }
       mark_lot_delivered: {
@@ -1023,7 +1034,6 @@ export type Database = {
           p_actor: string
           p_contract_id: string
           p_ip_hash: string
-          p_signature_hash: string
           p_signer_name: string
         }
         Returns: string
