@@ -42,9 +42,18 @@
     "catalogIntro": "Mifidiana tolotra iray: hitanao ny vidiny, ny fotoana ary izay horaisinao.",
     "howTitle": "Ny fomba fiasa",
     "steps": [
-      { "title": "Diagnostika", "text": "Ianarantsika ny angon-drakitrao sy ny filànao amin'ny fanapahan-kevitra." },
-      { "title": "Fitaovana", "text": "Manamboatra ny tabilao fanaraha-maso, ny tahiry na ny fanadihadiana mifanaraka aminao izahay." },
-      { "title": "Fanarahana", "text": "Mamaritra ny angon-drakitrao indray izahay ary manao tatitra tsy tapaka." }
+      {
+        "title": "Diagnostika",
+        "text": "Ianarantsika ny angon-drakitrao sy ny filànao amin'ny fanapahan-kevitra."
+      },
+      {
+        "title": "Fitaovana",
+        "text": "Manamboatra ny tabilao fanaraha-maso, ny tahiry na ny fanadihadiana mifanaraka aminao izahay."
+      },
+      {
+        "title": "Fanarahana",
+        "text": "Mamaritra ny angon-drakitrao indray izahay ary manao tatitra tsy tapaka."
+      }
     ],
     "commitTitle": "Ny fanoloran-tenanay",
     "commits": [
@@ -53,7 +62,13 @@
       "Tazonina ho tsiambaratelo ny angon-drakitra."
     ],
     "domainsTitle": "Sehatra iasanay",
-    "domains": ["Fambolena", "Jono", "Fiompiana", "Tontolo iainana", "Sehatra hafa rehetra manana angon-drakitra"],
+    "domains": [
+      "Fambolena",
+      "Jono",
+      "Fiompiana",
+      "Tontolo iainana",
+      "Sehatra hafa rehetra manana angon-drakitra"
+    ],
     "moreTitle": "Hianatra bebe kokoa",
     "more": {
       "method": "Ny fomba fiasanay",
@@ -67,42 +82,77 @@
     "diagnostic": {
       "name": "Diagnostika angon-drakitra",
       "summary": "Tolotra fidirana: fanamarinana ny angon-drakitrao sy drafitra fiasa.",
-      "deliverables": ["Fanamarinana ny angon-drakitra efa misy", "Famantarana mazava 5 hatramin'ny 10", "Drafitra fiasa"]
+      "deliverables": [
+        "Fanamarinana ny angon-drakitra efa misy",
+        "Famantarana mazava 5 hatramin'ny 10",
+        "Drafitra fiasa"
+      ]
     },
     "tableau-de-bord": {
       "name": "Tabilao fanaraha-maso",
       "summary": "Tabilao fanaraha-maso Power BI na Excel hanaraha-maso ny famantaranao.",
-      "deliverables": ["Tabilao fanaraha-maso Power BI na Excel", "Fampifandraisana amin'ny angon-drakitrao", "Fampiofanana hampiasa azy"]
+      "deliverables": [
+        "Tabilao fanaraha-maso Power BI na Excel",
+        "Fampifandraisana amin'ny angon-drakitrao",
+        "Fampiofanana hampiasa azy"
+      ]
     },
     "pack-meal": {
       "name": "Pack MEAL",
       "summary": "Rafitra fanaraha-maso sy fanombanana feno, atolotra isaky ny ampahany.",
-      "deliverables": ["Fanangonana angon-drakitra amin'ny Kobo", "Tahiry angon-drakitra", "Tabilao fanaraha-maso", "Fampiofanana ny ekipa"]
+      "deliverables": [
+        "Fanangonana angon-drakitra amin'ny Kobo",
+        "Tahiry angon-drakitra",
+        "Tabilao fanaraha-maso",
+        "Fampiofanana ny ekipa"
+      ]
     },
     "etude": {
       "name": "Fanadihadiana ekonometrika na fanotaniana",
       "summary": "Fanadihadiana henjana hanazava fanapahan-kevitra, atolotra isaky ny ampahany.",
-      "deliverables": ["Famolavolana ny fomba", "Famakafakana ekonometrika", "Tatitra momba ny vokatra"]
+      "deliverables": [
+        "Famolavolana ny fomba",
+        "Famakafakana ekonometrika",
+        "Tatitra momba ny vokatra"
+      ]
     },
     "site-impact": {
       "name": "Tranokala na pejy fanehoana vokatra",
       "summary": "Fanampiana ny tabilao fanaraha-maso na ny pack MEAL: aseho an-tserasera ny vokatrao.",
-      "deliverables": ["Tranokala na pejy fanehoana vokatra", "Fametrahana an-tserasera"]
+      "deliverables": [
+        "Tranokala na pejy fanehoana vokatra",
+        "Fametrahana an-tserasera"
+      ]
     },
     "abonnement": {
       "name": "Famandrihana AFLEC Fanarahana",
       "summary": "Fanavaozana isam-bolana ny angon-drakitra sy tatitra isam-bolana.",
-      "deliverables": ["Fanavaozana isam-bolana ny angon-drakitra", "Tatitra isam-bolana"]
+      "deliverables": [
+        "Fanavaozana isam-bolana ny angon-drakitra",
+        "Tatitra isam-bolana"
+      ]
     }
   },
   "method": {
     "title": "Ny fomba fiasanay",
     "intro": "Manomboka amin'ny fanapahan-kevitra tsy maintsy raisinao izahay, avy eo manamboatra ny fitaovana tsotra indrindra mahavita izany.",
     "steps": [
-      { "title": "Famaritana", "text": "Mamaritra miaraka aminao izahay ny fanapahan-kevitra hazavaina sy ny famantarana ilaina." },
-      { "title": "Angon-drakitra", "text": "Mandinika, manadio ary manamboatra ny angon-drakitrao izahay, na mamolavola ny fanangonana azy." },
-      { "title": "Famakafakana sy fitaovana", "text": "Manao ny famakafakana izahay ary manamboatra ny tabilao fanaraha-maso, ny tahiry na ny tatitra." },
-      { "title": "Fanatontosana sy fanarahana", "text": "Manatanteraka ao anatin'ny fotoana nambara izahay ary afaka manaraka mandritra ny fotoana lava." }
+      {
+        "title": "Famaritana",
+        "text": "Mamaritra miaraka aminao izahay ny fanapahan-kevitra hazavaina sy ny famantarana ilaina."
+      },
+      {
+        "title": "Angon-drakitra",
+        "text": "Mandinika, manadio ary manamboatra ny angon-drakitrao izahay, na mamolavola ny fanangonana azy."
+      },
+      {
+        "title": "Famakafakana sy fitaovana",
+        "text": "Manao ny famakafakana izahay ary manamboatra ny tabilao fanaraha-maso, ny tahiry na ny tatitra."
+      },
+      {
+        "title": "Fanatontosana sy fanarahana",
+        "text": "Manatanteraka ao anatin'ny fotoana nambara izahay ary afaka manaraka mandritra ny fotoana lava."
+      }
     ],
     "deliveryTitle": "Fotoana mazava",
     "deliveryText": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana. Ny tetikasa lehibe kokoa dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
@@ -173,7 +223,12 @@
     "methodTitle": "Fomba fiasa",
     "method": "Manomboka amin'ny fanapahan-kevitra tsy maintsy raisinao izahay, mitady ny angon-drakitra manazava izany, manamboatra ny fitaovana tsotra indrindra mahavita izany, ary manatanteraka ao anatin'ny fotoana fohy sy mazava.",
     "valuesTitle": "Soatoavina",
-    "values": ["Fahamarinan'ny statistika", "Fahitsiana amin'izay azo ambara avy amin'ny angon-drakitra", "Tsiambaratelon'ny angon-drakitra", "Fotoana tanterahina"]
+    "values": [
+      "Fahamarinan'ny statistika",
+      "Fahitsiana amin'izay azo ambara avy amin'ny angon-drakitra",
+      "Tsiambaratelon'ny angon-drakitra",
+      "Fotoana tanterahina"
+    ]
   },
   "faq": {
     "title": "Fanontaniana mahazatra",
@@ -302,16 +357,46 @@
     "title": "Fepetra ankapobeny amin'ny varotra",
     "draft": "Drafitra tsy maintsy hamarinin'ny mpahay lalàna alohan'ny varotra tena izy. Tsy voasoratra ireo ampahany [ATAO FENO].",
     "sections": [
-      { "title": "Tanjona", "text": "[ATAO FENO: tanjon'ny fepetra sy sahan'asa]" },
-      { "title": "Tolotra sy vidiny", "text": "Vidiny fanombohana fotsiny ny vidiny aseho, hamafisina ao amin'ny tolo-bidy. [ATAO FENO: vola, hetra, faharetan'ny vidiny]" },
-      { "title": "Baiko sy fanekena", "text": "[ATAO FENO: fiforonan'ny fifanarahana, fanekena elektronika]" },
-      { "title": "Fandoavam-bola", "text": "[ATAO FENO: tombon-trosa aloha, fomba fandoavam-bola, fe-potoana]" },
-      { "title": "Fotoana fanatontosana", "text": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana; ny tetikasa lehibe dia atolotra isaky ny ampahany, samy ao anatin'io fotoana io. [ATAO FENO: fepetra mazava, fahatarana, tranga tsy azo ihodivirana]" },
-      { "title": "Andraikitry ny mpanjifa", "text": "[ATAO FENO: fanomezana ny angon-drakitra sy ny fampahalalana ilaina]" },
-      { "title": "Fananana ara-tsaina", "text": "[ATAO FENO]" },
-      { "title": "Tsiambaratelo", "text": "[ATAO FENO]" },
-      { "title": "Andraikitra", "text": "[ATAO FENO]" },
-      { "title": "Lalàna ampiharina sy fifandirana", "text": "[ATAO FENO]" }
+      {
+        "title": "Tanjona",
+        "text": "[ATAO FENO: tanjon'ny fepetra sy sahan'asa]"
+      },
+      {
+        "title": "Tolotra sy vidiny",
+        "text": "Vidiny fanombohana fotsiny ny vidiny aseho, hamafisina ao amin'ny tolo-bidy. [ATAO FENO: vola, hetra, faharetan'ny vidiny]"
+      },
+      {
+        "title": "Baiko sy fanekena",
+        "text": "[ATAO FENO: fiforonan'ny fifanarahana, fanekena elektronika]"
+      },
+      {
+        "title": "Fandoavam-bola",
+        "text": "[ATAO FENO: tombon-trosa aloha, fomba fandoavam-bola, fe-potoana]"
+      },
+      {
+        "title": "Fotoana fanatontosana",
+        "text": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana; ny tetikasa lehibe dia atolotra isaky ny ampahany, samy ao anatin'io fotoana io. [ATAO FENO: fepetra mazava, fahatarana, tranga tsy azo ihodivirana]"
+      },
+      {
+        "title": "Andraikitry ny mpanjifa",
+        "text": "[ATAO FENO: fanomezana ny angon-drakitra sy ny fampahalalana ilaina]"
+      },
+      {
+        "title": "Fananana ara-tsaina",
+        "text": "[ATAO FENO]"
+      },
+      {
+        "title": "Tsiambaratelo",
+        "text": "[ATAO FENO]"
+      },
+      {
+        "title": "Andraikitra",
+        "text": "[ATAO FENO]"
+      },
+      {
+        "title": "Lalàna ampiharina sy fifandirana",
+        "text": "[ATAO FENO]"
+      }
     ]
   },
   "resources": {
@@ -322,7 +407,11 @@
     "back": "Hiverina any amin'ny loharano",
     "publishedOn": "Navoaka tamin'ny {date}",
     "originalLang": "Mbola tsy voadika ity lahatsoratra ity: aseho amin'ny fitenin'ny tena izy ({lang}).",
-    "languages": { "fr": "frantsay", "en": "anglisy", "mg": "malagasy" },
+    "languages": {
+      "fr": "frantsay",
+      "en": "anglisy",
+      "mg": "malagasy"
+    },
     "rss": "Fandefasana RSS"
   },
   "newsletter": {
@@ -370,5 +459,251 @@
     "serverText": "Andramo indray afaka fotoana fohy.",
     "home": "Hiverina any amin'ny fandraisana",
     "retry": "Andramo indray"
+  },
+  "docs": {
+    "common": {
+      "legalMentions": "Fanamarihana ara-dalàna",
+      "owner": "Orinasa",
+      "nif": "NIF",
+      "stat": "STAT",
+      "address": "Adiresy",
+      "page": "Pejy {n} amin'ny {total}",
+      "draft": "TSY MBOLA TAPITRA",
+      "total": "Fitambarany",
+      "description": "Fanazavana",
+      "qty": "Isa",
+      "unitPrice": "Vidiny isaky ny iray",
+      "amount": "Totalin'ny vola",
+      "lot": "Ampahany",
+      "days": "{count} andro",
+      "client": "Mpanjifa",
+      "date": "Daty",
+      "founderLine": "Solontena: {name}",
+      "todoNotice": "Ny zavatra ao anaty fononteny dia tsy maintsy fenoina alohan'ny fampiasana tena izy."
+    },
+    "quote": {
+      "title": "Tolo-bidy",
+      "validUntil": "Manan-kery hatramin'ny",
+      "deliveryRule": "Ny ampahany rehetra dia atolotra ao anatin'ny {days} andro farafahabetsany aorian'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha. Raha misy ampahany maromaro ny tetikasa, ny fotoanan'ny ampahany manaraka dia manomboka amin'ny fanekena ny fanaterana ny ampahany teo aloha.",
+      "deposit": "Tombon-trosa aloha amin'ny sonia: {percent} % ({amount})",
+      "notes": "Fanamarihana",
+      "howToAccept": "Raha hanaiky io tolo-bidy io, sokafy ny rohy voaray tamin'ny mailaka."
+    },
+    "contract": {
+      "title": "Fifanarahana momba ny asa",
+      "reference": "Tondro",
+      "parties": "Ireo mpandray anjara",
+      "provider": "Mpanome tolotra",
+      "client": "Mpanjifa",
+      "lines": "Asa",
+      "version": "Dikan'ny modely",
+      "signedBlock": "Fankatoavana an-elektronika tsotra",
+      "signedBy": "Nosoniavin'i",
+      "signedAt": "Tamin'ny",
+      "contentHash": "Rantsan-tànan'ny votoaty (SHA-256)",
+      "signatureHash": "Rantsan-tànan'ny sonia (SHA-256)",
+      "notSigned": "Tsy mbola nosoniavina"
+    },
+    "invoice": {
+      "title": "Faktiora",
+      "kinds": {
+        "acompte": "Faktiora tombon-trosa aloha",
+        "solde": "Faktiora ny sisa",
+        "boutique": "Faktiora",
+        "abonnement": "Faktiora famandrihana"
+      },
+      "issuedAt": "Natao tamin'ny",
+      "dueDate": "Aloa alohan'ny",
+      "paid": "VOALOA",
+      "paidOn": "Naloa tamin'ny",
+      "paymentTitle": "Fandoavam-bola",
+      "paymentTodo": "[HOFENOINA: fampahalalana momba ny fandoavam-bola]",
+      "reference": "Tondro"
+    },
+    "clauses": {
+      "object": {
+        "title": "1. Zava-misy",
+        "text": "Ny mpanome tolotra dia manao ho an'ny mpanjifa ny asa voalaza ao amin'ny tabilaon'ny asa. Ny zavatra atolotra isaky ny andalana dia ireo an'ny tolotra na an'ny tolo-bidy mifanaraka amin'izany."
+      },
+      "price": {
+        "title": "2. Vidiny sy tombon-trosa aloha",
+        "text": "Ny vidiny manontolo dia voalaza ao amin'ny tabilaon'ny asa. Tombon-trosa aloha {percent} % no aloa amin'ny sonia. Ny sisa dia aseho amin'ny faktiora ny sisa."
+      },
+      "delay": {
+        "title": "3. Fotoana",
+        "text": "Ny ampahany rehetra dia atolotra ao anatin'ny {days} andro farafahabetsany aorian'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha. Raha misy ampahany maromaro ny tetikasa, ny fotoanan'ny ampahany manaraka dia manomboka amin'ny fanekena ny fanaterana ny ampahany teo aloha."
+      },
+      "duties": {
+        "title": "4. Adidin'ny mpanjifa",
+        "text": "[TODO_CONTENU: fanomezana angon-drakitra, fankatoavana ny zavatra atolotra, fotoana famaliana, soratana miaraka amin'ny mpahay lalàna.]"
+      },
+      "ip": {
+        "title": "5. Fananana ara-tsaina",
+        "text": "[TODO_CONTENU: fananana sy zon'ny fampiasana ny zavatra atolotra, soratana miaraka amin'ny mpahay lalàna.]"
+      },
+      "confidentiality": {
+        "title": "6. Tsiambaratelo sy angona manokana",
+        "text": "[TODO_CONTENU: tsiambaratelo sy fikarakarana ny angona manokana, soratana miaraka amin'ny mpahay lalàna.]"
+      },
+      "liability": {
+        "title": "7. Andraikitra",
+        "text": "[TODO_CONTENU: andraikitra sy ny fetrany, soratana miaraka amin'ny mpahay lalàna.]"
+      },
+      "law": {
+        "title": "8. Lalàna ampiharina sy resaka",
+        "text": "[TODO_CONTENU: lalàna ampiharina, fitsarana sy fandaminana ny resaka, soratana miaraka amin'ny mpahay lalàna.]"
+      }
+    },
+    "electronicNotice": "Ity fifanarahana ity dia ekena amin'ny sonia an-elektronika tsotra: anarana nosoratana, tsanganana nosoratana, ora sy rantsan-tànan'ny votoaty. Tsy sonia an-elektronika voatokana izany. Ny andalana misy marika TODO_CONTENU dia tsy maintsy ekena amin'ny mpahay lalàna alohan'ny fampiasana tena izy."
+  },
+  "quote": {
+    "metaTitle": "Ny tolo-bidinao",
+    "title": "Tolo-bidy {number}",
+    "for": "Natao ho an'i {name}",
+    "validUntil": "Manan-kery hatramin'ny {date}",
+    "lineHeader": "Asa",
+    "qty": "Isa",
+    "unit": "Vidiny isaky ny iray",
+    "delay": "Fotoana",
+    "delayValue": "{count} andro farafahabetsany",
+    "total": "Fitambarany",
+    "deposit": "Tombon-trosa aloha amin'ny sonia: {percent} % dia {amount}",
+    "deliveryRule": "Ny ampahany rehetra dia atolotra ao anatin'ny {days} andro farafahabetsany aorian'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha.",
+    "notes": "Fanamarihana",
+    "downloadPdf": "Alaina ny tolo-bidy (PDF)",
+    "accept": "Ekeko ity tolo-bidy ity",
+    "acceptHint": "Aorian'izay dia handeha hanao sonia ny fifanarahana ianao.",
+    "refuse": "Very ity tolo-bidy ity",
+    "refuseReason": "Antony tsy fanekena (tsy voatery)",
+    "refuseConfirm": "Hamafiso ny tsy fanekena",
+    "cancel": "Foana",
+    "accepted": "Voaaiky ny tolo-bidy tamin'ny {date}.",
+    "goSign": "Vakio ary soniavo ny fifanarahana",
+    "signed": "Voasonia ny fifanarahana: jereo ny manaraka.",
+    "refused": "Nolavinao ity tolo-bidy ity. Misaotra ny valinteninao.",
+    "expired": "Tapitra ny fe-potoanan'ity tolo-bidy ity. Mifandraisa aminay mba hahazoana vaovao.",
+    "invalidTitle": "Rohy tsy mety",
+    "invalid": "Tsy mety na nosoloina ity rohy tolo-bidy ity. Mifandraisa aminay mba handraisanao rohy vaovao.",
+    "error": "Nisy fahadisoana. Andramo indray, na mifandraisa aminay."
+  },
+  "contractPage": {
+    "metaTitle": "Fifanarahana momba ny asa",
+    "title": "Fifanarahana {reference}",
+    "intro": "Vakio tsara ny fifanarahana etsy ambany. Ny soniao dia fankatoavana an-elektronika tsotra.",
+    "version": "Dikan'ny modely: {version}",
+    "draftWarning": "Tsy mbola nohamarinin'ny mpahay lalàna ity modelin'ny fifanarahana ity.",
+    "lines": "Asa",
+    "total": "Fitambarany: {amount}",
+    "depositLine": "Tombon-trosa aloha {percent} %: {amount}",
+    "signerName": "Ny anaranao feno (soniana)",
+    "accept": "Namaky ny fifanarahana aho ary manaiky azy. Azoko fa fankatoavana an-elektronika tsotra izany, fa tsy sonia an-elektronika voatokana.",
+    "sign": "Soniavo ny fifanarahana",
+    "signing": "Eo am-panoniavana…",
+    "signedTitle": "Voasonia ny fifanarahana",
+    "signedText": "Nosoniavin'i {name} tamin'ny {date}.",
+    "nextStep": "Dingana manaraka: ny fandoavana ny tombon-trosa aloha {amount}. Ny fotoana fanaterana dia manomboka rehefa voaray izany. Hifandray aminao izahay momba ny fomba fandoavam-bola.",
+    "downloadContract": "Alaina ny fifanarahana (PDF)",
+    "downloadInvoice": "Alaina ny faktioran'ny tombon-trosa aloha (PDF)",
+    "notAvailable": "Tsy mbola azo ny fifanarahana: ekeo aloha ny tolo-bidy.",
+    "errors": {
+      "name": "Soraty ny anaranao feno.",
+      "accept": "Soraty ny tsanganana mba hanonia.",
+      "generic": "Tsy lasa ny sonia. Andramo indray, na mifandraisa aminay.",
+      "rate": "Be loatra ny andrana. Andramo indray any aoriana."
+    }
+  },
+  "cart": {
+    "metaTitle": "Harona",
+    "title": "Ny haronao",
+    "empty": "Foana ny haronao.",
+    "browse": "Jereo ny tolotra",
+    "order": "Alamino",
+    "added": "Nampiana tao amin'ny harona",
+    "remove": "Esory",
+    "qty": "Isa",
+    "lineTotal": "Fitambarany kely",
+    "total": "Fitambarany",
+    "deposit": "Tombon-trosa aloha amin'ny fanafarana ({percent} %): {amount}",
+    "delay": "Atolotra ao anatin'ny {days} andro farafahabetsany aorian'ny fanombohana",
+    "continue": "Tohizo ny fanafarana",
+    "closedTitle": "Tsy ho ela ny fanafarana an-tserasera",
+    "closed": "Tsy mbola misokatra ny fanafarana an-tserasera. Angataho ny tolo-bidy: hamaly haingana izahay.",
+    "quote": "Angataho ny tolo-bidy",
+    "notOrderable": "Amin'ny tolo-bidy no amidy io tolotra io.",
+    "unavailable": "Tsy misy intsony ny entana iray ao amin'ny haronao. Nesorina izy.",
+    "errors": {
+      "generic": "Nisy fahadisoana. Andramo indray.",
+      "rate": "Be loatra ny harona noforonina avy amin'ny fifandraisanao. Andramo indray any aoriana."
+    }
+  },
+  "order": {
+    "metaTitle": "Fanafarana",
+    "title": "Ataovy tapitra ny fanafaranao",
+    "intro": "Ireto fampahalalana ireto dia ahafahanay manomboka tsy very fotoana: ny fotoana fanaterana dia manomboka rehefa voaray ny tombon-trosa aloha.",
+    "yourDetails": "Ny mombamomba anao",
+    "name": "Anarana feno",
+    "email": "Mailaka",
+    "phone": "Telefaona",
+    "country": "Firenena",
+    "brief": "Fanazavana ny tetikasanao",
+    "organisation": "Fikambanana",
+    "sector": "Sehatra",
+    "sectors": {
+      "agriculture": "Fambolena",
+      "peche": "Jono",
+      "elevage": "Fiompiana",
+      "environnement": "Tontolo iainana",
+      "autre": "Hafa"
+    },
+    "goal": "Tanjona: inona no tianao hahazoana?",
+    "goalHelp": "Tsy latsaky ny 20 tarehintsoratra.",
+    "dataDescription": "Ny angon-drakitrao: endrika, habetsany, toetrany",
+    "dataDescriptionHelp": "Ohatra: rakitra Excel misy andalana 300, fanadihadiana an-taratasy, tsy mbola misy angona.",
+    "dataLink": "Rohy mankany amin'ny angon-drakitrao (tsy voatery)",
+    "dataLinkHelp": "Rohy https mankany amin'ny lahatahiry iombonana. Ny fandefasana rakitra mivantana dia ho avy miaraka amin'ny toeran'ny mpanjifa.",
+    "optional": "tsy voatery",
+    "summary": "Fehiny",
+    "total": "Fitambarany: {amount}",
+    "deposit": "Tombon-trosa aloha amin'ny fanafarana ({percent} %): {amount}",
+    "balance": "Ny sisa: {amount}",
+    "deadline": "Faran'ny fotoana fanaterana tombanana: {date} farafahatarany, raha voaray anio ny tombon-trosa aloha.",
+    "deadlineLot": "{label}: farafahatarany {date}",
+    "terms": "Manaiky ny fepetra ankapobeny amin'ny varotra sy ny fifanarahana momba ny asa aho. Azoko fa fankatoavana an-elektronika tsotra izany.",
+    "termsLinks": "Vakio ny fepetra amin'ny varotra",
+    "signerName": "Anarana nosoratana soniana",
+    "submit": "Hamafiso ny fanafarana",
+    "submitting": "Eo am-pamafisana…",
+    "backToCart": "Ovay ny harona",
+    "errors": {
+      "name_required": "Soraty ny anaranao (tsy latsaky ny 2 tarehintsoratra).",
+      "email_invalid": "Soraty mailaka marina.",
+      "goal_short": "Faritano ny tanjonao amin'ny 20 tarehintsoratra farafahakeliny.",
+      "data_short": "Faritano ny angon-drakitrao amin'ny 10 tarehintsoratra farafahakeliny.",
+      "link_invalid": "Tsy maintsy manomboka amin'ny https:// ny rohy.",
+      "terms_required": "Tsy maintsy manaiky ny fepetra amin'ny varotra sy ny fifanarahana ianao.",
+      "key_invalid": "Tapitra ny fandrafetana: alefaso indray ny pejy.",
+      "price_changed": "Niova ny vidiny hatramin'ny nasehoana. Hamarino ny fehiny dia ataovy indray ny fanamafisana.",
+      "closed": "Tsy mbola misokatra ny fanafarana an-tserasera.",
+      "empty": "Foana ny haronao.",
+      "rate": "Be loatra ny fanafarana avy amin'ny fifandraisanao. Andramo indray any aoriana.",
+      "generic": "Tsy lasa ny fanafarana. Andramo indray, na mifandraisa aminay."
+    },
+    "doneTitle": "Voasoratra ny fanafarana {number}",
+    "doneText": "Misaotra. Voasonia ny fifanarahana ary natao ny faktioran'ny tombon-trosa aloha. Hifandray aminao izahay momba ny fandoavana ny tombon-trosa aloha {amount}. Ny fotoana fanaterana dia manomboka rehefa voaray izany.",
+    "doneBookmark": "Tehirizo ity pejy ity: manaraka ny fandehanan'ny fanafaranao izy.",
+    "status": {
+      "en_attente_paiement": "Miandry ny tombon-trosa aloha",
+      "paye": "Voaloa",
+      "en_cours": "Eo am-pikarakarana",
+      "livre": "Voatolotra",
+      "annule": "Nofoanana"
+    },
+    "lots": "Fandaharam-pamindrana",
+    "lotDue": "Ampahany {no}: farafahatarany {date}",
+    "lotWaiting": "Ampahany {no}: manomboka rehefa voaray ny tombon-trosa aloha",
+    "lotDelivered": "Ampahany {no}: voatolotra tamin'ny {date}",
+    "downloadContract": "Alaina ny fifanarahana (PDF)",
+    "downloadInvoice": "Alaina ny faktioran'ny tombon-trosa aloha (PDF)",
+    "invalid": "Tsy mety ity rohy fanafarana ity."
   }
 }

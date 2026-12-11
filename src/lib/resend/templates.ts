@@ -31,7 +31,7 @@ function siteBase(): string {
 }
 
 /** Gabarit commun : le logo est un PNG hébergé sur le site (pas de SVG dans les e-mails). */
-function wrap(body: string, footer = ""): string {
+export function wrap(body: string, footer = ""): string {
   const base = siteBase();
   const logo = base
     ? `<p><img src="${base}/brand/logo-compact-clair.png" width="160" alt="AFLEC" style="height:auto"></p>`
@@ -41,7 +41,7 @@ function wrap(body: string, footer = ""): string {
   }</div>`;
 }
 
-const paragraphs = (lines: string[]) => lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("");
+export const paragraphs = (lines: string[]) => lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("");
 
 /** E-mail interne (en français) : récapitulatif complet de la demande. */
 export function ownerMail(d: LeadEmailData): Mail {

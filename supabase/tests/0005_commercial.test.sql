@@ -146,8 +146,12 @@ begin
   -- commande directe : prix recalculés par la base
   r := public.create_order('{"name":"Acheteur","email":"buyer@example.test"}'::jsonb,
         '[{"code":"diagnostic","qty":1},{"code":"tableau-de-bord","qty":2}]'::jsonb, '{"organisation":"X"}'::jsonb,
-        'fr', 'idem-key-0123456789', 'tokenhash1', 'cgv-test', '{}'::jsonb, 'Acheteur Test', 'iph', 50, (500000 + 2*1500000) * 100);
+        'fr', 'idem-key-0123456789', 'tokenhash1', 'cgv-test', '{"reference":"__ORDER_NUMBER__"}'::jsonb, 'Acheteur Test', 'iph', 50, (500000 + 2*1500000) * 100);
   if (r->>'created')::boolean is not true then raise exception 'commande non créée'; end if;
+  if (select body_snapshot->>'reference' from public.contracts where order_id = (r->>'order_id')::uuid) <> r->>'number' then
+    raise exception 'le contrat ne porte pas le numéro de commande';
+  end if;
+  if r->>'number' !~ '^CMD-[0-9]{4}-[0-9]{4}$' then raise exception 'numéro de commande mal formé'; end if;
   if (select total_cents from public.orders where id = (r->>'order_id')::uuid) <> (500000 + 2*1500000) * 100 then raise exception 'total commande incorrect'; end if;
   if (select total_cents from public.invoices where id = (r->>'invoice_id')::uuid) <> (500000 + 2*1500000) * 50 then raise exception 'acompte commande incorrect'; end if;
   if (select status from public.contracts where order_id = (r->>'order_id')::uuid) <> 'signe' then raise exception 'contrat non signé'; end if;
