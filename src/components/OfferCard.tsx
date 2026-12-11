@@ -20,7 +20,7 @@ export function OfferCard({ offer, locale, settings }: { offer: Offer; locale: s
           href={`/offres/${offer.slug}`}
           className="rounded bg-ink px-4 py-2 text-sm font-semibold text-paper hover:opacity-90"
         >
-          {offer.orderable ? t("common.order") : t("offers.title")}
+          {offer.orderable && settings.orderingEnabled ? t("common.order") : t("offers.title")}
         </Link>
       </div>
     </article>

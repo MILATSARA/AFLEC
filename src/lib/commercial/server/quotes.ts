@@ -1,8 +1,9 @@
 import "server-only";
+import { after } from "next/server";
 import { site } from "@/config/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
-import { hashToken, makeToken } from "@/lib/newsletter";
+import { makeToken } from "@/lib/newsletter";
 import { formatDate } from "@/lib/format";
 import { getSettings } from "@/lib/settings";
 import { sendMail } from "@/lib/resend/send";
@@ -20,6 +21,7 @@ import {
   validateDraft,
   type DraftIssue,
   type QuoteDraft,
+  type QuoteStatus,
 } from "../quote";
 import { madagascarDate } from "../clock";
 import { findQuoteByToken, getQuoteBundle, toCurrency, toLocale, type QuoteBundle } from "./data";
@@ -27,7 +29,7 @@ import { getDocument } from "./documents";
 
 type Fail<T extends string = string> = { ok: false; code: T };
 
-export async function audit(actor: string, action: string, entity: string, entityId: string, meta: Json = {}) {
+export async function audit(actor: string, action: string, entity: string, entityId: string, meta: NonNullable<Json> = {}) {
   const db = createAdminClient();
   await db.from("audit_log").insert({ actor, action, entity, entity_id: entityId, meta });
 }
@@ -47,7 +49,7 @@ export async function upsertClient(c: QuoteDraft["client"]): Promise<string> {
   const email = c.email.toLowerCase();
   const { data: existing } = await db.from("clients").select("*").eq("email", email).maybeSingle();
   if (existing) {
-    const patch: Record<string, string> = {};
+    const patch: { organisation?: string; phone?: string; country?: string } = {};
     if (!existing.organisation && c.organisation) patch.organisation = c.organisation;
     if (!existing.phone && c.phone) patch.phone = c.phone;
     if (!existing.country && c.country) patch.country = c.country;
@@ -76,7 +78,7 @@ export async function upsertClient(c: QuoteDraft["client"]): Promise<string> {
 function itemRows(quoteId: string, draft: QuoteDraft) {
   return draft.items.map((i, position) => ({
     quote_id: quoteId,
-    label: Object.fromEntries(Object.entries(i.label).filter(([, v]) => v)) as Json,
+    label: Object.fromEntries(Object.entries(i.label).filter(([, v]) => v)) as NonNullable<Json>,
     qty: i.qty,
     unit_price_cents: toMinor(i.unitPrice),
     lot_no: i.lotNo,
@@ -100,7 +102,7 @@ export async function saveQuoteDraft(input: unknown, actor: string, id?: string)
     currency: draft.currency,
     locale: draft.locale,
     valid_until: draft.validUntil ?? null,
-    notes: { text: draft.notes } as Json,
+    notes: { text: draft.notes } as NonNullable<Json>,
     total_cents: v.totalCents,
   };
 
@@ -182,7 +184,7 @@ export async function sendQuote(id: string, actor: string): Promise<SendResult> 
 export async function resendQuote(id: string, actor: string): Promise<SendResult> {
   const b = await getQuoteBundle(id);
   if (!b) return { ok: false, code: "not_found" };
-  if (effectiveQuoteStatus(b.quote.status, b.quote.valid_until) !== "envoye") return { ok: false, code: "not_sendable" };
+  if (effectiveQuoteStatus(b.quote.status as QuoteStatus, b.quote.valid_until) !== "envoye") return { ok: false, code: "not_sendable" };
   const { token, hash } = makeToken();
   const db = createAdminClient();
   const { error } = await db.from("quotes").update({ public_token_hash: hash }).eq("id", id).eq("status", "envoye");
@@ -214,7 +216,7 @@ export async function acceptQuoteByToken(token: string): Promise<AcceptResult> {
   if (!b) return { ok: false, code: "invalid" };
   if (b.quote.status === "accepte") return { ok: true };
   if (b.quote.status === "refuse") return { ok: false, code: "closed" };
-  if (!canAcceptQuote(b.quote.status, b.quote.valid_until)) return { ok: false, code: "expired" };
+  if (!canAcceptQuote(b.quote.status as QuoteStatus, b.quote.valid_until)) return { ok: false, code: "expired" };
 
   const locale = toLocale(b.quote.locale);
   const { depositPercent } = await getSettings();
@@ -246,13 +248,16 @@ export async function acceptQuoteByToken(token: string): Promise<AcceptResult> {
     return { ok: false, code: "error" };
   }
 
-  await sendMail(b.client.email, quoteAcceptedMail(locale, { name: b.client.name, number: b.quote.number, url: `${quoteUrl(site.url, locale, token)}/contrat` }));
-  await notifyOwner(
-    `Devis ${b.quote.number} accepté`,
-    [`${b.client.name} (${b.client.email}) a accepté le devis ${b.quote.number}.`, "Le contrat attend sa signature."],
-    b.client.email,
-    `/admin/devis/${b.quote.id}`,
-  );
+  // Effets secondaires après la réponse : le client n'attend ni l'e-mail ni la notification.
+  after(async () => {
+    await sendMail(b.client.email, quoteAcceptedMail(locale, { name: b.client.name, number: b.quote.number, url: `${quoteUrl(site.url, locale, token)}/contrat` }));
+    await notifyOwner(
+      `Devis ${b.quote.number} accepté`,
+      [`${b.client.name} (${b.client.email}) a accepté le devis ${b.quote.number}.`, "Le contrat attend sa signature."],
+      b.client.email,
+      `/admin/devis/${b.quote.id}`,
+    );
+  });
   return { ok: true };
 }
 
@@ -260,7 +265,7 @@ export async function refuseQuoteByToken(token: string, reason: string): Promise
   const b = await findQuoteByToken(token);
   if (!b) return { ok: false, code: "invalid" };
   if (b.quote.status === "refuse") return { ok: true };
-  if (!canAcceptQuote(b.quote.status, b.quote.valid_until)) return { ok: false, code: "closed" };
+  if (!canAcceptQuote(b.quote.status as QuoteStatus, b.quote.valid_until)) return { ok: false, code: "closed" };
   const db = createAdminClient();
   const { data } = await db
     .from("quotes")
@@ -271,12 +276,14 @@ export async function refuseQuoteByToken(token: string, reason: string): Promise
     .maybeSingle();
   if (!data) return { ok: false, code: "closed" };
   if (b.quote.lead_id) await db.from("leads").update({ status: "perdu" }).eq("id", b.quote.lead_id);
-  await notifyOwner(
-    `Devis ${b.quote.number} refusé`,
-    [`${b.client.name} a refusé le devis ${b.quote.number}.`, reason.trim() ? `Motif : ${reason.trim().slice(0, 1000)}` : "Aucun motif indiqué."],
-    b.client.email,
-    `/admin/devis/${b.quote.id}`,
-  );
+  after(async () => {
+    await notifyOwner(
+      `Devis ${b.quote.number} refusé`,
+      [`${b.client.name} a refusé le devis ${b.quote.number}.`, reason.trim() ? `Motif : ${reason.trim().slice(0, 1000)}` : "Aucun motif indiqué."],
+      b.client.email,
+      `/admin/devis/${b.quote.id}`,
+    );
+  });
   return { ok: true };
 }
 
@@ -315,26 +322,28 @@ export async function signQuoteContract(
 
   const locale = toLocale(b.quote.locale);
   const dep = depositCents(b.quote.total_cents, contract.deposit_percent);
-  await sendMail(
-    b.client.email,
-    contractSignedMail(locale, {
-      name: b.client.name,
-      reference: b.quote.number,
-      deposit: formatMoney(dep, toCurrency(b.quote.currency), locale),
-      url: `${quoteUrl(site.url, locale, token)}/contrat`,
-    }),
-  );
-  await notifyOwner(
-    `Contrat signé : ${b.quote.number}`,
-    [
-      `${b.client.name} (${b.client.email}) a signé le contrat du devis ${b.quote.number}.`,
-      `Acompte à encaisser : ${formatMoney(dep, toCurrency(b.quote.currency), "fr")}. L'horloge des 5 jours démarre à votre confirmation de l'acompte.`,
-    ],
-    b.client.email,
-    `/admin/contrats/${contract.id}`,
-  );
-  // Conserve les PDF définitifs dans le bucket privé.
-  const { data: inv } = await db.from("invoices").select("id").eq("contract_id", contract.id).eq("kind", "acompte").maybeSingle();
-  await Promise.all([getDocument("contrat", contract.id), inv ? getDocument("facture", inv.id) : null]).catch(() => null);
+  after(async () => {
+    await sendMail(
+      b.client.email,
+      contractSignedMail(locale, {
+        name: b.client.name,
+        reference: b.quote.number,
+        deposit: formatMoney(dep, toCurrency(b.quote.currency), locale),
+        url: `${quoteUrl(site.url, locale, token)}/contrat`,
+      }),
+    );
+    await notifyOwner(
+      `Contrat signé : ${b.quote.number}`,
+      [
+        `${b.client.name} (${b.client.email}) a signé le contrat du devis ${b.quote.number}.`,
+        `Acompte à encaisser : ${formatMoney(dep, toCurrency(b.quote.currency), "fr")}. L'horloge des 5 jours démarre à votre confirmation de l'acompte.`,
+      ],
+      b.client.email,
+      `/admin/contrats/${contract.id}`,
+    );
+    // Conserve les PDF définitifs dans le bucket privé.
+    const { data: inv } = await db.from("invoices").select("id").eq("contract_id", contract.id).eq("kind", "acompte").maybeSingle();
+    await Promise.all([getDocument("contrat", contract.id), inv ? getDocument("facture", inv.id) : null]).catch(() => null);
+  });
   return { ok: true };
 }

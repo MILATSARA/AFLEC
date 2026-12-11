@@ -1,6 +1,7 @@
 import "server-only";
-import { createHmac } from "node:crypto";
+import { createHmac, randomBytes } from "node:crypto";
 import { cookies } from "next/headers";
+import { after } from "next/server";
 import { site } from "@/config/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
@@ -17,6 +18,7 @@ import {
   orderSubmitSchema,
   orderUrl,
   priceCart,
+  summarizeOrder,
   type CartLine,
   type CatalogService,
   type PricedLine,
@@ -152,6 +154,13 @@ export async function loadPricedCart(): Promise<{ items: PricedLine[]; totalCent
 // Commande directe
 // ---------------------------------------------------------------------------
 
+/** Données de la page de commande : panier chiffré, récapitulatif, et une clé d'idempotence neuve. */
+export async function prepareOrder() {
+  const [cart, settings] = await Promise.all([loadPricedCart(), getSettings()]);
+  const summary = cart.items.length ? summarizeOrder(cart.items, settings.depositPercent, new Date()) : null;
+  return { ...cart, settings, summary, idempotencyKey: randomBytes(18).toString("base64url") };
+}
+
 /**
  * Jeton de suivi déterministe : dérivé de la clé d'idempotence par HMAC. Si le client valide deux fois,
  * la seconde requête retrouve le même lien (la base ne stocke que l'empreinte).
@@ -249,7 +258,8 @@ export async function submitOrder(
     const r = data as { created: boolean; order_id: string; number: string; contract_id: string; invoice_id: string | null };
     if (r.created) {
       await clearCart();
-      await afterOrder(r, input.client.email, input.client.name, locale, token, priced.totalCents, settings.depositPercent);
+      // E-mails et PDF après la réponse : le client voit sa commande sans attendre.
+      after(() => afterOrder(r, input.client.email, input.client.name, locale, token, priced.totalCents, settings.depositPercent));
     }
     return { ok: true, token, number: r.number, created: r.created };
   } catch {

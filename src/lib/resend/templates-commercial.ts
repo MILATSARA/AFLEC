@@ -132,3 +132,40 @@ export function contractSignedMail(locale: Locale, d: ContractSignedMailData): M
 export function internalMail(subject: string, lines: string[], adminUrl?: string): Mail {
   return build(subject, lines, adminUrl ? { url: adminUrl, label: "Ouvrir dans l'administration" } : null, []);
 }
+
+export interface DepositReceivedMailData {
+  name: string;
+  reference: string;
+  /** Date limite du premier lot, déjà formatée. */
+  dueDate: string;
+  /** Page de suivi si elle existe (commande), sinon null. */
+  url: string | null;
+}
+
+const depositReceived: Record<Locale, (d: DepositReceivedMailData) => Mail> = {
+  fr: (d) =>
+    build(
+      `Acompte reçu : ${d.reference}`,
+      [`Bonjour ${d.name},`, `Nous avons bien reçu l'acompte de ${d.reference}. Le délai de livraison court dès aujourd'hui : le premier lot vous est remis au plus tard le ${d.dueDate}.`],
+      d.url ? { url: d.url, label: "Suivre l'avancement" } : null,
+      ["Si une information manque pour tenir ce délai, nous vous le signalons sans attendre."],
+    ),
+  en: (d) =>
+    build(
+      `Deposit received: ${d.reference}`,
+      [`Hello ${d.name},`, `We have received the deposit for ${d.reference}. The delivery period starts today: the first lot is delivered no later than ${d.dueDate}.`],
+      d.url ? { url: d.url, label: "Track progress" } : null,
+      ["If anything is missing to meet this deadline, we will tell you right away."],
+    ),
+  mg: (d) =>
+    build(
+      `Voaray ny tombon-trosa aloha: ${d.reference}`,
+      [`Salama ${d.name},`, `Voaray ny tombon-trosa aloha ho an'ny ${d.reference}. Manomboka anio ny fotoana fanaterana: ny ampahany voalohany dia atolotra farafahatarany ny ${d.dueDate}.`],
+      d.url ? { url: d.url, label: "Araho ny fandehanany" } : null,
+      ["Raha misy fampahalalana tsy ampy hahatana io fe-potoana io, holazainay avy hatrany."],
+    ),
+};
+
+export function depositReceivedMail(locale: Locale, d: DepositReceivedMailData): Mail {
+  return depositReceived[locale](d);
+}

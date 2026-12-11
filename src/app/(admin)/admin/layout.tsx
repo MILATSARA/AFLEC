@@ -18,6 +18,8 @@ async function signOut() {
 
 const links = [
   { href: "/admin", label: "Demandes" },
+  { href: "/admin/devis", label: "Devis" },
+  { href: "/admin/contrats", label: "Contrats" },
   { href: "/admin/ressources", label: "Ressources" },
   { href: "/admin/newsletter", label: "Newsletter" },
   { href: "/admin/reglages", label: "Réglages" },

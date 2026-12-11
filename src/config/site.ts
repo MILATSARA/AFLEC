@@ -55,16 +55,16 @@ export interface Offer {
   deliveryDays: number;
   /** vendu par lots de 5 jours maximum */
   byLots: boolean;
-  /** Commande en ligne : activée au Prompt B (panier). */
+  /** Forfait vendable au panier (sans devis) : un seul lot de 5 jours. La commande reste fermée tant que orderingEnabled est faux. */
   orderable: boolean;
 }
 
 export const offers: Offer[] = [
-  { slug: "diagnostic", leadService: "diagnostic", priceMga: 500_000, deliveryDays: 5, byLots: false, orderable: false },
-  { slug: "tableau-de-bord", leadService: "tableau_de_bord", priceMga: 1_500_000, deliveryDays: 5, byLots: false, orderable: false },
+  { slug: "diagnostic", leadService: "diagnostic", priceMga: 500_000, deliveryDays: 5, byLots: false, orderable: true },
+  { slug: "tableau-de-bord", leadService: "tableau_de_bord", priceMga: 1_500_000, deliveryDays: 5, byLots: false, orderable: true },
   { slug: "pack-meal", leadService: "meal", priceMga: 4_000_000, deliveryDays: 5, byLots: true, orderable: false },
   { slug: "etude", leadService: "etude", priceMga: 3_000_000, deliveryDays: 5, byLots: true, orderable: false },
-  { slug: "site-impact", leadService: "site", priceMga: 2_000_000, deliveryDays: 5, byLots: false, orderable: false },
+  { slug: "site-impact", leadService: "site", priceMga: 2_000_000, deliveryDays: 5, byLots: false, orderable: true },
   { slug: "abonnement", leadService: "abonnement", priceMga: 150_000, monthly: true, deliveryDays: 5, byLots: false, orderable: false },
 ];
 

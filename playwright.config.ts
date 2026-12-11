@@ -10,6 +10,8 @@ import { defineConfig, devices } from "@playwright/test";
 export default defineConfig({
   testDir: "e2e",
   timeout: 120_000,
+  // Le serveur de développement compile chaque page à la première visite : marge large.
+  expect: { timeout: 45_000 },
   retries: 0,
   reporter: [["list"]],
   use: {
@@ -18,4 +20,8 @@ export default defineConfig({
     trace: "retain-on-failure",
   },
   projects: [{ name: "chromium", use: { ...devices["Desktop Chrome"] } }],
+  // E2E_START_SERVER=1 : démarre « next dev » (utilisé par scripts/e2e-local.mjs, qui fournit l'environnement).
+  webServer: process.env.E2E_START_SERVER
+    ? { command: "pnpm exec next dev -p 3000", url: "http://localhost:3000", reuseExistingServer: false, timeout: 180_000 }
+    : undefined,
 });

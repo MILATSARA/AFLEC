@@ -414,6 +414,7 @@
       "cart.browse",
       "cart.order",
       "cart.added",
+      "cart.update",
       "cart.remove",
       "cart.qty",
       "cart.lineTotal",

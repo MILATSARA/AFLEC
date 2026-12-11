@@ -94,3 +94,8 @@ export function estimateDeadlines(start: Date, lots: { deliveryDays: number }[])
 export function madagascarDate(now: Date): string {
   return new Date(now.getTime() + 3 * 3_600_000).toISOString().slice(0, 10);
 }
+
+/** Vrai si l'instant ISO est déjà passé (échéance dépassée). Hors composant pour rester pur à l'affichage. */
+export function isPastIso(iso: string | null | undefined, now: Date = new Date()): boolean {
+  return iso ? Date.parse(iso) < now.getTime() : false;
+}

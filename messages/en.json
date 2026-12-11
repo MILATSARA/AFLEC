@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AFLEC: econometrics and data consulting",
-    "description": "Field data turned into decisions. Diagnostics, dashboards, monitoring & evaluation and studies, delivered within 5 days of contract signature."
+    "description": "Field data turned into decisions. Diagnostics, dashboards, monitoring & evaluation and studies, delivered within 5 days of contract signature and receipt of the deposit."
   },
   "nav": {
     "home": "Home",
@@ -26,8 +26,8 @@
     "from": "From",
     "perMonth": "per month",
     "onQuote": "On quote",
-    "delivery": "Delivery: 5 days maximum from contract signature",
-    "deliveryLots": "Delivered in lots: each lot within 5 days maximum from contract signature",
+    "delivery": "Delivery: 5 days maximum from contract signature and receipt of the deposit",
+    "deliveryLots": "Delivered in lots: each lot within 5 days maximum from contract signature and receipt of the deposit",
     "deliverables": "What you receive",
     "back": "Back to offers",
     "toComplete": "[TO COMPLETE]",
@@ -57,7 +57,7 @@
     ],
     "commitTitle": "Our commitments",
     "commits": [
-      "Deliverable handed over within 5 days of contract signature.",
+      "Deliverable handed over within 5 days of contract signature and receipt of the deposit.",
       "Larger projects split into lots, each delivered within that time.",
       "Your data is handled confidentially."
     ],
@@ -155,7 +155,7 @@
       }
     ],
     "deliveryTitle": "A clear lead time",
-    "deliveryText": "Every deliverable is handed over within 5 days of contract signature. A larger project is split into lots, each delivered within that time.",
+    "deliveryText": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit. A larger project is split into lots, each delivered within that time.",
     "cta": "See offers"
   },
   "sectors": {
@@ -236,11 +236,11 @@
     "items": [
       {
         "q": "What is the delivery lead time?",
-        "a": "Every deliverable is handed over within 5 days of contract signature."
+        "a": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit."
       },
       {
         "q": "What if my project is too large for 5 days?",
-        "a": "It is split into lots. Each lot is delivered within 5 days of contract signature, never longer."
+        "a": "It is split into lots. Each lot is delivered within 5 days of contract signature and receipt of the deposit, never longer."
       },
       {
         "q": "Are the displayed prices final?",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Delivery lead times",
-        "text": "Every deliverable is handed over within 5 days of contract signature; a large project is delivered in lots, each within that time. [TO COMPLETE: precise conditions, delays, force majeure]"
+        "text": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit; a large project is delivered in lots, each within that time. [TO COMPLETE: precise conditions, delays, force majeure]"
       },
       {
         "title": "Client obligations",
@@ -619,6 +619,7 @@
     "browse": "See the offers",
     "order": "Order",
     "added": "Added to cart",
+    "update": "Update",
     "remove": "Remove",
     "qty": "Quantity",
     "lineTotal": "Subtotal",

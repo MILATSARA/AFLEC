@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AFLEC : cabinet d'études économétriques et de données",
-    "description": "Des données de terrain, transformées en décisions. Diagnostic, tableaux de bord, suivi-évaluation et études, livrés en 5 jours maximum à compter de la signature du contrat."
+    "description": "Des données de terrain, transformées en décisions. Diagnostic, tableaux de bord, suivi-évaluation et études, livrés en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte."
   },
   "nav": {
     "home": "Accueil",
@@ -26,8 +26,8 @@
     "from": "À partir de",
     "perMonth": "par mois",
     "onQuote": "Sur devis",
-    "delivery": "Livraison : 5 jours maximum à compter de la signature du contrat",
-    "deliveryLots": "Livré par lots : chaque lot en 5 jours maximum à compter de la signature du contrat",
+    "delivery": "Livraison : 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte",
+    "deliveryLots": "Livré par lots : chaque lot en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte",
     "deliverables": "Ce que vous recevez",
     "back": "Retour aux offres",
     "toComplete": "[À COMPLÉTER]",
@@ -57,7 +57,7 @@
     ],
     "commitTitle": "Nos engagements",
     "commits": [
-      "Livrable remis 5 jours maximum à compter de la signature du contrat.",
+      "Livrable remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte.",
       "Projets larges découpés en lots, chacun livré dans ce délai.",
       "Données traitées avec confidentialité."
     ],
@@ -155,7 +155,7 @@
       }
     ],
     "deliveryTitle": "Un délai clair",
-    "deliveryText": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat. Un projet plus large est découpé en lots, chacun livré dans ce délai.",
+    "deliveryText": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte. Un projet plus large est découpé en lots, chacun livré dans ce délai.",
     "cta": "Voir les offres"
   },
   "sectors": {
@@ -236,11 +236,11 @@
     "items": [
       {
         "q": "Quel est le délai de livraison ?",
-        "a": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat."
+        "a": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte."
       },
       {
         "q": "Et si mon projet est trop grand pour 5 jours ?",
-        "a": "Il est découpé en lots. Chaque lot est livré en 5 jours maximum à compter de la signature du contrat, jamais plus."
+        "a": "Il est découpé en lots. Chaque lot est livré en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte, jamais plus."
       },
       {
         "q": "Les prix affichés sont-ils définitifs ?",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Délais de livraison",
-        "text": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat ; un projet large est livré par lots, chacun dans ce délai. [À COMPLÉTER : conditions précises, retards, cas de force majeure]"
+        "text": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte ; un projet large est livré par lots, chacun dans ce délai. [À COMPLÉTER : conditions précises, retards, cas de force majeure]"
       },
       {
         "title": "Obligations du client",
@@ -619,6 +619,7 @@
     "browse": "Voir les offres",
     "order": "Commander",
     "added": "Ajouté au panier",
+    "update": "Mettre à jour",
     "remove": "Retirer",
     "qty": "Quantité",
     "lineTotal": "Sous-total",

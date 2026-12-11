@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AFLEC: biraon'ny fanadihadiana ekonometrika sy angon-drakitra",
-    "description": "Angon-drakitra tany an-tsaha, ovaina ho fanapahan-kevitra. Diagnostika, tabilao fanaraha-maso, fanaraha-maso sy fanombanana ary fanadihadiana, atolotra ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana."
+    "description": "Angon-drakitra tany an-tsaha, ovaina ho fanapahan-kevitra. Diagnostika, tabilao fanaraha-maso, fanaraha-maso sy fanombanana ary fanadihadiana, atolotra ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha."
   },
   "nav": {
     "home": "Fandraisana",
@@ -26,8 +26,8 @@
     "from": "Manomboka amin'ny",
     "perMonth": "isam-bolana",
     "onQuote": "Araka ny tolo-bidy",
-    "delivery": "Fanatontosana: 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana",
-    "deliveryLots": "Atolotra isaky ny ampahany: ny ampahany tsirairay ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana",
+    "delivery": "Fanatontosana: 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha",
+    "deliveryLots": "Atolotra isaky ny ampahany: ny ampahany tsirairay ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha",
     "deliverables": "Izay horaisinao",
     "back": "Hiverina any amin'ny tolotra",
     "toComplete": "[ATAO FENO]",
@@ -57,7 +57,7 @@
     ],
     "commitTitle": "Ny fanoloran-tenanay",
     "commits": [
-      "Ny zavatra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana.",
+      "Ny zavatra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha.",
       "Ny tetikasa lehibe dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
       "Tazonina ho tsiambaratelo ny angon-drakitra."
     ],
@@ -155,7 +155,7 @@
       }
     ],
     "deliveryTitle": "Fotoana mazava",
-    "deliveryText": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana. Ny tetikasa lehibe kokoa dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
+    "deliveryText": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha. Ny tetikasa lehibe kokoa dia zaraina ho ampahany, ary samy omena ao anatin'io fotoana io.",
     "cta": "Jereo ny tolotra"
   },
   "sectors": {
@@ -236,11 +236,11 @@
     "items": [
       {
         "q": "Impiry andro ny fotoana fanatontosana?",
-        "a": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana."
+        "a": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha."
       },
       {
         "q": "Ahoana raha lehibe loatra ny tetikasako ho an'ny 5 andro?",
-        "a": "Zaraina ho ampahany izy. Ny ampahany tsirairay dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana, tsy mihoatra."
+        "a": "Zaraina ho ampahany izy. Ny ampahany tsirairay dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha, tsy mihoatra."
       },
       {
         "q": "Mari-bidy farany ve ny vidiny aseho?",
@@ -375,7 +375,7 @@
       },
       {
         "title": "Fotoana fanatontosana",
-        "text": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana; ny tetikasa lehibe dia atolotra isaky ny ampahany, samy ao anatin'io fotoana io. [ATAO FENO: fepetra mazava, fahatarana, tranga tsy azo ihodivirana]"
+        "text": "Ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha; ny tetikasa lehibe dia atolotra isaky ny ampahany, samy ao anatin'io fotoana io. [ATAO FENO: fepetra mazava, fahatarana, tranga tsy azo ihodivirana]"
       },
       {
         "title": "Andraikitry ny mpanjifa",
@@ -619,6 +619,7 @@
     "browse": "Jereo ny tolotra",
     "order": "Alamino",
     "added": "Nampiana tao amin'ny harona",
+    "update": "Havaozina",
     "remove": "Esory",
     "qty": "Isa",
     "lineTotal": "Fitambarany kely",
