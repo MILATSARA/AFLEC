@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AFLEC : cabinet d'études économétriques et de données",
-    "description": "Des données de terrain, transformées en décisions. Diagnostic, tableaux de bord, suivi-évaluation et études, livrés en 5 jours maximum à compter de la signature du contrat."
+    "description": "Des données de terrain, transformées en décisions. Diagnostic, tableaux de bord, suivi-évaluation et études, livrés en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte."
   },
   "nav": {
     "home": "Accueil",
@@ -26,8 +26,8 @@
     "from": "À partir de",
     "perMonth": "par mois",
     "onQuote": "Sur devis",
-    "delivery": "Livraison : 5 jours maximum à compter de la signature du contrat",
-    "deliveryLots": "Livré par lots : chaque lot en 5 jours maximum à compter de la signature du contrat",
+    "delivery": "Livraison : 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte",
+    "deliveryLots": "Livré par lots : chaque lot en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte",
     "deliverables": "Ce que vous recevez",
     "back": "Retour aux offres",
     "toComplete": "[À COMPLÉTER]",
@@ -42,18 +42,33 @@
     "catalogIntro": "Choisissez un forfait : vous voyez le prix, le délai et ce que vous recevez.",
     "howTitle": "Comment ça marche",
     "steps": [
-      { "title": "Diagnostic", "text": "Nous examinons vos données et vos besoins de décision." },
-      { "title": "Outil", "text": "Nous construisons le tableau de bord, la base ou l'étude adaptés." },
-      { "title": "Suivi", "text": "Nous mettons à jour vos données et produisons un rapport régulier." }
+      {
+        "title": "Diagnostic",
+        "text": "Nous examinons vos données et vos besoins de décision."
+      },
+      {
+        "title": "Outil",
+        "text": "Nous construisons le tableau de bord, la base ou l'étude adaptés."
+      },
+      {
+        "title": "Suivi",
+        "text": "Nous mettons à jour vos données et produisons un rapport régulier."
+      }
     ],
     "commitTitle": "Nos engagements",
     "commits": [
-      "Livrable remis 5 jours maximum à compter de la signature du contrat.",
+      "Livrable remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte.",
       "Projets larges découpés en lots, chacun livré dans ce délai.",
       "Données traitées avec confidentialité."
     ],
     "domainsTitle": "Domaines d'intervention",
-    "domains": ["Agriculture", "Pêche", "Élevage", "Environnement", "Tout autre secteur disposant de données"],
+    "domains": [
+      "Agriculture",
+      "Pêche",
+      "Élevage",
+      "Environnement",
+      "Tout autre secteur disposant de données"
+    ],
     "moreTitle": "En savoir plus",
     "more": {
       "method": "Notre méthode de travail",
@@ -67,45 +82,80 @@
     "diagnostic": {
       "name": "Diagnostic Data",
       "summary": "Offre d'entrée : un audit de vos données et un plan d'action.",
-      "deliverables": ["Audit de vos données existantes", "5 à 10 indicateurs clairs", "Plan d'action"]
+      "deliverables": [
+        "Audit de vos données existantes",
+        "5 à 10 indicateurs clairs",
+        "Plan d'action"
+      ]
     },
     "tableau-de-bord": {
       "name": "Tableau de bord",
       "summary": "Un tableau de bord Power BI ou Excel pour suivre vos indicateurs.",
-      "deliverables": ["Tableau de bord Power BI ou Excel", "Connexion à vos données", "Prise en main"]
+      "deliverables": [
+        "Tableau de bord Power BI ou Excel",
+        "Connexion à vos données",
+        "Prise en main"
+      ]
     },
     "pack-meal": {
       "name": "Pack MEAL",
       "summary": "Un système de suivi-évaluation complet, livré par lots.",
-      "deliverables": ["Collecte de données avec Kobo", "Base de données", "Tableau de bord", "Formation de l'équipe"]
+      "deliverables": [
+        "Collecte de données avec Kobo",
+        "Base de données",
+        "Tableau de bord",
+        "Formation de l'équipe"
+      ]
     },
     "etude": {
       "name": "Étude économétrique ou enquête",
       "summary": "Une étude rigoureuse pour éclairer une décision, livrée par lots.",
-      "deliverables": ["Conception de la méthode", "Analyse économétrique", "Rapport de résultats"]
+      "deliverables": [
+        "Conception de la méthode",
+        "Analyse économétrique",
+        "Rapport de résultats"
+      ]
     },
     "site-impact": {
       "name": "Site ou page d'impact",
       "summary": "Complément du tableau de bord ou du pack MEAL : présentez vos résultats en ligne.",
-      "deliverables": ["Site ou page web d'impact", "Mise en ligne"]
+      "deliverables": [
+        "Site ou page web d'impact",
+        "Mise en ligne"
+      ]
     },
     "abonnement": {
       "name": "Abonnement AFLEC Suivi",
       "summary": "Mise à jour mensuelle de vos données et rapport mensuel.",
-      "deliverables": ["Mise à jour mensuelle des données", "Rapport mensuel"]
+      "deliverables": [
+        "Mise à jour mensuelle des données",
+        "Rapport mensuel"
+      ]
     }
   },
   "method": {
     "title": "Notre méthode",
     "intro": "Nous partons de la décision que vous devez prendre, puis nous construisons l'outil le plus simple qui suffit.",
     "steps": [
-      { "title": "Cadrage", "text": "Nous définissons avec vous la décision à éclairer et les indicateurs utiles." },
-      { "title": "Données", "text": "Nous examinons, nettoyons et structurons vos données, ou nous concevons leur collecte." },
-      { "title": "Analyse et outil", "text": "Nous menons l'analyse et construisons le tableau de bord, la base ou le rapport." },
-      { "title": "Livraison et suivi", "text": "Nous livrons dans le délai annoncé et pouvons assurer le suivi dans la durée." }
+      {
+        "title": "Cadrage",
+        "text": "Nous définissons avec vous la décision à éclairer et les indicateurs utiles."
+      },
+      {
+        "title": "Données",
+        "text": "Nous examinons, nettoyons et structurons vos données, ou nous concevons leur collecte."
+      },
+      {
+        "title": "Analyse et outil",
+        "text": "Nous menons l'analyse et construisons le tableau de bord, la base ou le rapport."
+      },
+      {
+        "title": "Livraison et suivi",
+        "text": "Nous livrons dans le délai annoncé et pouvons assurer le suivi dans la durée."
+      }
     ],
     "deliveryTitle": "Un délai clair",
-    "deliveryText": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat. Un projet plus large est découpé en lots, chacun livré dans ce délai.",
+    "deliveryText": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte. Un projet plus large est découpé en lots, chacun livré dans ce délai.",
     "cta": "Voir les offres"
   },
   "sectors": {
@@ -173,7 +223,12 @@
     "methodTitle": "Méthode de travail",
     "method": "Nous partons de la décision que vous devez prendre, puis nous cherchons les données qui l'éclairent, nous construisons l'outil le plus simple qui suffit, et nous le livrons dans un délai court et clair.",
     "valuesTitle": "Valeurs",
-    "values": ["Rigueur statistique", "Honnêteté sur ce que les données permettent de conclure", "Confidentialité des données", "Délais tenus"]
+    "values": [
+      "Rigueur statistique",
+      "Honnêteté sur ce que les données permettent de conclure",
+      "Confidentialité des données",
+      "Délais tenus"
+    ]
   },
   "faq": {
     "title": "Questions fréquentes",
@@ -181,11 +236,11 @@
     "items": [
       {
         "q": "Quel est le délai de livraison ?",
-        "a": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat."
+        "a": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte."
       },
       {
         "q": "Et si mon projet est trop grand pour 5 jours ?",
-        "a": "Il est découpé en lots. Chaque lot est livré en 5 jours maximum à compter de la signature du contrat, jamais plus."
+        "a": "Il est découpé en lots. Chaque lot est livré en 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte, jamais plus."
       },
       {
         "q": "Les prix affichés sont-ils définitifs ?",
@@ -302,16 +357,46 @@
     "title": "Conditions générales de vente",
     "draft": "Squelette à faire valider par un juriste avant toute vente réelle. Les passages [À COMPLÉTER] ne sont pas rédigés.",
     "sections": [
-      { "title": "Objet", "text": "[À COMPLÉTER : objet des conditions et champ d'application]" },
-      { "title": "Offres et prix", "text": "Les prix affichés sont des prix indicatifs de départ, confirmés dans la proposition. [À COMPLÉTER : devise, taxes, validité des prix]" },
-      { "title": "Commande et acceptation", "text": "[À COMPLÉTER : formation du contrat, acceptation électronique]" },
-      { "title": "Paiement", "text": "[À COMPLÉTER : acompte, moyens de paiement, échéances]" },
-      { "title": "Délais de livraison", "text": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat ; un projet large est livré par lots, chacun dans ce délai. [À COMPLÉTER : conditions précises, retards, cas de force majeure]" },
-      { "title": "Obligations du client", "text": "[À COMPLÉTER : fourniture des données et informations nécessaires]" },
-      { "title": "Propriété intellectuelle", "text": "[À COMPLÉTER]" },
-      { "title": "Confidentialité", "text": "[À COMPLÉTER]" },
-      { "title": "Responsabilité", "text": "[À COMPLÉTER]" },
-      { "title": "Droit applicable et litiges", "text": "[À COMPLÉTER]" }
+      {
+        "title": "Objet",
+        "text": "[À COMPLÉTER : objet des conditions et champ d'application]"
+      },
+      {
+        "title": "Offres et prix",
+        "text": "Les prix affichés sont des prix indicatifs de départ, confirmés dans la proposition. [À COMPLÉTER : devise, taxes, validité des prix]"
+      },
+      {
+        "title": "Commande et acceptation",
+        "text": "[À COMPLÉTER : formation du contrat, acceptation électronique]"
+      },
+      {
+        "title": "Paiement",
+        "text": "[À COMPLÉTER : acompte, moyens de paiement, échéances]"
+      },
+      {
+        "title": "Délais de livraison",
+        "text": "Tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte ; un projet large est livré par lots, chacun dans ce délai. [À COMPLÉTER : conditions précises, retards, cas de force majeure]"
+      },
+      {
+        "title": "Obligations du client",
+        "text": "[À COMPLÉTER : fourniture des données et informations nécessaires]"
+      },
+      {
+        "title": "Propriété intellectuelle",
+        "text": "[À COMPLÉTER]"
+      },
+      {
+        "title": "Confidentialité",
+        "text": "[À COMPLÉTER]"
+      },
+      {
+        "title": "Responsabilité",
+        "text": "[À COMPLÉTER]"
+      },
+      {
+        "title": "Droit applicable et litiges",
+        "text": "[À COMPLÉTER]"
+      }
     ]
   },
   "resources": {
@@ -322,7 +407,11 @@
     "back": "Retour aux ressources",
     "publishedOn": "Publié le {date}",
     "originalLang": "Cet article n'est pas encore traduit : il s'affiche dans sa langue d'origine ({lang}).",
-    "languages": { "fr": "français", "en": "anglais", "mg": "malagasy" },
+    "languages": {
+      "fr": "français",
+      "en": "anglais",
+      "mg": "malagasy"
+    },
     "rss": "Flux RSS"
   },
   "newsletter": {
@@ -370,5 +459,252 @@
     "serverText": "Réessayez dans un instant.",
     "home": "Retour à l'accueil",
     "retry": "Réessayer"
+  },
+  "docs": {
+    "common": {
+      "legalMentions": "Mentions légales",
+      "owner": "Entreprise",
+      "nif": "NIF",
+      "stat": "STAT",
+      "address": "Adresse",
+      "page": "Page {n} sur {total}",
+      "draft": "BROUILLON",
+      "total": "Total",
+      "description": "Description",
+      "qty": "Qté",
+      "unitPrice": "Prix unitaire",
+      "amount": "Montant",
+      "lot": "Lot",
+      "days": "{count} j",
+      "client": "Client",
+      "date": "Date",
+      "founderLine": "Représentant : {name}",
+      "todoNotice": "Les mentions entre crochets sont à compléter avant toute utilisation réelle."
+    },
+    "quote": {
+      "title": "Devis",
+      "validUntil": "Valable jusqu'au",
+      "deliveryRule": "Chaque lot est livré au plus tard {days} jours calendaires après la signature du contrat et la réception de l'acompte. Pour un projet en plusieurs lots, le délai du lot suivant court à partir de la livraison validée du lot précédent.",
+      "deposit": "Acompte à la signature : {percent} % ({amount})",
+      "notes": "Remarques",
+      "howToAccept": "Pour accepter ce devis, ouvrez le lien reçu par e-mail."
+    },
+    "contract": {
+      "title": "Contrat de prestation",
+      "reference": "Référence",
+      "parties": "Parties",
+      "provider": "Prestataire",
+      "client": "Client",
+      "lines": "Prestations",
+      "version": "Version du gabarit",
+      "signedBlock": "Acceptation électronique simple",
+      "signedBy": "Signé par",
+      "signedAt": "Le",
+      "contentHash": "Empreinte du contenu (SHA-256)",
+      "signatureHash": "Empreinte de la signature (SHA-256)",
+      "notSigned": "Non signé"
+    },
+    "invoice": {
+      "title": "Facture",
+      "kinds": {
+        "acompte": "Facture d'acompte",
+        "solde": "Facture de solde",
+        "boutique": "Facture",
+        "abonnement": "Facture d'abonnement"
+      },
+      "issuedAt": "Émise le",
+      "dueDate": "À régler avant le",
+      "paid": "PAYÉE",
+      "paidOn": "Payée le",
+      "paymentTitle": "Règlement",
+      "paymentTodo": "[À COMPLÉTER : coordonnées de paiement]",
+      "reference": "Référence"
+    },
+    "clauses": {
+      "object": {
+        "title": "1. Objet",
+        "text": "Le prestataire réalise pour le client les prestations décrites dans le tableau des prestations. Les livrables de chaque ligne sont ceux du forfait ou du devis correspondant."
+      },
+      "price": {
+        "title": "2. Prix et acompte",
+        "text": "Le prix total est indiqué dans le tableau des prestations. Un acompte de {percent} % est dû à la signature. Le solde fait l'objet d'une facture de solde."
+      },
+      "delay": {
+        "title": "3. Délais",
+        "text": "Chaque lot est livré au plus tard {days} jours calendaires après la signature du contrat et la réception de l'acompte. Lorsque le projet comporte plusieurs lots, le délai du lot suivant court à partir de la livraison validée du lot précédent."
+      },
+      "duties": {
+        "title": "4. Obligations du client",
+        "text": "[TODO_CONTENU : fourniture des données, validation des livrables, délais de réponse, à rédiger avec un juriste.]"
+      },
+      "ip": {
+        "title": "5. Propriété intellectuelle",
+        "text": "[TODO_CONTENU : droits d'usage et propriété des livrables, à rédiger avec un juriste.]"
+      },
+      "confidentiality": {
+        "title": "6. Confidentialité et données personnelles",
+        "text": "[TODO_CONTENU : confidentialité et traitement des données personnelles, à rédiger avec un juriste.]"
+      },
+      "liability": {
+        "title": "7. Responsabilité",
+        "text": "[TODO_CONTENU : responsabilité et limites, à rédiger avec un juriste.]"
+      },
+      "law": {
+        "title": "8. Droit applicable et litiges",
+        "text": "[TODO_CONTENU : droit applicable, juridiction et règlement des litiges, à rédiger avec un juriste.]"
+      }
+    },
+    "electronicNotice": "Ce contrat est accepté par signature électronique simple : nom saisi, case cochée, horodatage et empreinte du contenu. Il ne s'agit pas d'une signature électronique qualifiée. Les clauses marquées TODO_CONTENU doivent être validées par un juriste avant toute mise en service."
+  },
+  "quote": {
+    "metaTitle": "Votre devis",
+    "title": "Devis {number}",
+    "for": "Établi pour {name}",
+    "validUntil": "Valable jusqu'au {date}",
+    "lineHeader": "Prestation",
+    "qty": "Qté",
+    "unit": "Prix unitaire",
+    "delay": "Délai",
+    "delayValue": "{count} jours max.",
+    "total": "Total",
+    "deposit": "Acompte à la signature : {percent} % soit {amount}",
+    "deliveryRule": "Chaque lot est livré au plus tard {days} jours après la signature du contrat et la réception de l'acompte.",
+    "notes": "Remarques",
+    "downloadPdf": "Télécharger le devis (PDF)",
+    "accept": "Accepter ce devis",
+    "acceptHint": "Vous passerez ensuite à la signature du contrat.",
+    "refuse": "Refuser ce devis",
+    "refuseReason": "Motif du refus (facultatif)",
+    "refuseConfirm": "Confirmer le refus",
+    "cancel": "Annuler",
+    "accepted": "Devis accepté le {date}.",
+    "goSign": "Lire et signer le contrat",
+    "signed": "Le contrat est signé : consultez la suite.",
+    "refused": "Vous avez refusé ce devis. Merci de votre réponse.",
+    "expired": "Ce devis a expiré. Contactez-nous pour en obtenir un nouveau.",
+    "invalidTitle": "Lien invalide",
+    "invalid": "Ce lien de devis n'est pas valide ou a été remplacé. Contactez-nous pour recevoir un nouveau lien.",
+    "error": "Une erreur est survenue. Réessayez, ou contactez-nous."
+  },
+  "contractPage": {
+    "metaTitle": "Contrat de prestation",
+    "title": "Contrat {reference}",
+    "intro": "Lisez attentivement le contrat ci-dessous. Votre signature est une acceptation électronique simple.",
+    "version": "Version du gabarit : {version}",
+    "draftWarning": "Ce gabarit de contrat n'est pas encore validé par un juriste.",
+    "lines": "Prestations",
+    "total": "Total : {amount}",
+    "depositLine": "Acompte de {percent} % : {amount}",
+    "signerName": "Votre nom complet (valant signature)",
+    "accept": "J'ai lu le contrat et je l'accepte. Je comprends qu'il s'agit d'une acceptation électronique simple, et non d'une signature électronique qualifiée.",
+    "sign": "Signer le contrat",
+    "signing": "Signature en cours…",
+    "signedTitle": "Contrat signé",
+    "signedText": "Signé par {name} le {date}.",
+    "nextStep": "Prochaine étape : le règlement de l'acompte {amount}. Le délai de livraison démarre à sa réception. Nous vous contactons pour les modalités de paiement.",
+    "downloadContract": "Télécharger le contrat (PDF)",
+    "downloadInvoice": "Télécharger la facture d'acompte (PDF)",
+    "notAvailable": "Le contrat n'est pas encore disponible : acceptez d'abord le devis.",
+    "errors": {
+      "name": "Saisissez votre nom complet.",
+      "accept": "Cochez la case pour signer.",
+      "generic": "La signature a échoué. Réessayez, ou contactez-nous.",
+      "rate": "Trop de tentatives. Réessayez plus tard."
+    }
+  },
+  "cart": {
+    "metaTitle": "Panier",
+    "title": "Votre panier",
+    "empty": "Votre panier est vide.",
+    "browse": "Voir les offres",
+    "order": "Commander",
+    "added": "Ajouté au panier",
+    "update": "Mettre à jour",
+    "remove": "Retirer",
+    "qty": "Quantité",
+    "lineTotal": "Sous-total",
+    "total": "Total",
+    "deposit": "Acompte à la commande ({percent} %) : {amount}",
+    "delay": "Livraison au plus tard {days} jours après le démarrage",
+    "continue": "Passer la commande",
+    "closedTitle": "Commande en ligne bientôt disponible",
+    "closed": "La commande en ligne n'est pas encore ouverte. Demandez un devis : nous revenons vers vous rapidement.",
+    "quote": "Demander un devis",
+    "notOrderable": "Ce forfait se vend sur devis.",
+    "unavailable": "Un article de votre panier n'est plus disponible. Il a été retiré.",
+    "errors": {
+      "generic": "Une erreur est survenue. Réessayez.",
+      "rate": "Trop de paniers créés depuis votre connexion. Réessayez plus tard."
+    }
+  },
+  "order": {
+    "metaTitle": "Commande",
+    "title": "Finaliser votre commande",
+    "intro": "Ces informations nous permettent de démarrer sans perdre de temps : le délai de livraison court dès la réception de l'acompte.",
+    "yourDetails": "Vos coordonnées",
+    "name": "Nom complet",
+    "email": "E-mail",
+    "phone": "Téléphone",
+    "country": "Pays",
+    "brief": "Cadrage de votre projet",
+    "organisation": "Organisation",
+    "sector": "Secteur",
+    "sectors": {
+      "agriculture": "Agriculture",
+      "peche": "Pêche",
+      "elevage": "Élevage",
+      "environnement": "Environnement",
+      "autre": "Autre"
+    },
+    "goal": "Objectif : que voulez-vous obtenir ?",
+    "goalHelp": "Au moins 20 caractères.",
+    "dataDescription": "Vos données : format, volume, état",
+    "dataDescriptionHelp": "Exemples : fichier Excel de 300 lignes, enquête papier, aucune donnée pour l'instant.",
+    "dataLink": "Lien vers vos données (facultatif)",
+    "dataLinkHelp": "Un lien https vers un dossier partagé. Le dépôt direct de fichiers arrivera avec l'espace client.",
+    "optional": "facultatif",
+    "summary": "Récapitulatif",
+    "total": "Total : {amount}",
+    "deposit": "Acompte à la commande ({percent} %) : {amount}",
+    "balance": "Solde : {amount}",
+    "deadline": "Date limite de livraison estimée : {date} au plus tard, si l'acompte est reçu aujourd'hui.",
+    "deadlineLot": "{label} : au plus tard le {date}",
+    "terms": "J'accepte les CGV et le contrat de prestation. Je comprends qu'il s'agit d'une acceptation électronique simple.",
+    "termsLinks": "Lire les CGV",
+    "signerName": "Nom saisi valant signature",
+    "submit": "Valider la commande",
+    "submitting": "Validation…",
+    "backToCart": "Modifier le panier",
+    "errors": {
+      "name_required": "Saisissez votre nom (2 caractères minimum).",
+      "email_invalid": "Saisissez une adresse e-mail valide.",
+      "goal_short": "Décrivez votre objectif en 20 caractères au moins.",
+      "data_short": "Décrivez vos données en 10 caractères au moins.",
+      "link_invalid": "Le lien doit commencer par https://.",
+      "terms_required": "Vous devez accepter les CGV et le contrat.",
+      "key_invalid": "Formulaire expiré : rechargez la page.",
+      "price_changed": "Les prix ont changé depuis l'affichage. Vérifiez le récapitulatif puis validez de nouveau.",
+      "closed": "La commande en ligne n'est pas encore ouverte.",
+      "empty": "Votre panier est vide.",
+      "rate": "Trop de commandes depuis votre connexion. Réessayez plus tard.",
+      "generic": "La commande a échoué. Réessayez, ou contactez-nous."
+    },
+    "doneTitle": "Commande {number} enregistrée",
+    "doneText": "Merci. Votre contrat est signé et la facture d'acompte est émise. Nous vous contactons pour le règlement de l'acompte de {amount}. Le délai de livraison démarre à sa réception.",
+    "doneBookmark": "Conservez cette page : elle suit l'avancement de votre commande.",
+    "status": {
+      "en_attente_paiement": "En attente de l'acompte",
+      "paye": "Payée",
+      "en_cours": "En cours de réalisation",
+      "livre": "Livrée",
+      "annule": "Annulée"
+    },
+    "lots": "Calendrier des livraisons",
+    "lotDue": "Lot {no} : au plus tard le {date}",
+    "lotWaiting": "Lot {no} : démarre à la réception de l'acompte",
+    "lotDelivered": "Lot {no} : livré le {date}",
+    "downloadContract": "Télécharger le contrat (PDF)",
+    "downloadInvoice": "Télécharger la facture d'acompte (PDF)",
+    "invalid": "Ce lien de commande n'est pas valide."
   }
 }

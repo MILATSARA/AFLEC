@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "AFLEC: econometrics and data consulting",
-    "description": "Field data turned into decisions. Diagnostics, dashboards, monitoring & evaluation and studies, delivered within 5 days of contract signature."
+    "description": "Field data turned into decisions. Diagnostics, dashboards, monitoring & evaluation and studies, delivered within 5 days of contract signature and receipt of the deposit."
   },
   "nav": {
     "home": "Home",
@@ -26,8 +26,8 @@
     "from": "From",
     "perMonth": "per month",
     "onQuote": "On quote",
-    "delivery": "Delivery: 5 days maximum from contract signature",
-    "deliveryLots": "Delivered in lots: each lot within 5 days maximum from contract signature",
+    "delivery": "Delivery: 5 days maximum from contract signature and receipt of the deposit",
+    "deliveryLots": "Delivered in lots: each lot within 5 days maximum from contract signature and receipt of the deposit",
     "deliverables": "What you receive",
     "back": "Back to offers",
     "toComplete": "[TO COMPLETE]",
@@ -42,18 +42,33 @@
     "catalogIntro": "Pick a package: you see the price, the lead time and what you receive.",
     "howTitle": "How it works",
     "steps": [
-      { "title": "Diagnostic", "text": "We review your data and your decision needs." },
-      { "title": "Tool", "text": "We build the dashboard, database or study that fits." },
-      { "title": "Follow-up", "text": "We update your data and produce a regular report." }
+      {
+        "title": "Diagnostic",
+        "text": "We review your data and your decision needs."
+      },
+      {
+        "title": "Tool",
+        "text": "We build the dashboard, database or study that fits."
+      },
+      {
+        "title": "Follow-up",
+        "text": "We update your data and produce a regular report."
+      }
     ],
     "commitTitle": "Our commitments",
     "commits": [
-      "Deliverable handed over within 5 days of contract signature.",
+      "Deliverable handed over within 5 days of contract signature and receipt of the deposit.",
       "Larger projects split into lots, each delivered within that time.",
       "Your data is handled confidentially."
     ],
     "domainsTitle": "Fields of work",
-    "domains": ["Agriculture", "Fisheries", "Livestock", "Environment", "Any other sector with data"],
+    "domains": [
+      "Agriculture",
+      "Fisheries",
+      "Livestock",
+      "Environment",
+      "Any other sector with data"
+    ],
     "moreTitle": "Learn more",
     "more": {
       "method": "Our way of working",
@@ -67,45 +82,80 @@
     "diagnostic": {
       "name": "Data Diagnostic",
       "summary": "Entry offer: an audit of your data and an action plan.",
-      "deliverables": ["Audit of your existing data", "5 to 10 clear indicators", "Action plan"]
+      "deliverables": [
+        "Audit of your existing data",
+        "5 to 10 clear indicators",
+        "Action plan"
+      ]
     },
     "tableau-de-bord": {
       "name": "Dashboard",
       "summary": "A Power BI or Excel dashboard to track your indicators.",
-      "deliverables": ["Power BI or Excel dashboard", "Connection to your data", "Hands-on introduction"]
+      "deliverables": [
+        "Power BI or Excel dashboard",
+        "Connection to your data",
+        "Hands-on introduction"
+      ]
     },
     "pack-meal": {
       "name": "MEAL Pack",
       "summary": "A complete monitoring & evaluation system, delivered in lots.",
-      "deliverables": ["Data collection with Kobo", "Database", "Dashboard", "Team training"]
+      "deliverables": [
+        "Data collection with Kobo",
+        "Database",
+        "Dashboard",
+        "Team training"
+      ]
     },
     "etude": {
       "name": "Econometric study or survey",
       "summary": "A rigorous study to inform a decision, delivered in lots.",
-      "deliverables": ["Method design", "Econometric analysis", "Results report"]
+      "deliverables": [
+        "Method design",
+        "Econometric analysis",
+        "Results report"
+      ]
     },
     "site-impact": {
       "name": "Impact website or page",
       "summary": "Complements the dashboard or MEAL pack: present your results online.",
-      "deliverables": ["Impact website or web page", "Going live"]
+      "deliverables": [
+        "Impact website or web page",
+        "Going live"
+      ]
     },
     "abonnement": {
       "name": "AFLEC Follow-up subscription",
       "summary": "Monthly data update and monthly report.",
-      "deliverables": ["Monthly data update", "Monthly report"]
+      "deliverables": [
+        "Monthly data update",
+        "Monthly report"
+      ]
     }
   },
   "method": {
     "title": "Our method",
     "intro": "We start from the decision you must make, then build the simplest tool that is enough.",
     "steps": [
-      { "title": "Scoping", "text": "Together we define the decision to inform and the useful indicators." },
-      { "title": "Data", "text": "We review, clean and structure your data, or design how it is collected." },
-      { "title": "Analysis and tool", "text": "We run the analysis and build the dashboard, database or report." },
-      { "title": "Delivery and follow-up", "text": "We deliver within the announced lead time and can provide ongoing follow-up." }
+      {
+        "title": "Scoping",
+        "text": "Together we define the decision to inform and the useful indicators."
+      },
+      {
+        "title": "Data",
+        "text": "We review, clean and structure your data, or design how it is collected."
+      },
+      {
+        "title": "Analysis and tool",
+        "text": "We run the analysis and build the dashboard, database or report."
+      },
+      {
+        "title": "Delivery and follow-up",
+        "text": "We deliver within the announced lead time and can provide ongoing follow-up."
+      }
     ],
     "deliveryTitle": "A clear lead time",
-    "deliveryText": "Every deliverable is handed over within 5 days of contract signature. A larger project is split into lots, each delivered within that time.",
+    "deliveryText": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit. A larger project is split into lots, each delivered within that time.",
     "cta": "See offers"
   },
   "sectors": {
@@ -173,7 +223,12 @@
     "methodTitle": "Way of working",
     "method": "We start from the decision you must make, find the data that informs it, build the simplest tool that is enough, and deliver it within a short, clear lead time.",
     "valuesTitle": "Values",
-    "values": ["Statistical rigour", "Honesty about what the data can support", "Data confidentiality", "Deadlines kept"]
+    "values": [
+      "Statistical rigour",
+      "Honesty about what the data can support",
+      "Data confidentiality",
+      "Deadlines kept"
+    ]
   },
   "faq": {
     "title": "Frequently asked questions",
@@ -181,11 +236,11 @@
     "items": [
       {
         "q": "What is the delivery lead time?",
-        "a": "Every deliverable is handed over within 5 days of contract signature."
+        "a": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit."
       },
       {
         "q": "What if my project is too large for 5 days?",
-        "a": "It is split into lots. Each lot is delivered within 5 days of contract signature, never longer."
+        "a": "It is split into lots. Each lot is delivered within 5 days of contract signature and receipt of the deposit, never longer."
       },
       {
         "q": "Are the displayed prices final?",
@@ -302,16 +357,46 @@
     "title": "Terms and conditions of sale",
     "draft": "Outline to be reviewed by a lawyer before any real sale. Passages marked [TO COMPLETE] are not drafted.",
     "sections": [
-      { "title": "Purpose", "text": "[TO COMPLETE: purpose of the terms and scope]" },
-      { "title": "Offers and prices", "text": "Displayed prices are indicative starting prices, confirmed in the proposal. [TO COMPLETE: currency, taxes, price validity]" },
-      { "title": "Order and acceptance", "text": "[TO COMPLETE: formation of the contract, electronic acceptance]" },
-      { "title": "Payment", "text": "[TO COMPLETE: deposit, payment methods, due dates]" },
-      { "title": "Delivery lead times", "text": "Every deliverable is handed over within 5 days of contract signature; a large project is delivered in lots, each within that time. [TO COMPLETE: precise conditions, delays, force majeure]" },
-      { "title": "Client obligations", "text": "[TO COMPLETE: supplying the data and information needed]" },
-      { "title": "Intellectual property", "text": "[TO COMPLETE]" },
-      { "title": "Confidentiality", "text": "[TO COMPLETE]" },
-      { "title": "Liability", "text": "[TO COMPLETE]" },
-      { "title": "Governing law and disputes", "text": "[TO COMPLETE]" }
+      {
+        "title": "Purpose",
+        "text": "[TO COMPLETE: purpose of the terms and scope]"
+      },
+      {
+        "title": "Offers and prices",
+        "text": "Displayed prices are indicative starting prices, confirmed in the proposal. [TO COMPLETE: currency, taxes, price validity]"
+      },
+      {
+        "title": "Order and acceptance",
+        "text": "[TO COMPLETE: formation of the contract, electronic acceptance]"
+      },
+      {
+        "title": "Payment",
+        "text": "[TO COMPLETE: deposit, payment methods, due dates]"
+      },
+      {
+        "title": "Delivery lead times",
+        "text": "Every deliverable is handed over within 5 days of contract signature and receipt of the deposit; a large project is delivered in lots, each within that time. [TO COMPLETE: precise conditions, delays, force majeure]"
+      },
+      {
+        "title": "Client obligations",
+        "text": "[TO COMPLETE: supplying the data and information needed]"
+      },
+      {
+        "title": "Intellectual property",
+        "text": "[TO COMPLETE]"
+      },
+      {
+        "title": "Confidentiality",
+        "text": "[TO COMPLETE]"
+      },
+      {
+        "title": "Liability",
+        "text": "[TO COMPLETE]"
+      },
+      {
+        "title": "Governing law and disputes",
+        "text": "[TO COMPLETE]"
+      }
     ]
   },
   "resources": {
@@ -322,7 +407,11 @@
     "back": "Back to resources",
     "publishedOn": "Published on {date}",
     "originalLang": "This article is not translated yet: it is shown in its original language ({lang}).",
-    "languages": { "fr": "French", "en": "English", "mg": "Malagasy" },
+    "languages": {
+      "fr": "French",
+      "en": "English",
+      "mg": "Malagasy"
+    },
     "rss": "RSS feed"
   },
   "newsletter": {
@@ -370,5 +459,252 @@
     "serverText": "Please try again in a moment.",
     "home": "Back to home",
     "retry": "Try again"
+  },
+  "docs": {
+    "common": {
+      "legalMentions": "Legal information",
+      "owner": "Business",
+      "nif": "Tax ID (NIF)",
+      "stat": "Statistical ID (STAT)",
+      "address": "Address",
+      "page": "Page {n} of {total}",
+      "draft": "DRAFT",
+      "total": "Total",
+      "description": "Description",
+      "qty": "Qty",
+      "unitPrice": "Unit price",
+      "amount": "Amount",
+      "lot": "Lot",
+      "days": "{count} d",
+      "client": "Client",
+      "date": "Date",
+      "founderLine": "Representative: {name}",
+      "todoNotice": "Items in square brackets must be completed before any real use."
+    },
+    "quote": {
+      "title": "Quote",
+      "validUntil": "Valid until",
+      "deliveryRule": "Each lot is delivered no later than {days} calendar days after the contract is signed and the deposit is received. For a multi-lot project, the next lot's period starts when the previous lot's delivery is approved.",
+      "deposit": "Deposit on signature: {percent}% ({amount})",
+      "notes": "Notes",
+      "howToAccept": "To accept this quote, open the link you received by e-mail."
+    },
+    "contract": {
+      "title": "Service agreement",
+      "reference": "Reference",
+      "parties": "Parties",
+      "provider": "Provider",
+      "client": "Client",
+      "lines": "Services",
+      "version": "Template version",
+      "signedBlock": "Simple electronic acceptance",
+      "signedBy": "Signed by",
+      "signedAt": "On",
+      "contentHash": "Content fingerprint (SHA-256)",
+      "signatureHash": "Signature fingerprint (SHA-256)",
+      "notSigned": "Not signed"
+    },
+    "invoice": {
+      "title": "Invoice",
+      "kinds": {
+        "acompte": "Deposit invoice",
+        "solde": "Balance invoice",
+        "boutique": "Invoice",
+        "abonnement": "Subscription invoice"
+      },
+      "issuedAt": "Issued on",
+      "dueDate": "Payable by",
+      "paid": "PAID",
+      "paidOn": "Paid on",
+      "paymentTitle": "Payment",
+      "paymentTodo": "[TO BE COMPLETED: payment details]",
+      "reference": "Reference"
+    },
+    "clauses": {
+      "object": {
+        "title": "1. Purpose",
+        "text": "The provider carries out for the client the services described in the services table. The deliverables of each line are those of the corresponding package or quote."
+      },
+      "price": {
+        "title": "2. Price and deposit",
+        "text": "The total price is shown in the services table. A deposit of {percent}% is due on signature. The balance is covered by a balance invoice."
+      },
+      "delay": {
+        "title": "3. Delivery times",
+        "text": "Each lot is delivered no later than {days} calendar days after the contract is signed and the deposit is received. When the project has several lots, the next lot's period starts when the previous lot's delivery is approved."
+      },
+      "duties": {
+        "title": "4. Client obligations",
+        "text": "[TODO_CONTENU: supply of data, approval of deliverables, response times, to be drafted with a lawyer.]"
+      },
+      "ip": {
+        "title": "5. Intellectual property",
+        "text": "[TODO_CONTENU: ownership and rights of use of the deliverables, to be drafted with a lawyer.]"
+      },
+      "confidentiality": {
+        "title": "6. Confidentiality and personal data",
+        "text": "[TODO_CONTENU: confidentiality and processing of personal data, to be drafted with a lawyer.]"
+      },
+      "liability": {
+        "title": "7. Liability",
+        "text": "[TODO_CONTENU: liability and its limits, to be drafted with a lawyer.]"
+      },
+      "law": {
+        "title": "8. Governing law and disputes",
+        "text": "[TODO_CONTENU: governing law, jurisdiction and dispute resolution, to be drafted with a lawyer.]"
+      }
+    },
+    "electronicNotice": "This contract is accepted by simple electronic signature: typed name, ticked box, timestamp and content fingerprint. It is not a qualified electronic signature. Clauses marked TODO_CONTENU must be validated by a lawyer before any real use."
+  },
+  "quote": {
+    "metaTitle": "Your quote",
+    "title": "Quote {number}",
+    "for": "Prepared for {name}",
+    "validUntil": "Valid until {date}",
+    "lineHeader": "Service",
+    "qty": "Qty",
+    "unit": "Unit price",
+    "delay": "Delivery",
+    "delayValue": "{count} days max.",
+    "total": "Total",
+    "deposit": "Deposit on signature: {percent}% i.e. {amount}",
+    "deliveryRule": "Each lot is delivered no later than {days} days after the contract is signed and the deposit is received.",
+    "notes": "Notes",
+    "downloadPdf": "Download the quote (PDF)",
+    "accept": "Accept this quote",
+    "acceptHint": "You will then move on to signing the contract.",
+    "refuse": "Decline this quote",
+    "refuseReason": "Reason for declining (optional)",
+    "refuseConfirm": "Confirm decline",
+    "cancel": "Cancel",
+    "accepted": "Quote accepted on {date}.",
+    "goSign": "Read and sign the contract",
+    "signed": "The contract is signed: see what comes next.",
+    "refused": "You declined this quote. Thank you for your answer.",
+    "expired": "This quote has expired. Contact us to get a new one.",
+    "invalidTitle": "Invalid link",
+    "invalid": "This quote link is not valid or has been replaced. Contact us to receive a new link.",
+    "error": "Something went wrong. Please try again, or contact us."
+  },
+  "contractPage": {
+    "metaTitle": "Service agreement",
+    "title": "Contract {reference}",
+    "intro": "Please read the contract below carefully. Your signature is a simple electronic acceptance.",
+    "version": "Template version: {version}",
+    "draftWarning": "This contract template has not yet been validated by a lawyer.",
+    "lines": "Services",
+    "total": "Total: {amount}",
+    "depositLine": "{percent}% deposit: {amount}",
+    "signerName": "Your full name (acts as signature)",
+    "accept": "I have read the contract and I accept it. I understand this is a simple electronic acceptance, not a qualified electronic signature.",
+    "sign": "Sign the contract",
+    "signing": "Signing…",
+    "signedTitle": "Contract signed",
+    "signedText": "Signed by {name} on {date}.",
+    "nextStep": "Next step: payment of the {amount} deposit. The delivery period starts when it is received. We will contact you about payment arrangements.",
+    "downloadContract": "Download the contract (PDF)",
+    "downloadInvoice": "Download the deposit invoice (PDF)",
+    "notAvailable": "The contract is not available yet: accept the quote first.",
+    "errors": {
+      "name": "Enter your full name.",
+      "accept": "Tick the box to sign.",
+      "generic": "Signing failed. Please try again, or contact us.",
+      "rate": "Too many attempts. Please try again later."
+    }
+  },
+  "cart": {
+    "metaTitle": "Cart",
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "browse": "See the offers",
+    "order": "Order",
+    "added": "Added to cart",
+    "update": "Update",
+    "remove": "Remove",
+    "qty": "Quantity",
+    "lineTotal": "Subtotal",
+    "total": "Total",
+    "deposit": "Deposit on order ({percent}%): {amount}",
+    "delay": "Delivered no later than {days} days after the start",
+    "continue": "Proceed to checkout",
+    "closedTitle": "Online ordering coming soon",
+    "closed": "Online ordering is not open yet. Request a quote: we will get back to you quickly.",
+    "quote": "Request a quote",
+    "notOrderable": "This package is sold by quote.",
+    "unavailable": "An item in your cart is no longer available. It has been removed.",
+    "errors": {
+      "generic": "Something went wrong. Please try again.",
+      "rate": "Too many carts created from your connection. Please try again later."
+    }
+  },
+  "order": {
+    "metaTitle": "Order",
+    "title": "Complete your order",
+    "intro": "This information lets us start without delay: the delivery period starts when the deposit is received.",
+    "yourDetails": "Your details",
+    "name": "Full name",
+    "email": "E-mail",
+    "phone": "Phone",
+    "country": "Country",
+    "brief": "Project brief",
+    "organisation": "Organisation",
+    "sector": "Sector",
+    "sectors": {
+      "agriculture": "Agriculture",
+      "peche": "Fisheries",
+      "elevage": "Livestock",
+      "environnement": "Environment",
+      "autre": "Other"
+    },
+    "goal": "Goal: what do you want to achieve?",
+    "goalHelp": "At least 20 characters.",
+    "dataDescription": "Your data: format, volume, condition",
+    "dataDescriptionHelp": "Examples: an Excel file with 300 rows, a paper survey, no data yet.",
+    "dataLink": "Link to your data (optional)",
+    "dataLinkHelp": "An https link to a shared folder. Direct file upload will come with the client area.",
+    "optional": "optional",
+    "summary": "Summary",
+    "total": "Total: {amount}",
+    "deposit": "Deposit on order ({percent}%): {amount}",
+    "balance": "Balance: {amount}",
+    "deadline": "Estimated delivery deadline: {date} at the latest, if the deposit is received today.",
+    "deadlineLot": "{label}: no later than {date}",
+    "terms": "I accept the terms of sale and the service agreement. I understand this is a simple electronic acceptance.",
+    "termsLinks": "Read the terms of sale",
+    "signerName": "Typed name acting as signature",
+    "submit": "Confirm the order",
+    "submitting": "Confirming…",
+    "backToCart": "Edit the cart",
+    "errors": {
+      "name_required": "Enter your name (at least 2 characters).",
+      "email_invalid": "Enter a valid e-mail address.",
+      "goal_short": "Describe your goal in at least 20 characters.",
+      "data_short": "Describe your data in at least 10 characters.",
+      "link_invalid": "The link must start with https://.",
+      "terms_required": "You must accept the terms of sale and the contract.",
+      "key_invalid": "Form expired: reload the page.",
+      "price_changed": "Prices changed since they were displayed. Check the summary and confirm again.",
+      "closed": "Online ordering is not open yet.",
+      "empty": "Your cart is empty.",
+      "rate": "Too many orders from your connection. Please try again later.",
+      "generic": "The order failed. Please try again, or contact us."
+    },
+    "doneTitle": "Order {number} recorded",
+    "doneText": "Thank you. Your contract is signed and the deposit invoice has been issued. We will contact you about paying the {amount} deposit. The delivery period starts when it is received.",
+    "doneBookmark": "Keep this page: it tracks the progress of your order.",
+    "status": {
+      "en_attente_paiement": "Awaiting deposit",
+      "paye": "Paid",
+      "en_cours": "In progress",
+      "livre": "Delivered",
+      "annule": "Cancelled"
+    },
+    "lots": "Delivery schedule",
+    "lotDue": "Lot {no}: no later than {date}",
+    "lotWaiting": "Lot {no}: starts when the deposit is received",
+    "lotDelivered": "Lot {no}: delivered on {date}",
+    "downloadContract": "Download the contract (PDF)",
+    "downloadInvoice": "Download the deposit invoice (PDF)",
+    "invalid": "This order link is not valid."
   }
 }

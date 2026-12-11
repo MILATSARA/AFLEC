@@ -7,6 +7,7 @@ import { routing } from "@/i18n/routing";
 import { getSettings } from "@/lib/settings";
 import { asLocale, pageMetadata } from "@/lib/seo";
 import { Price } from "@/components/Price";
+import { AddToCart } from "@/components/AddToCart";
 
 export const revalidate = 300;
 
@@ -64,10 +65,15 @@ export default async function OfferPage({ params }: { params: Promise<{ locale: 
       </ul>
 
       <div className="mt-8 flex flex-wrap gap-3">
-        {/* La commande en ligne arrive avec le panier (Prompt 2). */}
-        <span className="rounded bg-line px-5 py-3 font-semibold text-muted" aria-disabled="true">
-          {t("common.orderSoon")}
-        </span>
+        {offer.orderable ? (
+          settings.orderingEnabled ? (
+            <AddToCart code={offer.slug} locale={locale} />
+          ) : (
+            <span className="rounded bg-line px-5 py-3 font-semibold text-muted" aria-disabled="true">
+              {t("common.orderSoon")}
+            </span>
+          )
+        ) : null}
         <Link
           href={`/contact?service=${offer.leadService}`}
           className="rounded border border-ink px-5 py-3 font-semibold"

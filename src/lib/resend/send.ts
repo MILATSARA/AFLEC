@@ -1,5 +1,6 @@
 import "server-only";
 import { Resend } from "resend";
+import { isReservedAddress } from "./guard";
 import type { Mail } from "./templates";
 
 function config() {
@@ -14,6 +15,8 @@ export async function sendMail(
   mail: Mail,
   options: { replyTo?: string; headers?: Record<string, string> } = {},
 ): Promise<boolean> {
+  // Adresse réservée aux tests : jamais livrable, donc jamais envoyée.
+  if (isReservedAddress(to)) return true;
   const c = config();
   if (!c) {
     console.error("[mail] Resend non configuré");
@@ -42,15 +45,17 @@ export async function sendMail(
 
 /** Envoi groupé (jusqu'à 100 messages par appel). Renvoie le nombre de messages acceptés. */
 export async function sendBatch(
-  items: { to: string; mail: Mail; headers?: Record<string, string> }[],
+  all: { to: string; mail: Mail; headers?: Record<string, string> }[],
 ): Promise<number> {
   const c = config();
   if (!c) {
     console.error("[mail] Resend non configuré");
     return 0;
   }
+  // Les adresses réservées aux tests ne sont jamais envoyées (comptées comme acceptées).
+  const items = all.filter((i) => !isReservedAddress(i.to));
   const resend = new Resend(c.key);
-  let ok = 0;
+  let ok = all.length - items.length;
   for (let i = 0; i < items.length; i += 100) {
     // Resend limite le débit (environ 2 requêtes par seconde) : on espace les lots.
     if (i > 0) await new Promise((r) => setTimeout(r, 600));

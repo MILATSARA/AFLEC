@@ -10,7 +10,7 @@ describe("parseSettings", () => {
         { key: "showEur", value: true },
         { key: "eurRate", value: 4800 },
       ]),
-    ).toEqual({ showPrices: false, showEur: true, eurRate: 4800 });
+    ).toEqual({ ...defaultSettings, showPrices: false, showEur: true, eurRate: 4800 });
   });
 
   it("ignore les valeurs invalides et garde les défauts", () => {
@@ -22,6 +22,19 @@ describe("parseSettings", () => {
     expect(s).toEqual(defaultSettings);
     expect(parseSettings([{ key: "eurRate", value: null }]).eurRate).toBeNull();
     expect(parseSettings([{ key: "eurRate", value: Infinity }]).eurRate).toBeNull();
+  });
+
+  it("lit l'ouverture de la commande et l'acompte, en refusant les valeurs hors limites", () => {
+    const s = parseSettings([
+      { key: "orderingEnabled", value: true },
+      { key: "depositPercent", value: 30 },
+    ]);
+    expect(s.orderingEnabled).toBe(true);
+    expect(s.depositPercent).toBe(30);
+    expect(parseSettings([{ key: "depositPercent", value: 120 }]).depositPercent).toBe(50);
+    expect(parseSettings([{ key: "depositPercent", value: 12.5 }]).depositPercent).toBe(50);
+    expect(parseSettings([{ key: "orderingEnabled", value: "oui" }]).orderingEnabled).toBe(false);
+    expect(defaultSettings.orderingEnabled).toBe(false);
   });
 
   it("renvoie les défauts sans ligne", () => {

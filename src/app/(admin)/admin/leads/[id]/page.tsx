@@ -48,6 +48,7 @@ export default async function LeadPage({ params }: { params: Promise<{ id: strin
         <div><dt className="inline font-semibold">Langue : </dt><dd className="inline">{l.locale}</dd></div>
       </dl>
       <p className="mt-4 whitespace-pre-wrap rounded border border-line bg-white p-4">{l.message}</p>
+      <p className="mt-4"><Link className="rounded border border-ink px-4 py-2 font-semibold" href={`/admin/devis/nouveau?lead=${l.id}`}>Créer un devis</Link></p>
       <form action={update} className="mt-6 space-y-3">
         <input type="hidden" name="id" value={l.id} />
         <label htmlFor="status">Statut</label>

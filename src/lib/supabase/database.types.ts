@@ -12,31 +12,6 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
-  graphql_public: {
-    Tables: {
-      [_ in never]: never
-    }
-    Views: {
-      [_ in never]: never
-    }
-    Functions: {
-      graphql: {
-        Args: {
-          extensions?: Json
-          operationName?: string
-          query?: string
-          variables?: Json
-        }
-        Returns: Json
-      }
-    }
-    Enums: {
-      [_ in never]: never
-    }
-    CompositeTypes: {
-      [_ in never]: never
-    }
-  }
   public: {
     Tables: {
       admins: {
@@ -54,6 +29,420 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      audit_log: {
+        Row: {
+          action: string
+          actor: string
+          at: string
+          entity: string
+          entity_id: string
+          id: number
+          meta: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          actor: string
+          at?: string
+          entity: string
+          entity_id: string
+          id?: never
+          meta?: NonNullable<Json>
+        }
+        Update: {
+          action?: string
+          actor?: string
+          at?: string
+          entity?: string
+          entity_id?: string
+          id?: never
+          meta?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      cart_items: {
+        Row: {
+          cart_id: string
+          qty: number
+          service_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          qty?: number
+          service_id: string
+        }
+        Update: {
+          cart_id?: string
+          qty?: number
+          service_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_items_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_items_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      carts: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string | null
+          session_hash: string
+          updated_at: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+          session_hash: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+          session_hash?: string
+          updated_at?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      clients: {
+        Row: {
+          address: NonNullable<Json>
+          country: string | null
+          created_at: string
+          email: string
+          id: string
+          name: string
+          organisation: string | null
+          owner_user_id: string | null
+          phone: string | null
+          tax_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: NonNullable<Json>
+          country?: string | null
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+          organisation?: string | null
+          owner_user_id?: string | null
+          phone?: string | null
+          tax_id?: string | null
+        }
+        Update: {
+          address?: NonNullable<Json>
+          country?: string | null
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+          organisation?: string | null
+          owner_user_id?: string | null
+          phone?: string | null
+          tax_id?: string | null
+        }
+        Relationships: []
+      }
+      contract_lots: {
+        Row: {
+          contract_id: string
+          delivered_at: string | null
+          delivery_days: number
+          due_at: string | null
+          id: string
+          label: NonNullable<Json>
+          lot_no: number
+        }
+        ComputedFields: never
+        Insert: {
+          contract_id: string
+          delivered_at?: string | null
+          delivery_days: number
+          due_at?: string | null
+          id?: string
+          label: NonNullable<Json>
+          lot_no: number
+        }
+        Update: {
+          contract_id?: string
+          delivered_at?: string | null
+          delivery_days?: number
+          due_at?: string | null
+          id?: string
+          label?: NonNullable<Json>
+          lot_no?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contract_lots_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      contracts: {
+        Row: {
+          body_snapshot: NonNullable<Json>
+          client_id: string
+          clock_start_at: string | null
+          content_hash: string | null
+          created_at: string
+          deposit_percent: number
+          deposit_received_at: string | null
+          id: string
+          order_id: string | null
+          quote_id: string | null
+          signature_hash: string | null
+          signed_at: string | null
+          signer_ip_hash: string | null
+          signer_name: string | null
+          status: string
+          terms_version: string
+        }
+        ComputedFields: never
+        Insert: {
+          body_snapshot: NonNullable<Json>
+          client_id: string
+          clock_start_at?: string | null
+          content_hash?: string | null
+          created_at?: string
+          deposit_percent?: number
+          deposit_received_at?: string | null
+          id?: string
+          order_id?: string | null
+          quote_id?: string | null
+          signature_hash?: string | null
+          signed_at?: string | null
+          signer_ip_hash?: string | null
+          signer_name?: string | null
+          status?: string
+          terms_version: string
+        }
+        Update: {
+          body_snapshot?: NonNullable<Json>
+          client_id?: string
+          clock_start_at?: string | null
+          content_hash?: string | null
+          created_at?: string
+          deposit_percent?: number
+          deposit_received_at?: string | null
+          id?: string
+          order_id?: string | null
+          quote_id?: string | null
+          signature_hash?: string | null
+          signed_at?: string | null
+          signer_ip_hash?: string | null
+          signer_name?: string | null
+          status?: string
+          terms_version?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "contracts_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contracts_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "contracts_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: true
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      doc_counters: {
+        Row: {
+          kind: string
+          last_value: number
+          year: number
+        }
+        ComputedFields: never
+        Insert: {
+          kind: string
+          last_value?: number
+          year: number
+        }
+        Update: {
+          kind?: string
+          last_value?: number
+          year?: number
+        }
+        Relationships: []
+      }
+      documents: {
+        Row: {
+          client_id: string | null
+          created_at: string
+          entity_id: string
+          id: string
+          kind: string
+          path: string
+        }
+        ComputedFields: never
+        Insert: {
+          client_id?: string | null
+          created_at?: string
+          entity_id: string
+          id?: string
+          kind: string
+          path: string
+        }
+        Update: {
+          client_id?: string | null
+          created_at?: string
+          entity_id?: string
+          id?: string
+          kind?: string
+          path?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "documents_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoice_lines: {
+        Row: {
+          id: string
+          invoice_id: string
+          label: NonNullable<Json>
+          position: number
+          qty: number
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          invoice_id: string
+          label: NonNullable<Json>
+          position?: number
+          qty?: number
+          unit_price_cents: number
+        }
+        Update: {
+          id?: string
+          invoice_id?: string
+          label?: NonNullable<Json>
+          position?: number
+          qty?: number
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoice_lines_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      invoices: {
+        Row: {
+          client_id: string
+          contract_id: string | null
+          created_at: string
+          currency: string
+          due_date: string | null
+          id: string
+          issued_at: string
+          kind: string
+          number: string
+          order_id: string | null
+          paid_at: string | null
+          status: string
+          total_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          contract_id?: string | null
+          created_at?: string
+          currency?: string
+          due_date?: string | null
+          id?: string
+          issued_at?: string
+          kind: string
+          number?: string
+          order_id?: string | null
+          paid_at?: string | null
+          status?: string
+          total_cents: number
+        }
+        Update: {
+          client_id?: string
+          contract_id?: string | null
+          created_at?: string
+          currency?: string
+          due_date?: string | null
+          id?: string
+          issued_at?: string
+          kind?: string
+          number?: string
+          order_id?: string | null
+          paid_at?: string | null
+          status?: string
+          total_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "invoices_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: false
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       leads: {
         Row: {
@@ -175,6 +564,152 @@ export type Database = {
         }
         Relationships: []
       }
+      order_inputs: {
+        Row: {
+          file_path: string | null
+          id: string
+          key: string
+          order_id: string
+          value: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          file_path?: string | null
+          id?: string
+          key: string
+          order_id: string
+          value?: NonNullable<Json>
+        }
+        Update: {
+          file_path?: string | null
+          id?: string
+          key?: string
+          order_id?: string
+          value?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_inputs_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      order_items: {
+        Row: {
+          delivery_days: number
+          id: string
+          lot_no: number
+          order_id: string
+          qty: number
+          service_id: string
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          delivery_days: number
+          id?: string
+          lot_no?: number
+          order_id: string
+          qty?: number
+          service_id: string
+          unit_price_cents: number
+        }
+        Update: {
+          delivery_days?: number
+          id?: string
+          lot_no?: number
+          order_id?: string
+          qty?: number
+          service_id?: string
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_items_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      orders: {
+        Row: {
+          brief: NonNullable<Json>
+          client_id: string
+          created_at: string
+          currency: string
+          deposit_percent: number
+          id: string
+          idempotency_key: string | null
+          locale: string
+          number: string
+          public_token_hash: string | null
+          quote_id: string | null
+          source: string
+          status: string
+          total_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          brief?: NonNullable<Json>
+          client_id: string
+          created_at?: string
+          currency?: string
+          deposit_percent?: number
+          id?: string
+          idempotency_key?: string | null
+          locale?: string
+          number?: string
+          public_token_hash?: string | null
+          quote_id?: string | null
+          source?: string
+          status?: string
+          total_cents?: number
+        }
+        Update: {
+          brief?: NonNullable<Json>
+          client_id?: string
+          created_at?: string
+          currency?: string
+          deposit_percent?: number
+          id?: string
+          idempotency_key?: string | null
+          locale?: string
+          number?: string
+          public_token_hash?: string | null
+          quote_id?: string | null
+          source?: string
+          status?: string
+          total_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "orders_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "orders_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           body: NonNullable<Json>
@@ -214,6 +749,168 @@ export type Database = {
           title?: NonNullable<Json>
         }
         Relationships: []
+      }
+      profiles: {
+        Row: {
+          country: string | null
+          created_at: string
+          full_name: string | null
+          locale: string
+          organisation: string | null
+          phone: string | null
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          country?: string | null
+          created_at?: string
+          full_name?: string | null
+          locale?: string
+          organisation?: string | null
+          phone?: string | null
+          role?: string
+          user_id: string
+        }
+        Update: {
+          country?: string | null
+          created_at?: string
+          full_name?: string | null
+          locale?: string
+          organisation?: string | null
+          phone?: string | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      quote_items: {
+        Row: {
+          delivery_days: number
+          id: string
+          label: NonNullable<Json>
+          lot_no: number
+          position: number
+          qty: number
+          quote_id: string
+          service_id: string | null
+          unit_price_cents: number
+        }
+        ComputedFields: never
+        Insert: {
+          delivery_days?: number
+          id?: string
+          label: NonNullable<Json>
+          lot_no?: number
+          position?: number
+          qty?: number
+          quote_id: string
+          service_id?: string | null
+          unit_price_cents: number
+        }
+        Update: {
+          delivery_days?: number
+          id?: string
+          label?: NonNullable<Json>
+          lot_no?: number
+          position?: number
+          qty?: number
+          quote_id?: string
+          service_id?: string | null
+          unit_price_cents?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quote_items_quote_id_fkey"
+            columns: ["quote_id"]
+            isOneToOne: false
+            referencedRelation: "quotes"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quote_items_service_id_fkey"
+            columns: ["service_id"]
+            isOneToOne: false
+            referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quotes: {
+        Row: {
+          accepted_at: string | null
+          client_id: string
+          created_at: string
+          currency: string
+          id: string
+          lead_id: string | null
+          locale: string
+          notes: NonNullable<Json>
+          number: string
+          public_token_hash: string | null
+          refusal_reason: string | null
+          refused_at: string | null
+          sent_at: string | null
+          snapshot: Json | null
+          status: string
+          total_cents: number
+          valid_until: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          client_id: string
+          created_at?: string
+          currency?: string
+          id?: string
+          lead_id?: string | null
+          locale?: string
+          notes?: NonNullable<Json>
+          number?: string
+          public_token_hash?: string | null
+          refusal_reason?: string | null
+          refused_at?: string | null
+          sent_at?: string | null
+          snapshot?: Json | null
+          status?: string
+          total_cents?: number
+          valid_until?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          client_id?: string
+          created_at?: string
+          currency?: string
+          id?: string
+          lead_id?: string | null
+          locale?: string
+          notes?: NonNullable<Json>
+          number?: string
+          public_token_hash?: string | null
+          refusal_reason?: string | null
+          refused_at?: string | null
+          sent_at?: string | null
+          snapshot?: Json | null
+          status?: string
+          total_cents?: number
+          valid_until?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "quotes_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "quotes_lead_id_fkey"
+            columns: ["lead_id"]
+            isOneToOne: false
+            referencedRelation: "leads"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       services: {
         Row: {
@@ -285,7 +982,66 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      accept_quote: {
+        Args: {
+          p_actor: string
+          p_body: Json
+          p_deposit_percent: number
+          p_quote_id: string
+          p_terms_version: string
+        }
+        Returns: string
+      }
+      create_order: {
+        Args: {
+          p_body: Json
+          p_brief: Json
+          p_client: Json
+          p_deposit_percent: number
+          p_expected_total_cents: number
+          p_idempotency_key: string
+          p_ip_hash: string
+          p_items: Json
+          p_locale: string
+          p_signer_name: string
+          p_terms_version: string
+          p_token_hash: string
+        }
+        Returns: Json
+      }
+      expire_quotes: { Args: Record<PropertyKey, never>; Returns: number }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
+      issue_balance_invoice: {
+        Args: { p_actor: string; p_contract_id: string }
+        Returns: string
+      }
+      mark_deposit_received: {
+        Args: { p_actor: string; p_contract_id: string }
+        Returns: undefined
+      }
+      mark_invoice_paid: {
+        Args: { p_actor: string; p_invoice_id: string }
+        Returns: undefined
+      }
+      mark_lot_delivered: {
+        Args: { p_actor: string; p_lot_id: string }
+        Returns: undefined
+      }
+      next_doc_number: { Args: { p_kind: string }; Returns: string }
+      owns_client: { Args: { c: string }; Returns: boolean }
+      sign_contract: {
+        Args: {
+          p_actor: string
+          p_contract_id: string
+          p_ip_hash: string
+          p_signer_name: string
+        }
+        Returns: string
+      }
+      start_first_lot_clock: {
+        Args: { p_contract_id: string }
+        Returns: undefined
+      }
     }
     Enums: {
       [_ in never]: never
@@ -414,9 +1170,6 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
-  graphql_public: {
-    Enums: {},
-  },
   public: {
     Enums: {},
   },

@@ -6,12 +6,18 @@ export interface SiteSettings {
   showEur: boolean;
   /** Ariary pour 1 euro, saisi par l'admin. */
   eurRate: number | null;
+  /** Commande en ligne ouverte (fermée tant que les CGV ne sont pas validées par un juriste). */
+  orderingEnabled: boolean;
+  /** Acompte exigé à la signature, en pourcentage du total. */
+  depositPercent: number;
 }
 
 export const defaultSettings: SiteSettings = {
   showPrices: site.showPrices,
   showEur: false,
   eurRate: null,
+  orderingEnabled: false,
+  depositPercent: 50,
 };
 
 /** Convertit les lignes de site_settings en objet typé, en ignorant les valeurs invalides. */
@@ -20,6 +26,8 @@ export function parseSettings(rows: { key: string; value: unknown }[]): SiteSett
   for (const { key, value } of rows) {
     if (key === "showPrices" && typeof value === "boolean") out.showPrices = value;
     if (key === "showEur" && typeof value === "boolean") out.showEur = value;
+    if (key === "orderingEnabled" && typeof value === "boolean") out.orderingEnabled = value;
+    if (key === "depositPercent" && typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100) out.depositPercent = value;
     if (key === "eurRate" && typeof value === "number" && value > 0 && Number.isFinite(value)) out.eurRate = value;
   }
   return out;

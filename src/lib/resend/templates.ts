@@ -31,7 +31,7 @@ function siteBase(): string {
 }
 
 /** Gabarit commun : le logo est un PNG hébergé sur le site (pas de SVG dans les e-mails). */
-function wrap(body: string, footer = ""): string {
+export function wrap(body: string, footer = ""): string {
   const base = siteBase();
   const logo = base
     ? `<p><img src="${base}/brand/logo-compact-clair.png" width="160" alt="AFLEC" style="height:auto"></p>`
@@ -41,7 +41,7 @@ function wrap(body: string, footer = ""): string {
   }</div>`;
 }
 
-const paragraphs = (lines: string[]) => lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("");
+export const paragraphs = (lines: string[]) => lines.map((l) => `<p>${escapeHtml(l)}</p>`).join("");
 
 /** E-mail interne (en français) : récapitulatif complet de la demande. */
 export function ownerMail(d: LeadEmailData): Mail {
@@ -70,7 +70,7 @@ const applicantCopy: Record<Locale, (name: string, hours: number, service: strin
       `Bonjour ${name},`,
       `Nous avons bien reçu votre demande (${service}).`,
       `Nous revenons vers vous sous ${hours} h environ.`,
-      "Pour rappel, tout livrable est remis 5 jours maximum à compter de la signature du contrat.",
+      "Pour rappel, tout livrable est remis 5 jours maximum à compter de la signature du contrat et de la réception de l'acompte.",
       "AFLEC, cabinet d'études économétriques et de données",
     ],
   }),
@@ -80,7 +80,7 @@ const applicantCopy: Record<Locale, (name: string, hours: number, service: strin
       `Hello ${name},`,
       `We received your request (${service}).`,
       `We will get back to you within about ${hours} h.`,
-      "As a reminder, every deliverable is handed over within 5 days of contract signature.",
+      "As a reminder, every deliverable is handed over within 5 days of contract signature and receipt of the deposit.",
       "AFLEC, econometrics and data consulting",
     ],
   }),
@@ -91,7 +91,7 @@ const applicantCopy: Record<Locale, (name: string, hours: number, service: strin
       `Manao ahoana ${name},`,
       `Voaray ny fangatahanao (${service}).`,
       `Hiverina aminao izahay afaka ora ${hours} eo ho eo.`,
-      "Fampahatsiahivana: ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana.",
+      "Fampahatsiahivana: ny zavatra rehetra atolotra dia omena ao anatin'ny 5 andro farafahabetsany manomboka amin'ny sonian'ny fifanarahana sy ny fandraisana ny tombon-trosa aloha.",
       "AFLEC, biraon'ny fanadihadiana ekonometrika sy angon-drakitra",
     ],
   }),
