@@ -12,6 +12,7 @@ import { createSessionClient } from "@/lib/supabase/server";
 import { notify, notifyAdmin } from "@/lib/notify";
 import { loginLinkMail } from "@/lib/resend/templates-portal";
 import { getClientSession } from "@/lib/portal/server/session";
+import { parseOtpType } from "@/lib/portal/otp";
 import { announceClientLotAction } from "@/lib/portal/server/projects";
 
 const emailSchema = z.string().trim().toLowerCase().max(254).pipe(z.email());
@@ -46,7 +47,8 @@ export async function requestLoginAction(formData: FormData) {
       const { data, error } = await db.auth.admin.generateLink({ type: "magiclink", email });
       const hashed = data?.properties?.hashed_token;
       if (error || !hashed) return;
-      const url = `${site.url}/${locale}/espace/callback?token_hash=${encodeURIComponent(hashed)}`;
+      const type = parseOtpType(data.properties.verification_type);
+      const url = `${site.url}/${locale}/espace/callback?token_hash=${encodeURIComponent(hashed)}&type=${type}`;
       await notify({ kind: "login_link", entityId: randomUUID(), to: email, locale, mail: loginLinkMail(locale, url) });
     });
   }
@@ -62,7 +64,7 @@ export async function confirmLoginAction(formData: FormData) {
   const tokenHash = String(formData.get("token_hash") ?? "");
   if (!/^[A-Za-z0-9_-]{16,200}$/.test(tokenHash)) redirect(`/${locale}/espace/connexion?e=expired`);
   const supabase = await createSessionClient();
-  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: "magiclink" });
+  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: parseOtpType(formData.get("type")) });
   if (error) redirect(`/${locale}/espace/connexion?e=expired`);
   redirect(`/${locale}/espace`);
 }

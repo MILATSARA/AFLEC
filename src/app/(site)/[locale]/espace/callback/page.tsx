@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { asLocale } from "@/lib/seo";
 import { SubmitButton } from "@/components/SubmitButton";
+import { parseOtpType } from "@/lib/portal/otp";
 import { confirmLoginAction } from "../actions";
 
 export const dynamic = "force-dynamic";
@@ -21,10 +22,10 @@ export default async function CallbackPage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ token_hash?: string }>;
+  searchParams: Promise<{ token_hash?: string; type?: string }>;
 }) {
   const { locale: rawLocale } = await params;
-  const { token_hash: tokenHash } = await searchParams;
+  const { token_hash: tokenHash, type } = await searchParams;
   const locale = asLocale(rawLocale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "portal" });
@@ -37,6 +38,7 @@ export default async function CallbackPage({
       <form action={confirmLoginAction} className="mt-5">
         <input type="hidden" name="locale" value={locale} />
         <input type="hidden" name="token_hash" value={tokenHash} />
+        <input type="hidden" name="type" value={parseOtpType(type)} />
         <SubmitButton>{t("confirmButton")}</SubmitButton>
       </form>
     </div>
