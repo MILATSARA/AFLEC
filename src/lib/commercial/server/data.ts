@@ -143,13 +143,13 @@ export async function invoicePdfData(invoiceId: string): Promise<InvoicePdfData 
   const db = createAdminClient();
   const { data: inv } = await db
     .from("invoices")
-    .select("*, client:clients(*), lines:invoice_lines(*), contract:contracts(body_snapshot, quote:quotes(number), order:orders(number))")
+    .select("*, client:clients(*), lines:invoice_lines(*), contract:contracts(body_snapshot, quote:quotes(number), order:orders(number)), subscription:subscriptions(number, locale)")
     .eq("id", invoiceId)
     .maybeSingle();
   if (!inv || !inv.client) return null;
   const body = (inv.contract?.body_snapshot ?? null) as unknown as ContractBody | null;
-  const locale = toLocale(body?.locale);
-  const reference = inv.contract?.quote?.number ?? inv.contract?.order?.number ?? null;
+  const locale = toLocale(body?.locale ?? inv.subscription?.locale);
+  const reference = inv.contract?.quote?.number ?? inv.contract?.order?.number ?? inv.subscription?.number ?? null;
   const lines = [...(inv.lines ?? [])].sort((a, b) => a.position - b.position);
   return {
     locale,

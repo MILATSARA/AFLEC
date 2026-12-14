@@ -480,7 +480,10 @@ export type Database = {
           number: string
           order_id: string | null
           paid_at: string | null
+          period_end: string | null
+          period_start: string | null
           status: string
+          subscription_id: string | null
           total_cents: number
         }
         ComputedFields: never
@@ -496,7 +499,10 @@ export type Database = {
           number?: string
           order_id?: string | null
           paid_at?: string | null
+          period_end?: string | null
+          period_start?: string | null
           status?: string
+          subscription_id?: string | null
           total_cents: number
         }
         Update: {
@@ -511,7 +517,10 @@ export type Database = {
           number?: string
           order_id?: string | null
           paid_at?: string | null
+          period_end?: string | null
+          period_start?: string | null
           status?: string
+          subscription_id?: string | null
           total_cents?: number
         }
         Relationships: [
@@ -534,6 +543,13 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "invoices_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
             referencedColumns: ["id"]
           },
         ]
@@ -946,6 +962,46 @@ export type Database = {
           },
         ]
       }
+      plans: {
+        Row: {
+          active: boolean
+          code: string
+          created_at: string
+          description: NonNullable<Json>
+          id: string
+          included: NonNullable<Json>
+          interval: string
+          name: NonNullable<Json>
+          price_eur_cents: number | null
+          price_mga: number
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          code: string
+          created_at?: string
+          description?: NonNullable<Json>
+          id?: string
+          included?: NonNullable<Json>
+          interval: string
+          name: NonNullable<Json>
+          price_eur_cents?: number | null
+          price_mga: number
+        }
+        Update: {
+          active?: boolean
+          code?: string
+          created_at?: string
+          description?: NonNullable<Json>
+          id?: string
+          included?: NonNullable<Json>
+          interval?: string
+          name?: NonNullable<Json>
+          price_eur_cents?: number | null
+          price_mga?: number
+        }
+        Relationships: []
+      }
       posts: {
         Row: {
           body: NonNullable<Json>
@@ -1256,6 +1312,161 @@ export type Database = {
         }
         Relationships: []
       }
+      subscription_reports: {
+        Row: {
+          created_at: string
+          delivered_at: string | null
+          due_at: string
+          file_path: string | null
+          id: string
+          period: string
+          subscription_id: string
+          title: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          delivered_at?: string | null
+          due_at: string
+          file_path?: string | null
+          id?: string
+          period: string
+          subscription_id: string
+          title?: NonNullable<Json>
+        }
+        Update: {
+          created_at?: string
+          delivered_at?: string | null
+          due_at?: string
+          file_path?: string | null
+          id?: string
+          period?: string
+          subscription_id?: string
+          title?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscription_reports_subscription_id_fkey"
+            columns: ["subscription_id"]
+            isOneToOne: false
+            referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      subscriptions: {
+        Row: {
+          accepted_at: string | null
+          accepted_ip_hash: string | null
+          billing_anchor: string | null
+          cancel_at_period_end: boolean
+          canceled_at: string | null
+          client_id: string
+          created_at: string
+          currency: string
+          current_period_end: string | null
+          current_period_start: string | null
+          id: string
+          idempotency_key: string | null
+          interval_months: number
+          locale: string
+          next_plan_id: string | null
+          number: string
+          period_no: number
+          plan_id: string
+          price_cents: number
+          provider: string
+          provider_sub_ref: string | null
+          public_token_hash: string | null
+          signer_name: string | null
+          started_at: string
+          status: string
+          terms_version: string | null
+          trial_ends_on: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          accepted_ip_hash?: string | null
+          billing_anchor?: string | null
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          client_id: string
+          created_at?: string
+          currency?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          idempotency_key?: string | null
+          interval_months?: number
+          locale?: string
+          next_plan_id?: string | null
+          number?: string
+          period_no?: number
+          plan_id: string
+          price_cents: number
+          provider?: string
+          provider_sub_ref?: string | null
+          public_token_hash?: string | null
+          signer_name?: string | null
+          started_at?: string
+          status?: string
+          terms_version?: string | null
+          trial_ends_on?: string | null
+        }
+        Update: {
+          accepted_at?: string | null
+          accepted_ip_hash?: string | null
+          billing_anchor?: string | null
+          cancel_at_period_end?: boolean
+          canceled_at?: string | null
+          client_id?: string
+          created_at?: string
+          currency?: string
+          current_period_end?: string | null
+          current_period_start?: string | null
+          id?: string
+          idempotency_key?: string | null
+          interval_months?: number
+          locale?: string
+          next_plan_id?: string | null
+          number?: string
+          period_no?: number
+          plan_id?: string
+          price_cents?: number
+          provider?: string
+          provider_sub_ref?: string | null
+          public_token_hash?: string | null
+          signer_name?: string | null
+          started_at?: string
+          status?: string
+          terms_version?: string | null
+          trial_ends_on?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "subscriptions_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_next_plan_id_fkey"
+            columns: ["next_plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "subscriptions_plan_id_fkey"
+            columns: ["plan_id"]
+            isOneToOne: false
+            referencedRelation: "plans"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       webhook_events: {
         Row: {
           event_id: string
@@ -1299,6 +1510,14 @@ export type Database = {
         }
         Returns: string
       }
+      apply_subscription_payment: {
+        Args: { p_actor: string; p_invoice_id: string; p_now?: string }
+        Returns: undefined
+      }
+      change_subscription_plan: {
+        Args: { p_actor: string; p_plan_code: string; p_sub_id: string }
+        Returns: Json
+      }
       confirm_payment: {
         Args: { p_actor: string; p_amount_cents: number; p_payment_id: string }
         Returns: Json
@@ -1333,11 +1552,24 @@ export type Database = {
         }
         Returns: string
       }
+      deliver_subscription_report: {
+        Args: { p_actor: string; p_path: string; p_report_id: string }
+        Returns: string
+      }
       ensure_project: { Args: { p_contract_id: string }; Returns: string }
       expire_quotes: { Args: Record<PropertyKey, never>; Returns: number }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       issue_balance_invoice: {
         Args: { p_actor: string; p_contract_id: string }
+        Returns: string
+      }
+      issue_subscription_invoice: {
+        Args: {
+          p_actor: string
+          p_due: string
+          p_period_start: string
+          p_sub_id: string
+        }
         Returns: string
       }
       link_client_to_user: {
@@ -1358,6 +1590,10 @@ export type Database = {
       }
       next_doc_number: { Args: { p_kind: string }; Returns: string }
       owns_client: { Args: { c: string }; Returns: boolean }
+      reactivate_subscription: {
+        Args: { p_actor: string; p_sub_id: string }
+        Returns: undefined
+      }
       recompute_project: { Args: { p_project: string }; Returns: undefined }
       redeliver_lot: {
         Args: { p_actor: string; p_lot_id: string }
@@ -1371,6 +1607,10 @@ export type Database = {
         Args: { p_actor: string; p_feedback: string; p_lot_id: string }
         Returns: undefined
       }
+      request_subscription_cancel: {
+        Args: { p_actor: string; p_now?: string; p_sub_id: string }
+        Returns: Json
+      }
       sign_contract: {
         Args: {
           p_actor: string
@@ -1383,6 +1623,33 @@ export type Database = {
       start_first_lot_clock: {
         Args: { p_contract_id: string }
         Returns: undefined
+      }
+      sub_add_months: {
+        Args: { p_date: string; p_months: number }
+        Returns: string
+      }
+      sub_cancel_open_invoices: { Args: { p_sub: string }; Returns: number }
+      sub_interval_months: { Args: { p_interval: string }; Returns: number }
+      sub_midnight: { Args: { p_date: string }; Returns: string }
+      sub_today: { Args: { p_now: string }; Returns: string }
+      subscribe: {
+        Args: {
+          p_client: Json
+          p_expected_price_cents: number
+          p_idempotency_key: string
+          p_ip_hash: string
+          p_locale: string
+          p_plan_code: string
+          p_signer_name: string
+          p_terms_version: string
+          p_token_hash: string
+          p_trial_days: number
+        }
+        Returns: Json
+      }
+      subscription_billing_run: {
+        Args: { p_actor?: string; p_now?: string; p_only?: string }
+        Returns: Json
       }
       validate_lot: {
         Args: { p_actor: string; p_lot_id: string }

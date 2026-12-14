@@ -9,6 +9,8 @@ import { formatMoney, type Currency } from "@/lib/commercial/money";
 import { getClientSession } from "@/lib/portal/server/session";
 import { loadDashboard, type DashLot } from "@/lib/portal/server/dashboard";
 import { SubmitButton } from "@/components/SubmitButton";
+import { SubscriptionCard } from "@/components/SubscriptionCard";
+import { loadClientSubscriptions, plansToSwitchTo } from "@/lib/subscriptions/server/data";
 import { postMessageAction, requestCorrectionAction, signOutAction, validateLotAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -32,17 +34,20 @@ export default async function EspacePage({
   searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ flash?: string }>;
+  searchParams: Promise<{ flash?: string; sub?: string }>;
 }) {
   const { locale: rawLocale } = await params;
-  const { flash } = await searchParams;
+  const { flash, sub } = await searchParams;
   const locale = asLocale(rawLocale);
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "portal" });
+  const ts = await getTranslations({ locale, namespace: "subscription" });
 
   const session = await getClientSession();
   if (!session) redirect(`/${locale}/espace/connexion`);
   const data = await loadDashboard(session);
+  const subscriptions = await loadClientSubscriptions(session);
+  const switchPlans = await Promise.all(subscriptions.map((b) => plansToSwitchTo(b.plan.id)));
   const flashKey = flash && FLASH.has(flash) ? flash : null;
 
   const countdown = (l: DashLot) => {
@@ -151,6 +156,15 @@ export default async function EspacePage({
           </article>
         ))}
       </section>
+
+      {subscriptions.length > 0 ? (
+        <section aria-labelledby="subscription-section" className="mt-10 space-y-4">
+          <h2 id="subscription-section" className="text-2xl font-semibold">{ts("sectionTitle")}</h2>
+          {subscriptions.map((b, i) => (
+            <SubscriptionCard key={b.subscription.id} bundle={b} locale={locale} scope="espace" flash={sub} otherPlans={switchPlans[i]} />
+          ))}
+        </section>
+      ) : null}
 
       <section aria-labelledby="invoices" className="mt-10">
         <h2 id="invoices" className="text-2xl font-semibold">{t("invoices")}</h2>

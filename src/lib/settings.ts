@@ -10,6 +10,10 @@ export interface SiteSettings {
   orderingEnabled: boolean;
   /** Acompte exigé à la signature, en pourcentage du total. */
   depositPercent: number;
+  /** Souscription à l'abonnement AFLEC Suivi ouverte (fermée tant que le propriétaire ne l'a pas décidé). */
+  subscriptionEnabled: boolean;
+  /** Jours d'essai offerts avant la première facture d'abonnement : 0 = essai désactivé. */
+  subscriptionTrialDays: number;
 }
 
 export const defaultSettings: SiteSettings = {
@@ -18,6 +22,8 @@ export const defaultSettings: SiteSettings = {
   eurRate: null,
   orderingEnabled: false,
   depositPercent: 50,
+  subscriptionEnabled: false,
+  subscriptionTrialDays: 0,
 };
 
 /** Convertit les lignes de site_settings en objet typé, en ignorant les valeurs invalides. */
@@ -27,6 +33,8 @@ export function parseSettings(rows: { key: string; value: unknown }[]): SiteSett
     if (key === "showPrices" && typeof value === "boolean") out.showPrices = value;
     if (key === "showEur" && typeof value === "boolean") out.showEur = value;
     if (key === "orderingEnabled" && typeof value === "boolean") out.orderingEnabled = value;
+    if (key === "subscriptionEnabled" && typeof value === "boolean") out.subscriptionEnabled = value;
+    if (key === "subscriptionTrialDays" && typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 30) out.subscriptionTrialDays = value;
     if (key === "depositPercent" && typeof value === "number" && Number.isInteger(value) && value >= 0 && value <= 100) out.depositPercent = value;
     if (key === "eurRate" && typeof value === "number" && value > 0 && Number.isFinite(value)) out.eurRate = value;
   }

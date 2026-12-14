@@ -1,13 +1,15 @@
 import "server-only";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { findOrderByToken, findQuoteByToken } from "@/lib/commercial/server/data";
+import { findSubscriptionByToken } from "@/lib/subscriptions/server/data";
 import { getClientSession } from "@/lib/portal/server/session";
 import { getPaymentSettings } from "./settings";
 import type { PaymentSettings } from "../config";
 
 /** Par quel lien la personne arrive-t-elle : lien du devis, lien de la commande ou espace client connecté. */
-export type PayScope = "devis" | "commande" | "espace";
-export const isPayScope = (v: unknown): v is PayScope => v === "devis" || v === "commande" || v === "espace";
+export type PayScope = "devis" | "commande" | "abonnement" | "espace";
+export const isPayScope = (v: unknown): v is PayScope =>
+  v === "devis" || v === "commande" || v === "abonnement" || v === "espace";
 
 /** Vrai seulement si la facture appartient bien au dossier ouvert par ce lien ou cette session. */
 export async function authorizeInvoice(scope: PayScope, token: string, invoiceId: string): Promise<boolean> {
@@ -20,6 +22,10 @@ export async function authorizeInvoice(scope: PayScope, token: string, invoiceId
   if (scope === "commande") {
     const b = await findOrderByToken(token);
     return !!b?.invoices.some((i) => i.id === invoiceId);
+  }
+  if (scope === "abonnement") {
+    const b = await findSubscriptionByToken(token);
+    return !!b?.invoices.some((i) => i.id === invoiceId && i.status === "emise");
   }
   const session = await getClientSession();
   if (!session) return false;

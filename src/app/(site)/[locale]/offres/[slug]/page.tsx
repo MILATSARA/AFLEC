@@ -74,6 +74,11 @@ export default async function OfferPage({ params }: { params: Promise<{ locale: 
             </span>
           )
         ) : null}
+        {offer.slug === "abonnement" ? (
+          <Link href="/abonnement" className="rounded bg-ink px-5 py-3 font-semibold text-paper">
+            {t("subscription.discover")}
+          </Link>
+        ) : null}
         <Link
           href={`/contact?service=${offer.leadService}`}
           className="rounded border border-ink px-5 py-3 font-semibold"

@@ -14,12 +14,17 @@ create temp table _k on commit drop as select id from public.contracts where cli
 create temp table _i on commit drop as select id from public.invoices where client_id in (select id from _c);
 create temp table _p on commit drop as select id from public.projects where client_id in (select id from _c);
 create temp table _l on commit drop as select id from public.deliverable_lots where project_id in (select id from _p);
+create temp table _s on commit drop as select id from public.subscriptions where client_id in (select id from _c);
+create temp table _r on commit drop as select id from public.subscription_reports where subscription_id in (select id from _s);
 
 delete from public.audit_log where entity_id in (
   select id from _q union select id from _o union select id from _k union select id from _i
-  union select id from _p union select id from _l
+  union select id from _p union select id from _l union select id from _s union select id from _r
   union select id from public.payments where invoice_id in (select id from _i));
 delete from public.payments where invoice_id in (select id from _i);
+-- Rapports d'abonnement : fichiers du stockage privé (préfixe = identifiant de l'abonnement), puis lignes.
+delete from storage.objects where bucket_id = 'reports' and split_part(name, '/', 1) in (select id::text from _s);
+delete from public.subscription_reports where id in (select id from _r);
 delete from public.messages where project_id in (select id from _p);
 delete from public.deliverable_files where lot_id in (select id from _l);
 delete from public.deliverable_lots where id in (select id from _l);
@@ -36,6 +41,7 @@ delete from auth.users where email like '%@example.test';
 delete from public.documents where client_id in (select id from _c);
 delete from public.invoice_lines where invoice_id in (select id from _i);
 delete from public.invoices where id in (select id from _i);
+delete from public.subscriptions where id in (select id from _s);
 delete from public.contract_lots where contract_id in (select id from _k);
 delete from public.contracts where id in (select id from _k);
 delete from public.order_items where order_id in (select id from _o);
@@ -52,9 +58,11 @@ delete from public.doc_counters
  where not exists (select 1 from public.quotes)
    and not exists (select 1 from public.orders)
    and not exists (select 1 from public.invoices)
-   and not exists (select 1 from public.contracts);
+   and not exists (select 1 from public.contracts)
+   and not exists (select 1 from public.subscriptions);
 commit;
 select (select count(*) from auth.users where email like '%@example.test') as test_users, (select count(*) from public.projects) as projects,
        (select count(*) from public.payments) as payments, (select count(*) from public.clients) as clients, (select count(*) from public.quotes) as quotes,
        (select count(*) from public.orders) as orders, (select count(*) from public.invoices) as invoices,
-       (select count(*) from public.carts) as carts, (select count(*) from public.doc_counters) as counters;
+       (select count(*) from public.carts) as carts, (select count(*) from public.doc_counters) as counters,
+       (select count(*) from public.subscriptions) as subscriptions, (select count(*) from public.subscription_reports) as reports;
