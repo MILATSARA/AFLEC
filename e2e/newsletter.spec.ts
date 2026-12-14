@@ -19,7 +19,7 @@ test.describe("newsletter à double consentement", () => {
       await form.locator("input[name=consent]").check();
       await page.waitForTimeout(3500); // délai minimal anti-robot
       await form.getByRole("button", { name: "Hisoratra anarana" }).click();
-      await expect(page.getByRole("status")).toContainText("Misaotra");
+      await expect(page.locator("footer").getByRole("status")).toContainText("Misaotra");
 
       const { data, error } = await db
         .from("newsletter_subscribers")

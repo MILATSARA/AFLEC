@@ -32,6 +32,9 @@ const env = {
   SUPABASE_SERVICE_ROLE_KEY: service,
   IP_HASH_SALT: randomBytes(16).toString("hex"),
   NEWSLETTER_SECRET: randomBytes(32).toString("hex"),
+  // Secrets éphémères des routes protégées (rappels planifiés, webhook du fournisseur de test) : jamais réutilisés.
+  CRON_SECRET: randomBytes(24).toString("hex"),
+  PAYMENT_WEBHOOK_SECRET_MVOLA_API: randomBytes(24).toString("hex"),
   // Aucun e-mail réel pendant les tests : pas de clé Resend dans cet environnement.
   RESEND_API_KEY: "",
   RESEND_FROM: "",
