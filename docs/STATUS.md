@@ -1,6 +1,6 @@
 # AFLEC : état d'avancement
 
-Dernière mise à jour : 2026-12-11. Prompts A, 1 et 2 terminés côté code ; le Prompt 2 est sur la branche `feat/commercial` (voir « Prompt 2 » ci-dessous pour ce qui est vérifié et ce qui ne l'est pas). Prochaine étape : Prompt 3 (paiements manuels et espace client).
+Dernière mise à jour : 2026-12-11. Prompts A, 1, 2 et 3 terminés côté code. Le Prompt 3 (paiements manuels, projets, espace client) est sur la branche `feat/payments-portal` : voir « Prompt 3 » ci-dessous pour ce qui est vérifié et ce qui ne l'est pas, et `docs/PAYMENTS.md` pour le détail des paiements. Prochaine étape : Prompt 4 (abonnement AFLEC Suivi), après votre accord.
 
 ## En ligne et vérifié (requêtes réelles sur https://aflec.vercel.app, 2026-12-09)
 - 13 pages en `fr`, `en` et `mg` : accueil, offres + fiche, méthode, secteurs, réalisations, ressources, FAQ, à propos, contact, mentions légales, confidentialité, CGV : toutes 200. Pages de newsletter (confirmation, désinscription) 200 ; `sitemap.xml`, `robots.txt`, flux RSS `/{fr,en,mg}/ressources/rss.xml` 200 ; page inconnue 404.
@@ -10,6 +10,31 @@ Dernière mise à jour : 2026-12-11. Prompts A, 1 et 2 terminés côté code ; l
 - CI GitHub verte sur `main` : lint, types, `i18n:check`, 46 tests Vitest, build. La migration automatique est ignorée tant que les secrets GitHub sont absents.
 - Base Supabase : migrations 0001 à 0004 appliquées et enregistrées. RLS sur les 7 tables du Prompt 1 (`leads`, `admins`, `services`, `site_settings`, `posts`, `newsletter_subscribers`, `newsletter_campaigns`) ; migrations 0005 à 0007 du Prompt 2 appliquées ensuite (voir plus bas).
 - Lighthouse mobile (production, machine chargée donc variable) : accessibilité, bonnes pratiques et SEO à 100 partout. Performance : contact 88 à 98 (médiane environ 92), accueil 82 à 91 (médiane environ 85). Le poids JavaScript est inchangé depuis la mesure de Prompt A (176 puis 178 Ko) ; l'écart vient du temps de blocage, très variable d'une mesure à l'autre. **Objectif ≥ 90 sur l'accueil non confirmé** : à remesurer avec PageSpeed Insights.
+
+## Prompt 3 : paiements, projets, espace client
+
+### Construit
+- **Base** (migrations 0008 et 0009, appliquées à la base distante et enregistrées ; **la prochaine est la 0010**) : `payments`, `webhook_events`, `projects`, `deliverable_lots`, `deliverable_files`, `messages`, `notification_log`, buckets privés `deliverables` (50 Mo) et `payment-proofs` (5 Mo). RLS sur chaque table (le client ne voit que ses lignes, l'administrateur tout) ; journaux et événements de webhook illisibles par un client ; coordonnées de paiement illisibles par l'API publique ; fichiers d'un lot invisibles tant que le lot n'est pas livré. Fonctions réservées au serveur : `declare_payment`, `confirm_payment`, `reject_payment`, `validate_lot`, `request_lot_correction`, `redeliver_lot`, `link_client_to_user`, `ensure_project`. Le projet et ses lots naissent à la signature du contrat ; l'horloge des 5 jours reste dans `contract_lots` (une seule source de vérité).
+- **Paiement** : interface `PaymentProvider` (`createCheckout`, `verifyWebhook`, `getStatus`) et adaptateurs interchangeables. **Opérationnels : mobile money manuel et virement bancaire.** Squelettes désactivés : `mvola_api`, `orange_money_web`, `card_international` (voir `docs/PAYMENTS.md` pour les démarches du propriétaire). Webhook : signature, idempotence par `event_id`, journal, montant lu en base, échec côté fermé.
+- **Espace client** `/{fr,en,mg}/espace` : connexion sans mot de passe (lien à usage unique envoyé par notre gabarit Resend ; bouton de confirmation pour résister aux antivirus de messagerie ; réponse identique pour toute adresse), projets, lots avec compte à rebours calculé par le serveur, factures et paiement, livrables par URL signée de 60 s, validation / demande de correction, messagerie, devis et contrats en PDF. Session renouvelée par le proxy.
+- **Administration** : `/admin/paiements` (validation avec case de vérification obligatoire, rejet motivé, historique, exports CSV, relances, journal des e-mails), `/admin/projets` (échéances, lots en retard en rouge, alerte J-1, dépôt de livrables en envoi direct vers le bucket privé, livraison), `/admin/clients`, réglages de paiement dans `/admin/reglages` (numéros et bénéficiaires, coordonnées bancaires, moyens actifs, **prévisualisation des e-mails**).
+- **E-mails** fr/en/mg (malagasy = ébauches à relire) : acompte reçu, projet démarré (avec les dates), paiement confirmé ou non validé, lot livré, correction, message, rappels de facture J+1 / J+7 / J+15 (courtois), récapitulatif des échéances. Journalisés une fois chacun ; jamais envoyés vers une adresse de test. Tâche `/api/cron/reminders` protégée par `CRON_SECRET`, **non planifiée** (bouton manuel dans `/admin/paiements`).
+
+### Vérifié (preuves réelles)
+- `pnpm lint`, `pnpm typecheck`, `pnpm i18n:check` (607 clés par langue), Vitest (119 tests dont 34 nouveaux), SQL transactionnel annulé (`node scripts/db-tests.mjs`, 62 assertions, aucune ligne résiduelle), E2E `e2e/payments.spec.ts` (7 réussis contre la base distante) : parcours manuel dans le navigateur jusqu'au projet « En cours » (fichier déguisé refusé, montant excessif refusé, référence en double refusée, saisies conservées après erreur), rejet, interface en 3 langues, webhook signé (404 / 401 / 202 / 200 / doublon / 413), relances, refus d'accès, connexion neutre. Les tests de régression du Prompt 2 et du Prompt 1 sont rejoués.
+- Un défaut trouvé par les E2E et corrigé : la liste « Opérateur » se vidait après une erreur de saisie.
+
+### Non vérifié
+- **Parcours avec connexion réelle** (espace client connecté, isolation entre deux clients dans le navigateur, validation d'un paiement dans l'écran d'administration, livraison, correction, validation, messagerie) : test écrit (`E2E_AUTH=1`) mais **non lancé** : il crée des comptes de connexion factices chez Supabase Auth, ce qui demande votre accord. Les fonctions serveur correspondantes et la RLS sont, elles, testées (SQL et E2E sans connexion).
+- Aucun e-mail réel envoyé ; dépend de la vérification d'un domaine Resend. Aucun fournisseur de paiement en ligne n'a été appelé (aucun compte marchand).
+- Planification des relances : non déclarée dans `vercel.json`.
+
+### Écarts avec la spécification (décisions, à valider)
+- L'unicité d'un paiement est un **index unique partiel** `(moyen, référence) where statut <> 'rejeté'` (et non un unique simple) : un paiement rejeté doit pouvoir être redéclaré avec la même référence.
+- Les squelettes en ligne vérifient une signature **HMAC-SHA256 générique provisoire**, à remplacer par le schéma réel du fournisseur dès l'ouverture du compte marchand.
+- Preuve de paiement limitée à **4 Mo** (limite de 4,5 Mo des fonctions Vercel) ; les livrables, eux, sont envoyés directement au stockage (50 Mo).
+- Le lien de connexion est produit par l'API d'administration de Supabase et envoyé par Resend (pas par le service d'e-mail de Supabase) ; il n'est généré que pour une adresse qui correspond à une fiche client.
+- Les e-mails commerciaux du Prompt 2 (devis, contrat, commande) ne sont pas dans `notification_log` (seule la prévisualisation s'y applique).
 
 ## Prompt 2 : clients, devis, contrats, factures, panier et commande directe
 
@@ -42,9 +67,9 @@ Dernière mise à jour : 2026-12-11. Prompts A, 1 et 2 terminés côté code ; l
 - **La commande en ligne est fermée par défaut** (`orderingEnabled = false` dans les réglages) : les CGV et le gabarit de contrat contiennent encore des clauses `TODO_CONTENU`, et le paiement arrive au Prompt 3. Rien ne peut être commandé tant que le propriétaire n'a pas coché « Commande en ligne » dans `/admin/reglages`.
 - Gabarit de contrat : clauses 4 à 8 (obligations du client, propriété intellectuelle, confidentialité, responsabilité, droit applicable) en `[TODO_CONTENU]`, signalées sur la page de signature, dans le PDF et dans l'admin. **À faire rédiger par un juriste avant tout vrai client.** La version du gabarit (`gabarit-2026-12-TODO_CONTENU`) est enregistrée dans chaque contrat.
 - Dépôt de fichiers dans le cadrage de commande : remplacé par un champ « lien https vers vos données » ; le dépôt direct arrive avec l'espace client (Prompt 3).
-- Pas de création automatique de compte client ni de lien magique : prévu au Prompt 3. Le suivi se fait par le lien personnel.
-- L'acompte est confirmé **à la main** par l'administrateur (aucun paiement en ligne avant le Prompt 3) ; l'horloge ne démarre qu'à cette confirmation.
-- Pas de page « clients » dans l'admin : les clients sont créés à la volée avec le devis ou la commande (dédoublonnés par e-mail).
+- Pas de création automatique de compte client ni de lien magique (**réalisé au Prompt 3**). Le suivi se fait par le lien personnel.
+- L'acompte est confirmé **à la main** par l'administrateur (aucun paiement en ligne ; le Prompt 3 ajoute la déclaration par le client et la validation dans `/admin/paiements`) ; l'horloge ne démarre qu'à cette confirmation.
+- Pas de page « clients » dans l'admin au Prompt 2 (ajoutée au Prompt 3) : les clients sont créés à la volée avec le devis ou la commande (dédoublonnés par e-mail).
 
 ## Ce qui a été construit (Prompt 1)
 - Trois langues, formats par langue (Ariary par défaut, euro en option avec taux saisi dans l'admin), hreflang et `x-default`, Open Graph par langue, JSON-LD `Organization`, `ProfessionalService`, `FAQPage`, `Article`.
