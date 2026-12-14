@@ -14,7 +14,7 @@ const KNOWN = new Set([
 ]);
 
 export interface DeclarePaymentFormProps {
-  scope: "devis" | "commande" | "espace";
+  scope: "devis" | "commande" | "abonnement" | "espace";
   token: string;
   invoiceId: string;
   currency: "MGA" | "EUR";

@@ -34,6 +34,8 @@ export async function sendInvoiceReminders(now: Date = new Date()): Promise<Remi
       "id,number,currency,total_cents,due_date, client:clients(name,email), contract:contracts(body_snapshot), order:orders(locale), payments(status,amount_cents)",
     )
     .eq("status", "emise")
+    // Les factures d'abonnement ont leurs propres relances et leurs changements d'état (voir subscriptions/server/billing).
+    .neq("kind", "abonnement")
     .not("due_date", "is", null)
     .lt("due_date", today);
 

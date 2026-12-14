@@ -1,6 +1,7 @@
 import { createAdminClient } from "@/lib/supabase/admin";
 import { DOCUMENT_KINDS, documentResponse, getDocument, type DocumentKind } from "@/lib/commercial/server/documents";
 import { findOrderByToken, findQuoteByToken } from "@/lib/commercial/server/data";
+import { findSubscriptionByToken } from "@/lib/subscriptions/server/data";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -11,6 +12,13 @@ export const dynamic = "force-dynamic";
  */
 export async function GET(_req: Request, ctx: { params: Promise<{ scope: string; token: string; kind: string }> }) {
   const { scope, token, kind } = await ctx.params;
+  if (scope === "abonnement") {
+    // Abonnement : le dernier segment est l'identifiant d'une facture du dossier ouvert par le jeton.
+    const b = await findSubscriptionByToken(token);
+    const invoice = b?.invoices.find((i) => i.id === kind && i.status !== "brouillon");
+    if (!invoice) return new Response("Not found", { status: 404 });
+    return documentResponse(await getDocument("facture", invoice.id));
+  }
   if (!(DOCUMENT_KINDS as readonly string[]).includes(kind)) return new Response("Not found", { status: 404 });
   const k = kind as DocumentKind;
 

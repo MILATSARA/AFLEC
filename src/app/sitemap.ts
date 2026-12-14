@@ -8,6 +8,7 @@ import { languageAlternates } from "@/lib/seo";
 const pages = [
   "",
   "/offres",
+  "/abonnement",
   "/methode",
   "/secteurs",
   "/realisations",

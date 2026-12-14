@@ -12,6 +12,8 @@ const schema = z.object({
   eurRate: z.number().positive().max(1_000_000).nullable(),
   orderingEnabled: z.boolean(),
   depositPercent: z.number().int().min(0).max(100),
+  subscriptionEnabled: z.boolean(),
+  subscriptionTrialDays: z.number().int().min(0).max(30),
 });
 
 async function save(formData: FormData) {
@@ -25,6 +27,8 @@ async function save(formData: FormData) {
     eurRate: rawRate === "" ? null : Number(rawRate),
     orderingEnabled: formData.get("orderingEnabled") === "on",
     depositPercent: Number(String(formData.get("depositPercent") ?? "50").trim()),
+    subscriptionEnabled: formData.get("subscriptionEnabled") === "on",
+    subscriptionTrialDays: Number(String(formData.get("subscriptionTrialDays") ?? "0").trim() || "0"),
   });
   if (!parsed.success) redirect("/admin/reglages?error=1");
   const now = new Date().toISOString();
@@ -144,6 +148,21 @@ export default async function SettingsPage({
             <label htmlFor="depositPercent" className="font-semibold">Acompte à la signature (%)</label>
             <input id="depositPercent" name="depositPercent" inputMode="numeric" defaultValue={s.depositPercent} className="mt-1 block w-24 rounded border border-line bg-white px-3 py-2" />
             <p className="mt-1 text-sm text-muted">Entier de 0 à 100. S&apos;applique aux nouveaux devis acceptés et aux nouvelles commandes.</p>
+          </div>
+        </fieldset>
+        <fieldset className="space-y-4 rounded border border-line bg-white p-4">
+          <legend className="px-1 font-semibold">Abonnement AFLEC Suivi</legend>
+          <label className="flex items-start gap-3">
+            <input type="checkbox" name="subscriptionEnabled" defaultChecked={s.subscriptionEnabled} className="mt-1" />
+            <span>
+              <strong>Ouvrir la souscription en ligne</strong>
+              <span className="block text-sm text-muted">À n&apos;activer qu&apos;après validation juridique des conditions de l&apos;abonnement, et une fois la facturation planifiée (voir docs/STATUS.md) ; les moyens de paiement doivent être renseignés plus bas.</span>
+            </span>
+          </label>
+          <div>
+            <label htmlFor="subscriptionTrialDays" className="font-semibold">Essai offert avant la première facture (jours)</label>
+            <input id="subscriptionTrialDays" name="subscriptionTrialDays" inputMode="numeric" defaultValue={s.subscriptionTrialDays} className="mt-1 block w-24 rounded border border-line bg-white px-3 py-2" />
+            <p className="mt-1 text-sm text-muted">0 = pas d&apos;essai (par défaut). De 1 à 30 : « diagnostic offert puis abonnement » ; la première facture n&apos;est due qu&apos;à la fin de l&apos;essai.</p>
           </div>
         </fieldset>
         <button type="submit" className="rounded bg-ink px-4 py-2 font-semibold text-paper">Enregistrer</button>

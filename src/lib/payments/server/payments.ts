@@ -8,6 +8,7 @@ import type { ContractBody } from "@/lib/commercial/contract";
 import { toCurrency, toLocale } from "@/lib/commercial/server/data";
 import { notify, notifyAdmin } from "@/lib/notify";
 import { depositReceivedMail } from "@/lib/resend/templates-commercial";
+import { notifySubscriptionPaid } from "@/lib/subscriptions/server/notices";
 import {
   paymentConfirmedMail,
   paymentRejectedMail,
@@ -173,13 +174,13 @@ async function invoiceContext(invoiceId: string) {
   const { data: inv } = await createAdminClient()
     .from("invoices")
     .select(
-      "id,number,kind,currency,total_cents,due_date,status, client:clients(name,email), contract:contracts(id,body_snapshot,lots:contract_lots(lot_no,delivery_days,due_at)), order:orders(locale)",
+      "id,number,kind,currency,total_cents,due_date,status, client:clients(name,email), contract:contracts(id,body_snapshot,lots:contract_lots(lot_no,delivery_days,due_at)), order:orders(locale), subscription:subscriptions(id,locale,current_period_end)",
     )
     .eq("id", invoiceId)
     .maybeSingle();
   if (!inv || !inv.client) return null;
   const body = (inv.contract?.body_snapshot ?? null) as unknown as ContractBody | null;
-  const locale = toLocale(body?.locale ?? inv.order?.locale);
+  const locale = toLocale(body?.locale ?? inv.order?.locale ?? inv.subscription?.locale);
   return { inv, client: inv.client, body, locale, space: `${site.url}/${locale}/espace` };
 }
 
@@ -217,7 +218,10 @@ export async function afterPaymentConfirmed(paymentId: string, actor: string): P
   const settled = inv.status === "payee" || remaining <= 0;
   const reference = body?.reference ?? inv.number;
 
-  if (inv.kind === "acompte" && settled && inv.contract) {
+  if (inv.kind === "abonnement" && settled && inv.subscription) {
+    // Abonnement : période accordée par la base ; le client reçoit la date de fin et, après un retard, la reprise.
+    await notifySubscriptionPaid(inv.id);
+  } else if (inv.kind === "acompte" && settled && inv.contract) {
     const lots = [...(inv.contract.lots ?? [])].sort((a, b) => a.lot_no - b.lot_no);
     const first = lots[0];
     if (first?.due_at) {
