@@ -25,6 +25,7 @@ import {
   projectStartedMail,
 } from "@/lib/resend/templates-portal";
 import { uuidFrom } from "@/lib/notify";
+import { parseOtpType } from "@/lib/portal/otp";
 
 const LOCALES = ["fr", "en", "mg"] as const;
 
@@ -431,5 +432,13 @@ describe("identifiant déterministe", () => {
     expect(uuidFrom("digest:2026-03-10")).toBe(uuidFrom("digest:2026-03-10"));
     expect(uuidFrom("digest:2026-03-10")).not.toBe(uuidFrom("digest:2026-03-11"));
     expect(uuidFrom("x")).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  });
+});
+
+describe("type de lien de connexion", () => {
+  it("un compte neuf reçoit un lien « signup », sinon « magiclink » ; toute autre valeur est ramenée à « magiclink »", () => {
+    expect(parseOtpType("signup")).toBe("signup");
+    expect(parseOtpType("magiclink")).toBe("magiclink");
+    for (const v of [undefined, null, "", "recovery", "email_change", "SIGNUP", "signup ", 1, {}]) expect(parseOtpType(v)).toBe("magiclink");
   });
 });

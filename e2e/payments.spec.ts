@@ -420,6 +420,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
 
   let db: SupabaseClient;
   const userIds: string[] = [];
+  const uploaded: string[] = []; // livrables de test : retirés du stockage même si le test échoue en route
   const original = new Map<string, unknown>();
 
   test.beforeAll(async () => {
@@ -437,6 +438,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
       if (original.has(key)) await db.from("site_settings").upsert({ key, value: original.get(key) });
       else await db.from("site_settings").delete().eq("key", key);
     }
+    if (uploaded.length) await db.storage.from("deliverables").remove(uploaded);
     for (const id of userIds) await db.auth.admin.deleteUser(id);
   });
 
@@ -445,7 +447,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
     const { data, error } = await db.auth.admin.generateLink({ type: "magiclink", email });
     expect(error).toBeNull();
     userIds.push(data.user!.id);
-    return { hash: data.properties!.hashed_token, userId: data.user!.id };
+    return { hash: data.properties!.hashed_token, type: data.properties!.verification_type, userId: data.user!.id };
   }
 
   async function seed(name: string) {
@@ -471,6 +473,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
   }
 
   test("de la facture à la validation du lot : paiement, validation admin, projet, livraison, validation client, isolation", async ({ browser, page }) => {
+    test.setTimeout(300_000); // nombreuses pages compilées à froid par le serveur de développement
     const a = await seed("Aina Alpha");
     const b = await seed("Bako Beta");
     const adminEmail = `e2e-admin-${Date.now()}@example.test`;
@@ -481,7 +484,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
     const sessionA = await loginHash(a.email);
     const ctxA = await browser.newContext({ baseURL });
     const pageA = await ctxA.newPage();
-    await pageA.goto(`/fr/espace/callback?token_hash=${sessionA.hash}`);
+    await pageA.goto(`/fr/espace/callback?token_hash=${sessionA.hash}&type=${sessionA.type}`);
     await pageA.getByRole("button", { name: "Ouvrir mon espace" }).click();
     await expect(pageA).toHaveURL(/\/fr\/espace$/);
     await expect(pageA.getByRole("heading", { level: 1 })).toContainText("Aina Alpha");
@@ -496,7 +499,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
     const sessionB = await loginHash(b.email);
     const ctxB = await browser.newContext({ baseURL });
     const pageB = await ctxB.newPage();
-    await pageB.goto(`/fr/espace/callback?token_hash=${sessionB.hash}`);
+    await pageB.goto(`/fr/espace/callback?token_hash=${sessionB.hash}&type=${sessionB.type}`);
     await pageB.getByRole("button", { name: "Ouvrir mon espace" }).click();
     await expect(pageB.locator("main")).toContainText(b.invoiceNumber);
     await expect(pageB.locator("main")).not.toContainText(a.invoiceNumber);
@@ -512,7 +515,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
     await expect(pageA.locator("main")).toContainText("Votre paiement est en cours de vérification");
 
     // L'administrateur valide dans /admin/paiements (case obligatoire, puis bouton).
-    await page.goto(`/admin/callback?token_hash=${admin.hash}`);
+    await page.goto(`/admin/callback?token_hash=${admin.hash}&type=${admin.type}`);
     await page.goto("/admin/paiements");
     const card = page.locator("li", { hasText: ref });
     await expect(card).toContainText(a.invoiceNumber);
@@ -531,6 +534,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
 
     // Livraison : fichier déposé dans le bucket privé, puis lot livré.
     const path = `${project!.id}/${lot!.id}/rapport-e2e.pdf`;
+    uploaded.push(path);
     const up = await db.storage.from("deliverables").upload(path, Buffer.from("%PDF-1.4 e2e"), { contentType: "application/pdf" });
     expect(up.error).toBeNull();
     const { data: fileRow } = await db.from("deliverable_files").insert({ lot_id: lot!.id, storage_path: path, name: "rapport-e2e.pdf", size: 12 }).select("id").single();
@@ -546,7 +550,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
     expect((await pageB.request.get(`/api/espace/files/${fileRow!.id}`, { maxRedirects: 0 })).status()).toBe(404); // autre client
 
     // Correction demandée, nouvelle remise, puis validation.
-    await pageA.getByRole("button", { name: "Demander une correction" }).first().click().catch(() => {});
+    await pageA.locator("summary", { hasText: "Demander une correction" }).click();
     await pageA.getByLabel("Que faut-il corriger ?").fill("Merci de corriger le tableau 2.");
     await pageA.getByRole("button", { name: "Envoyer la demande" }).click();
     await expect(pageA.locator("main")).toContainText("Votre demande de correction est envoyée");
@@ -559,7 +563,7 @@ test.describe("espace client et administration avec connexion (comptes de test)"
 
     // Messagerie du projet.
     await pageA.getByLabel("Votre message").fill("Merci pour la livraison.");
-    await pageA.getByRole("button", { name: "Envoyer" }).click();
+    await pageA.getByRole("button", { name: "Envoyer", exact: true }).click();
     await expect(pageA.locator("main")).toContainText("Message envoyé");
     await pageB.reload();
     await expect(pageB.locator("main")).not.toContainText("Merci pour la livraison");
