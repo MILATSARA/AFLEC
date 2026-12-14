@@ -282,6 +282,100 @@ export type Database = {
           },
         ]
       }
+      deliverable_files: {
+        Row: {
+          id: string
+          lot_id: string
+          name: string
+          size: number
+          storage_path: string
+          uploaded_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          lot_id: string
+          name: string
+          size: number
+          storage_path: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          id?: string
+          lot_id?: string
+          name?: string
+          size?: number
+          storage_path?: string
+          uploaded_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliverable_files_lot_id_fkey"
+            columns: ["lot_id"]
+            isOneToOne: false
+            referencedRelation: "deliverable_lots"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      deliverable_lots: {
+        Row: {
+          client_feedback: string | null
+          contract_lot_id: string
+          correction_requested_at: string | null
+          id: string
+          lot_no: number
+          project_id: string
+          revision: number
+          status: string
+          title: NonNullable<Json>
+          validated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          client_feedback?: string | null
+          contract_lot_id: string
+          correction_requested_at?: string | null
+          id?: string
+          lot_no: number
+          project_id: string
+          revision?: number
+          status?: string
+          title: NonNullable<Json>
+          validated_at?: string | null
+        }
+        Update: {
+          client_feedback?: string | null
+          contract_lot_id?: string
+          correction_requested_at?: string | null
+          id?: string
+          lot_no?: number
+          project_id?: string
+          revision?: number
+          status?: string
+          title?: NonNullable<Json>
+          validated_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "deliverable_lots_contract_lot_id_fkey"
+            columns: ["contract_lot_id"]
+            isOneToOne: true
+            referencedRelation: "contract_lots"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "deliverable_lots_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       doc_counters: {
         Row: {
           kind: string
@@ -496,6 +590,42 @@ export type Database = {
         }
         Relationships: []
       }
+      messages: {
+        Row: {
+          author_id: string | null
+          author_kind: string
+          body: string
+          created_at: string
+          id: string
+          project_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          author_kind: string
+          body: string
+          created_at?: string
+          id?: string
+          project_id: string
+        }
+        Update: {
+          author_id?: string | null
+          author_kind?: string
+          body?: string
+          created_at?: string
+          id?: string
+          project_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "messages_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       newsletter_campaigns: {
         Row: {
           body: NonNullable<Json>
@@ -561,6 +691,43 @@ export type Database = {
           token_hash?: string | null
           token_sent_at?: string | null
           unsubscribed_at?: string | null
+        }
+        Relationships: []
+      }
+      notification_log: {
+        Row: {
+          created_at: string
+          entity_id: string
+          id: number
+          kind: string
+          level: number
+          locale: string
+          status: string
+          subject: string
+          to_email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          entity_id: string
+          id?: never
+          kind: string
+          level?: number
+          locale?: string
+          status: string
+          subject: string
+          to_email: string
+        }
+        Update: {
+          created_at?: string
+          entity_id?: string
+          id?: never
+          kind?: string
+          level?: number
+          locale?: string
+          status?: string
+          subject?: string
+          to_email?: string
         }
         Relationships: []
       }
@@ -710,6 +877,75 @@ export type Database = {
           },
         ]
       }
+      payments: {
+        Row: {
+          admin_note: string | null
+          amount_cents: number
+          confirmed_at: string | null
+          confirmed_by: string | null
+          created_at: string
+          currency: string
+          id: string
+          invoice_id: string
+          ip_hash: string | null
+          operator: string | null
+          payer_note: string | null
+          proof_path: string | null
+          provider: string
+          provider_ref: string
+          raw: NonNullable<Json>
+          rejected_at: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          admin_note?: string | null
+          amount_cents: number
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          currency: string
+          id?: string
+          invoice_id: string
+          ip_hash?: string | null
+          operator?: string | null
+          payer_note?: string | null
+          proof_path?: string | null
+          provider: string
+          provider_ref: string
+          raw?: NonNullable<Json>
+          rejected_at?: string | null
+          status?: string
+        }
+        Update: {
+          admin_note?: string | null
+          amount_cents?: number
+          confirmed_at?: string | null
+          confirmed_by?: string | null
+          created_at?: string
+          currency?: string
+          id?: string
+          invoice_id?: string
+          ip_hash?: string | null
+          operator?: string | null
+          payer_note?: string | null
+          proof_path?: string | null
+          provider?: string
+          provider_ref?: string
+          raw?: NonNullable<Json>
+          rejected_at?: string | null
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "payments_invoice_id_fkey"
+            columns: ["invoice_id"]
+            isOneToOne: false
+            referencedRelation: "invoices"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       posts: {
         Row: {
           body: NonNullable<Json>
@@ -783,6 +1019,49 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      projects: {
+        Row: {
+          client_id: string
+          contract_id: string
+          created_at: string
+          id: string
+          status: string
+          title: NonNullable<Json>
+        }
+        ComputedFields: never
+        Insert: {
+          client_id: string
+          contract_id: string
+          created_at?: string
+          id?: string
+          status?: string
+          title: NonNullable<Json>
+        }
+        Update: {
+          client_id?: string
+          contract_id?: string
+          created_at?: string
+          id?: string
+          status?: string
+          title?: NonNullable<Json>
+        }
+        Relationships: [
+          {
+            foreignKeyName: "projects_client_id_fkey"
+            columns: ["client_id"]
+            isOneToOne: false
+            referencedRelation: "clients"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "projects_contract_id_fkey"
+            columns: ["contract_id"]
+            isOneToOne: true
+            referencedRelation: "contracts"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       quote_items: {
         Row: {
@@ -977,6 +1256,34 @@ export type Database = {
         }
         Relationships: []
       }
+      webhook_events: {
+        Row: {
+          event_id: string
+          id: number
+          outcome: string
+          payload: NonNullable<Json>
+          provider: string
+          received_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          event_id: string
+          id?: never
+          outcome?: string
+          payload?: NonNullable<Json>
+          provider: string
+          received_at?: string
+        }
+        Update: {
+          event_id?: string
+          id?: never
+          outcome?: string
+          payload?: NonNullable<Json>
+          provider?: string
+          received_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
@@ -991,6 +1298,10 @@ export type Database = {
           p_terms_version: string
         }
         Returns: string
+      }
+      confirm_payment: {
+        Args: { p_actor: string; p_amount_cents: number; p_payment_id: string }
+        Returns: Json
       }
       create_order: {
         Args: {
@@ -1009,10 +1320,28 @@ export type Database = {
         }
         Returns: Json
       }
+      declare_payment: {
+        Args: {
+          p_actor: string
+          p_amount_cents: number
+          p_invoice_id: string
+          p_ip_hash: string
+          p_note: string
+          p_operator: string
+          p_provider: string
+          p_ref: string
+        }
+        Returns: string
+      }
+      ensure_project: { Args: { p_contract_id: string }; Returns: string }
       expire_quotes: { Args: Record<PropertyKey, never>; Returns: number }
       is_admin: { Args: Record<PropertyKey, never>; Returns: boolean }
       issue_balance_invoice: {
         Args: { p_actor: string; p_contract_id: string }
+        Returns: string
+      }
+      link_client_to_user: {
+        Args: { p_email: string; p_user_id: string }
         Returns: string
       }
       mark_deposit_received: {
@@ -1029,6 +1358,19 @@ export type Database = {
       }
       next_doc_number: { Args: { p_kind: string }; Returns: string }
       owns_client: { Args: { c: string }; Returns: boolean }
+      recompute_project: { Args: { p_project: string }; Returns: undefined }
+      redeliver_lot: {
+        Args: { p_actor: string; p_lot_id: string }
+        Returns: undefined
+      }
+      reject_payment: {
+        Args: { p_actor: string; p_payment_id: string; p_reason: string }
+        Returns: undefined
+      }
+      request_lot_correction: {
+        Args: { p_actor: string; p_feedback: string; p_lot_id: string }
+        Returns: undefined
+      }
       sign_contract: {
         Args: {
           p_actor: string
@@ -1040,6 +1382,10 @@ export type Database = {
       }
       start_first_lot_clock: {
         Args: { p_contract_id: string }
+        Returns: undefined
+      }
+      validate_lot: {
+        Args: { p_actor: string; p_lot_id: string }
         Returns: undefined
       }
     }
