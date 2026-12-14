@@ -6,6 +6,7 @@ import { formatMoney } from "@/lib/commercial/money";
 import { depositCents } from "@/lib/commercial/money";
 import { scheduleLots } from "@/lib/commercial/clock";
 import { findOrderByToken } from "@/lib/commercial/server/data";
+import { PaymentPanel } from "@/components/PaymentPanel";
 
 export const dynamic = "force-dynamic";
 
@@ -74,6 +75,8 @@ export default async function OrderTrackingPage({ params }: { params: Promise<{ 
           </ol>
         </section>
       ) : null}
+
+      {acompteInvoice ? <PaymentPanel locale={locale} scope="commande" token={token} invoiceId={acompteInvoice.id} /> : null}
 
       <ul className="mt-8 space-y-2">
         {b.contract ? <li><a className="underline" href={`/api/documents/commande/${tok}/contrat`}>{t("downloadContract")}</a></li> : null}

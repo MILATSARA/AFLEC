@@ -8,6 +8,7 @@ import type { ContractBody } from "@/lib/commercial/contract";
 import { TERMS_VERSION } from "@/lib/commercial/contract";
 import { findQuoteByToken, toCurrency } from "@/lib/commercial/server/data";
 import { SubmitButton } from "@/components/SubmitButton";
+import { PaymentPanel } from "@/components/PaymentPanel";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { signContractAction } from "../actions";
 
@@ -91,6 +92,7 @@ export default async function ContractPage({
       </p>
 
       {signed ? (
+        <>
         <section role="status" className="mt-8 rounded border border-grow bg-white p-4">
           <h2 className="text-xl font-semibold">{t("signedTitle")}</h2>
           <p className="mt-1">{t("signedText", { name: c.signer_name ?? "", date: c.signed_at ? formatDate(c.signed_at, locale) : "" })}</p>
@@ -101,6 +103,8 @@ export default async function ContractPage({
             </p>
           ) : null}
         </section>
+        {inv ? <PaymentPanel locale={locale} scope="devis" token={token} invoiceId={inv.id} /> : null}
+        </>
       ) : (
         <form action={signContractAction} className="mt-8 space-y-4 rounded border border-line bg-white p-4">
           <input type="hidden" name="token" value={token} />

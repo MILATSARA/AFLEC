@@ -7,6 +7,8 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   // La génération de PDF s'exécute côté serveur, hors du bundle.
   serverExternalPackages: ["@react-pdf/renderer"],
+  // Capture de paiement jointe à un formulaire : 4 Mo au plus (les fonctions Vercel plafonnent à 4,5 Mo).
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   async headers() {
     return [
       {
@@ -22,8 +24,8 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        // Pages à lien personnel (devis, commande) : le jeton est dans l'URL, il ne doit ni fuiter ni être mis en cache.
-        source: "/:locale(fr|en|mg)/(devis|commande)/:path*",
+        // Pages personnelles (devis, commande, espace client) : le jeton ou la session ne doit ni fuiter ni être mis en cache.
+        source: "/:locale(fr|en|mg)/(devis|commande|espace)/:path*",
         headers: [
           { key: "Referrer-Policy", value: "no-referrer" },
           { key: "Cache-Control", value: "private, no-store" },
