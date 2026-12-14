@@ -95,7 +95,7 @@ const contractSigned: Record<Locale, (d: ContractSignedMailData) => Mail> = {
       [
         `Bonjour ${d.name},`,
         `Votre contrat ${d.reference} est signé et la facture d'acompte de ${d.deposit} est émise.`,
-        "Le délai de livraison démarre à la réception de l'acompte. Nous vous contactons pour les modalités de paiement.",
+        "Le délai de livraison démarre à la réception de l'acompte. Le lien ci-dessous vous indique comment le régler et vous permet de déclarer votre paiement.",
       ],
       { url: d.url, label: "Suivre et télécharger les documents" },
       ["Conservez cet e-mail : le lien donne accès à votre contrat et à votre facture."],
@@ -106,7 +106,7 @@ const contractSigned: Record<Locale, (d: ContractSignedMailData) => Mail> = {
       [
         `Hello ${d.name},`,
         `Your contract ${d.reference} is signed and the ${d.deposit} deposit invoice has been issued.`,
-        "The delivery period starts when the deposit is received. We will contact you about payment arrangements.",
+        "The delivery period starts when the deposit is received. The link below shows how to pay it and lets you declare your payment.",
       ],
       { url: d.url, label: "Track and download your documents" },
       ["Keep this e-mail: the link gives access to your contract and invoice."],
@@ -117,7 +117,7 @@ const contractSigned: Record<Locale, (d: ContractSignedMailData) => Mail> = {
       [
         `Salama ${d.name},`,
         `Voasonia ny fifanarahanao ${d.reference} ary natao ny faktioran'ny tombon-trosa aloha ${d.deposit}.`,
-        "Ny fotoana fanaterana dia manomboka rehefa voaray ny tombon-trosa aloha. Hifandray aminao izahay momba ny fomba fandoavam-bola.",
+        "Ny fotoana fanaterana dia manomboka rehefa voaray ny tombon-trosa aloha. Ny rohy eto ambany dia mampiseho ny fomba handoavana azy ary ahafahanao manambara ny fandoavam-bolanao.",
       ],
       { url: d.url, label: "Araho ary alaivo ny taratasy" },
       ["Tehirizo ity mailaka ity: ny rohy dia ahafahanao mahita ny fifanarahana sy ny faktiora."],

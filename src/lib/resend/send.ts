@@ -1,6 +1,7 @@
 import "server-only";
 import { Resend } from "resend";
 import { isReservedAddress } from "./guard";
+import { isEmailPreview } from "./preview";
 import type { Mail } from "./templates";
 
 function config() {
@@ -17,6 +18,8 @@ export async function sendMail(
 ): Promise<boolean> {
   // Adresse réservée aux tests : jamais livrable, donc jamais envoyée.
   if (isReservedAddress(to)) return true;
+  // Mode prévisualisation : rien ne part.
+  if (await isEmailPreview()) return true;
   const c = config();
   if (!c) {
     console.error("[mail] Resend non configuré");
@@ -47,6 +50,7 @@ export async function sendMail(
 export async function sendBatch(
   all: { to: string; mail: Mail; headers?: Record<string, string> }[],
 ): Promise<number> {
+  if (await isEmailPreview()) return all.length;
   const c = config();
   if (!c) {
     console.error("[mail] Resend non configuré");

@@ -51,6 +51,11 @@ export function Footer({ locale }: { locale: string }) {
             <p className="font-semibold">{t("information")}</p>
             <ul className="mt-2 space-y-1">
               <li>
+                <Link href="/espace" className="underline underline-offset-2">
+                  {t("portal")}
+                </Link>
+              </li>
+              <li>
                 <Link href="/mentions-legales" className="underline underline-offset-2">
                   {t("legal")}
                 </Link>

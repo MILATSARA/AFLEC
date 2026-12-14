@@ -24,7 +24,7 @@ test.describe("formulaire de contact en malagasy", () => {
       // Le formulaire refuse un envoi plus rapide que 3 s (anti-robot) : on attend un peu plus.
       await page.waitForTimeout(3500);
       await page.getByRole("button", { name: "Alefaso ny fangatahako" }).click();
-      await expect(page.getByRole("status")).toContainText("Voaray ny fangatahana");
+      await expect(page.locator("main").getByRole("status")).toContainText("Voaray ny fangatahana");
 
       const { data, error } = await db.from("leads").select("full_name,email,locale,consent,status").eq("email", email);
       expect(error).toBeNull();
