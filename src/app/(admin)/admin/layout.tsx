@@ -22,6 +22,7 @@ const links = [
   { href: "/admin/contrats", label: "Contrats" },
   { href: "/admin/paiements", label: "Paiements" },
   { href: "/admin/abonnements", label: "Abonnements" },
+  { href: "/admin/boutique", label: "Boutique" },
   { href: "/admin/projets", label: "Projets" },
   { href: "/admin/clients", label: "Clients" },
   { href: "/admin/ressources", label: "Ressources" },

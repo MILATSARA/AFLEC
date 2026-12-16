@@ -6,6 +6,7 @@
   "nav": {
     "home": "Fandraisana",
     "offers": "Tolotra",
+    "shop": "Tsena",
     "method": "Fomba fiasa",
     "sectors": "Sehatra",
     "work": "Asa vita",
@@ -961,6 +962,201 @@
       "plan_unavailable": "Tsy azo atao ankehitriny ny fiovana.",
       "confirm": "Asio famantarana ny boaty mba hamafisina ny fanajanonana.",
       "error": "Nisy hadisoana. Andramo indray."
+    }
+  },
+  "shop": {
+    "metaTitle": "Tsena: tolotra, vokatra nomerika ary loharano maimaim-poana",
+    "metaDescription": "Ny tolotra, ny vokatra nomerika azo ampidirina ary ny loharano maimaim-poana avy amin'ny AFLEC: katalaogy tokana, hita foana ny vidiny.",
+    "title": "Tsena",
+    "intro": "Tolotra, vokatra nomerika azo ampidirina ary loharano maimaim-poana: ny katalaogin'ny AFLEC rehetra amin'ny toerana iray.",
+    "filters": {
+      "legend": "Sivano ny katalaogy",
+      "type": "Karazana",
+      "allTypes": "Karazana rehetra",
+      "sector": "Sehatra",
+      "allSectors": "Sehatra rehetra",
+      "sort": "Alahatra araka ny",
+      "search": "Karohy",
+      "searchPlaceholder": "Lohateny na famaritana",
+      "apply": "Ampiharo",
+      "reset": "Averina"
+    },
+    "types": {
+      "forfait": "Tolotra",
+      "produit": "Vokatra nomerika",
+      "abonnement": "Fisoratana anarana"
+    },
+    "typeFilters": {
+      "forfait": "Tolotra",
+      "produit": "Vokatra nomerika",
+      "abonnement": "Fisoratana anarana"
+    },
+    "sorts": {
+      "defaut": "Araka ny karazana",
+      "prix-asc": "Vidiny mifandimby miakatra",
+      "prix-desc": "Vidiny mifandimby midina",
+      "nom": "Anarana (A ka Z)"
+    },
+    "results": "{count, plural, =0 {Tsy misy} one {# entana} other {# entana}}",
+    "empty": "Tsy misy entana mifanaraka amin'ireo fepetra ireo. Ovay na averina ny sivana.",
+    "emptyProducts": "Ho avy tsy ho ela ny vokatra nomerika voalohany. Mandritra izay, jereo ny tolotray.",
+    "card": {
+      "free": "Maimaim-poana",
+      "instant": "Fampidinana avy hatrany aorian'ny fandoavana",
+      "freeInstant": "Fampidinana amin'ny mailaka aorian'ny fanamafisana",
+      "delay": "Atolotra ao anatin'ny {days} andro",
+      "languages": "Fiteny: {list}",
+      "view": "Jereo ny antsipiriany",
+      "allSectors": "Sehatra rehetra",
+      "per": {
+        "mois": "isam-bolana",
+        "trimestre": "isaky ny telo volana",
+        "an": "isan-taona"
+      }
+    },
+    "languageNames": {
+      "fr": "frantsay",
+      "en": "anglisy",
+      "mg": "malagasy"
+    },
+    "product": {
+      "back": "Hiverina any amin'ny tsena",
+      "free": "Loharano maimaim-poana",
+      "paid": "Vokatra nomerika",
+      "languages": "Fiteny misy",
+      "includes": "Izay horaisinao",
+      "files": "{count, plural, one {rakitra #} other {rakitra #}}",
+      "instant": "Fanatontosana avy hatrany: alefa ny rohy fampidinana raha vao voaray ny fandoavana.",
+      "requestPrice": "Angataho ny vidiny",
+      "closed": "Tsy mbola misokatra ny varotra an-tserasera. Angataho ny vidiny sy ny fisian'ny entana: hamaly haingana izahay.",
+      "add": "Ampidiro amin'ny harona",
+      "sectors": "Sehatra voakasik'izany",
+      "priceNote": "Vidiny amin'ny Ariary, miampy hetra raha ilaina [ATAO FENO: rafitra ara-ketra].",
+      "preview": "Topimaso",
+      "previewSoon": "[ATAO FENO: topimaso ny vokatra]"
+    },
+    "faq": {
+      "title": "Fanontaniana mahazatra",
+      "deliveryQ": "Ahoana no ahafahako mampidina ary rahoviana?",
+      "deliveryA": "Raha vao voaray ny fandoavanao dia mahazo mailaka misy ny rohy ianao, ary hitanao ao amin'ny tontolonao ihany koa, ao amin'ny « Ny novidiako ».",
+      "limitQ": "Hafiriana no manan-kery ny rohy?",
+      "limitA": "30 andro, miaraka amin'ny fampidinana 5 isaky ny rakitra. Raha lany daty ny rohy dia azonao angatahana indray (intelo farafahabetsany).",
+      "payQ": "Ahoana no handoavana?",
+      "payA": "Amin'ny fomba fandoavana aseho aorian'ny baiko. Ny fandoavana an-tanana (fanindronana, Mobile Money) dia ekena amin'ny AFLEC alohan'ny handefasana ny rakitra.",
+      "refundQ": "Azo averina ve ny vola?",
+      "refundA": "TODO_CONTENU: politikan'ny famerenana vola ho an'ny vokatra nomerika, hankatoavin'ny mpikaroka lalàna alohan'ny hanokafana ny varotra an-tserasera.",
+      "licenceQ": "Inona no azoko atao amin'ny rakitra?",
+      "licenceA": "TODO_CONTENU: fahazoan-dalana hampiasa (fampiasana anatiny, tsy azo amidy indray, sns.), hankatoavin'ny mpikaroka lalàna alohan'ny hanokafana ny varotra an-tserasera."
+    },
+    "signup": {
+      "title": "Raiso maimaim-poana ity loharano ity",
+      "intro": "Soraty ny adiresy mailakao: alefanay ny hafatra fanamafisana, avy eo ny rohy fampidinana.",
+      "email": "Ny adiresy mailakao",
+      "consent": "Manaiky aho handray ity loharano ity amin'ny mailaka ary hitahiry ny adiresy mailakao ny AFLEC noho ity fangatahana ity. Afaka mangataka ny hamafisana azy aho amin'ny fotoana rehetra.",
+      "privacy": "Politikan'ny tsiambaratelo",
+      "submit": "Alefaso amin'ny mailaka",
+      "pending": "Eo am-pandefasana…",
+      "sent": "Misaotra. Raha manan-kery ity adiresy ity dia efa nalefa ny mailaka fanamafisana: tsindrio ny rohy ao anatiny hahazoana ny fampidinana. Jereo koa ny mailaka tsy ilaina.",
+      "errors": {
+        "email_invalid": "Tsy mety ny adiresy mailaka.",
+        "consent_required": "Ilaina ny fanekena mba hahazoana ny loharano.",
+        "product_invalid": "Tsy misy io loharano io.",
+        "unavailable": "Tsy misy intsony io loharano io.",
+        "rate": "Be loatra ny fangatahana avy amin'ny fifandraisanao. Andramo indray any aoriana.",
+        "generic": "Nisy fahadisoana. Andramo indray."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Ekeo ny fangatahanao",
+      "title": "Ekeo ny fangatahanao",
+      "intro": "Tsindrio indray mandeha farany hahazoana ny « {title} ».",
+      "button": "Ekeo ary alaivo ny fampidinana",
+      "invalid": "Tsy manan-kery intsony ity rohy ity: efa nampiasaina na tsy misy. Angataho indray ny loharano avy amin'ny pejiny.",
+      "expired": "Lany daty ity rohy ity (7 andro). Angataho indray ny loharano avy amin'ny pejiny.",
+      "toShop": "Hiverina any amin'ny tsena"
+    },
+    "grant": {
+      "metaTitle": "Ny fampidinanao",
+      "title": "Ny fampidinanao",
+      "invalid": "Tsy manan-kery ity rohy ity.",
+      "files": "Rakitra",
+      "download": "Ampidino",
+      "remaining": "{left, plural, =0 {Tsy misy fampidinana sisa} one {fampidinana # sisa} other {fampidinana # sisa}} amin'ny {max}",
+      "valid": "Manan-kery hatramin'ny {date}",
+      "expired": "Lany daty ity rohy ity.",
+      "exhausted": "Tratra ny isan'ny fampidinana navela.",
+      "renew": "Angataho rohy vaovao",
+      "renewHelp": "Ny novidinao dia manome anao rohy vaovao 30 andro (intelo farafahabetsany).",
+      "renewed": "Mandeha ny rohy vaovao: afaka mampidina indray ianao.",
+      "renewLimit": "Tratra ny isan'ny fanavaozana. Mifandraisa aminay, hanampy anao izahay.",
+      "renewSignup": "Ho an'ny loharano maimaim-poana, angataho indray avy amin'ny pejiny: halefa amin'ny mailaka ny rohy vaovao.",
+      "renewError": "Tsy azo havaozina ity rohy ity amin'izao fotoana izao.",
+      "contact": "Mifandraisa aminay",
+      "toShop": "Hiverina any amin'ny tsena"
+    },
+    "cart": {
+      "productsTitle": "Vokatra nomerika",
+      "instant": "Fampidinana avy hatrany aorian'ny fandoavana",
+      "languages": "Fiteny: {list}",
+      "remove": "Esory",
+      "servicesTotal": "Tolotra",
+      "productsTotal": "Vokatra nomerika",
+      "total": "Fitambarany",
+      "payNow": "Aloa izao: {amount}",
+      "payNowDetail": "tombon-trosa aloha ho an'ny tolotra ({percent} %) + ny vokatra nomerika feno, amin'ny faktiora iray",
+      "payNowProducts": "Fandoavana indray mandeha; atolotra ny rakitra raha vao voaray",
+      "mixedNote": "Ny andalana tsirairay dia manaraka ny fanatontosana azy: atolotra avy hatrany aorian'ny fandoavana ny vokatra nomerika, ary manomboka ny fe-potoana 5 andro ny tolotra aorian'ny sonia sy ny tombon-trosa aloha.",
+      "browseShop": "Jereo ny tsena",
+      "unavailable": "Tsy misy intsony ny vokatra nomerika iray ao amin'ny haronao. Nesorina izy.",
+      "notPayable": "Tsy amidy an-tserasera io vokatra io."
+    },
+    "checkout": {
+      "title": "Alamino ny vokatra nomerikao",
+      "intro": "Raisinao ny rakitrao raha vao voaray ny fandoavana. Tsy misy fifanarahana hosoniavina: ekeo fotsiny ny fepetra amin'ny varotra.",
+      "summary": "Famintinana",
+      "total": "Fitambarany aloa: {amount}",
+      "backToCart": "Ovay ny harona",
+      "details": "Ny momba anao",
+      "name": "Anarana feno",
+      "email": "Adiresy mailaka (halefa ao ny rohy fampidinana)",
+      "phone": "Finday",
+      "country": "Firenena",
+      "optional": "tsy voatery",
+      "acceptance": "Fanekena",
+      "signerName": "Ny anaranao feno, ho fanekena",
+      "terms": "Efa novakiko ary ekeko ny fepetra amin'ny varotra ho an'ny vokatra nomerika (famerenana vola sy fahazoan-dalana hampiasa).",
+      "termsLink": "Jereo ny fepetra amin'ny varotra",
+      "submit": "Hamafiso ny baiko",
+      "pending": "Eo am-pamafisana…",
+      "errors": {
+        "name_required": "Soraty ny anaranao (litera 2 farafahakeliny).",
+        "email_invalid": "Tsy mety ny adiresy mailaka.",
+        "terms_required": "Tsy maintsy ekenao ny fepetra amin'ny varotra.",
+        "key_invalid": "Lany daty ny fisie. Averina alaina ny pejy.",
+        "price_changed": "Niova ny vidiny hatramin'ny nampisehoana azy. Jereo ny harona dia hamafiso indray.",
+        "empty": "Foana ny haronao.",
+        "closed": "Tsy mbola misokatra ny fanafarana an-tserasera.",
+        "rate": "Be loatra ny baiko avy amin'ny fifandraisanao. Andramo indray any aoriana.",
+        "generic": "Nisy fahadisoana. Andramo indray."
+      }
+    },
+    "tracking": {
+      "amountDue": "Vola aloa: {amount}. Alefa ny rakitrao raha vao voaray ny fandoavana.",
+      "files": "Ny rakitrao",
+      "pending": "Ho azo ny rakitrao raha vao voaray ny fandoavana. Miverena eto hijery.",
+      "ready": "Voaray ny fandoavanao: vonona ny rakitrao.",
+      "open": "Sokafy ny fampidinako",
+      "digital": "Vokatra nomerika",
+      "statusPending": "Miandry ny fandoavam-bola",
+      "bookmark": "Tazony ity pejy ity: eto no hahitanao indray ny rakitrao raha vao voamarina ny fandoavam-bola.",
+      "invoice": "Alaivo ny faktiora (PDF)"
+    },
+    "purchases": {
+      "title": "Ny novidiako",
+      "empty": "Tsy mbola misy novidiana. Hiseho eto ny vokatra nomerikao raha vao voaray ny fandoavana.",
+      "order": "Baiko {number}",
+      "download": "Ampidino",
+      "open": "Tantano ny fampidinako"
     }
   }
 }

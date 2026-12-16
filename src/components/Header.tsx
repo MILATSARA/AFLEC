@@ -7,6 +7,7 @@ export function Header() {
   const t = useTranslations("nav");
   const items: NavItem[] = [
     { href: "/offres", label: t("offers") },
+    { href: "/boutique", label: t("shop") },
     { href: "/methode", label: t("method") },
     { href: "/secteurs", label: t("sectors") },
     { href: "/realisations", label: t("work") },

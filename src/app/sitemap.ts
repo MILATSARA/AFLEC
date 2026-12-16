@@ -3,12 +3,14 @@ import { offers, site } from "@/config/site";
 import { routing } from "@/i18n/routing";
 import { availableLocales, listPublishedPosts } from "@/lib/posts";
 import { languageAlternates } from "@/lib/seo";
+import { listActiveProductSlugs } from "@/lib/shop/server/catalog";
 
 /** Les pages de la newsletter (confirmation, désinscription) sont volontairement absentes. */
 const pages = [
   "",
   "/offres",
   "/abonnement",
+  "/boutique",
   "/methode",
   "/secteurs",
   "/realisations",
@@ -35,6 +37,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     })),
   );
 
+  // Produits numériques actifs : le produit de démonstration (masqué) n'y figure jamais.
+  const products = await listActiveProductSlugs();
+  const shop = products.flatMap((slug) =>
+    routing.locales.map((l) => ({
+      url: `${site.url}/${l}/boutique/${slug}`,
+      alternates: { languages: absolute(languageAlternates(`/boutique/${slug}`)) },
+    })),
+  );
+
   const posts = await listPublishedPosts();
   const articles = posts.flatMap((post) => {
     const path = `/ressources/${post.slug}`;
@@ -48,5 +59,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }));
   });
 
-  return [...fixed, ...articles];
+  return [...fixed, ...shop, ...articles];
 }

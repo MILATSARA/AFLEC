@@ -12,6 +12,31 @@ export type Database = {
   __InternalSupabase: {
     PostgrestVersion: "17.1"
   }
+  graphql_public: {
+    Tables: {
+      [_ in never]: never
+    }
+    Views: {
+      [_ in never]: never
+    }
+    Functions: {
+      graphql: {
+        Args: {
+          extensions?: Json
+          operationName?: string
+          query?: string
+          variables?: Json
+        }
+        Returns: Json
+      }
+    }
+    Enums: {
+      [_ in never]: never
+    }
+    CompositeTypes: {
+      [_ in never]: never
+    }
+  }
   public: {
     Tables: {
       admins: {
@@ -91,6 +116,37 @@ export type Database = {
             columns: ["service_id"]
             isOneToOne: false
             referencedRelation: "services"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cart_products: {
+        Row: {
+          cart_id: string
+          product_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cart_id: string
+          product_id: string
+        }
+        Update: {
+          cart_id?: string
+          product_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cart_products_cart_id_fkey"
+            columns: ["cart_id"]
+            isOneToOne: false
+            referencedRelation: "carts"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cart_products_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
         ]
@@ -431,6 +487,71 @@ export type Database = {
           },
         ]
       }
+      download_grants: {
+        Row: {
+          created_at: string
+          expires_at: string
+          id: string
+          last_download_at: string | null
+          max_downloads: number
+          order_id: string | null
+          product_id: string
+          renewals: number
+          signup_id: string | null
+          token_hash: string
+          used: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          expires_at: string
+          id?: string
+          last_download_at?: string | null
+          max_downloads?: number
+          order_id?: string | null
+          product_id: string
+          renewals?: number
+          signup_id?: string | null
+          token_hash: string
+          used?: number
+        }
+        Update: {
+          created_at?: string
+          expires_at?: string
+          id?: string
+          last_download_at?: string | null
+          max_downloads?: number
+          order_id?: string | null
+          product_id?: string
+          renewals?: number
+          signup_id?: string | null
+          token_hash?: string
+          used?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "download_grants_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "download_grants_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "download_grants_signup_id_fkey"
+            columns: ["signup_id"]
+            isOneToOne: false
+            referencedRelation: "lead_magnet_signups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       invoice_lines: {
         Row: {
           id: string
@@ -550,6 +671,57 @@ export type Database = {
             columns: ["subscription_id"]
             isOneToOne: false
             referencedRelation: "subscriptions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      lead_magnet_signups: {
+        Row: {
+          confirmed_at: string | null
+          consent: boolean
+          consent_at: string
+          created_at: string
+          email: string
+          id: string
+          ip_hash: string | null
+          locale: string
+          product_id: string
+          token_hash: string | null
+          token_sent_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          confirmed_at?: string | null
+          consent: boolean
+          consent_at?: string
+          created_at?: string
+          email: string
+          id?: string
+          ip_hash?: string | null
+          locale?: string
+          product_id: string
+          token_hash?: string | null
+          token_sent_at?: string | null
+        }
+        Update: {
+          confirmed_at?: string | null
+          consent?: boolean
+          consent_at?: string
+          created_at?: string
+          email?: string
+          id?: string
+          ip_hash?: string | null
+          locale?: string
+          product_id?: string
+          token_hash?: string | null
+          token_sent_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lead_magnet_signups_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
         ]
@@ -782,31 +954,34 @@ export type Database = {
       }
       order_items: {
         Row: {
-          delivery_days: number
+          delivery_days: number | null
           id: string
           lot_no: number
           order_id: string
+          product_id: string | null
           qty: number
-          service_id: string
+          service_id: string | null
           unit_price_cents: number
         }
         ComputedFields: never
         Insert: {
-          delivery_days: number
+          delivery_days?: number | null
           id?: string
           lot_no?: number
           order_id: string
+          product_id?: string | null
           qty?: number
-          service_id: string
+          service_id?: string | null
           unit_price_cents: number
         }
         Update: {
-          delivery_days?: number
+          delivery_days?: number | null
           id?: string
           lot_no?: number
           order_id?: string
+          product_id?: string | null
           qty?: number
-          service_id?: string
+          service_id?: string | null
           unit_price_cents?: number
         }
         Relationships: [
@@ -815,6 +990,13 @@ export type Database = {
             columns: ["order_id"]
             isOneToOne: false
             referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "order_items_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: false
+            referencedRelation: "products"
             referencedColumns: ["id"]
           },
           {
@@ -828,6 +1010,8 @@ export type Database = {
       }
       orders: {
         Row: {
+          accepted_at: string | null
+          accepted_ip_hash: string | null
           brief: NonNullable<Json>
           client_id: string
           created_at: string
@@ -839,12 +1023,16 @@ export type Database = {
           number: string
           public_token_hash: string | null
           quote_id: string | null
+          signer_name: string | null
           source: string
           status: string
+          terms_version: string | null
           total_cents: number
         }
         ComputedFields: never
         Insert: {
+          accepted_at?: string | null
+          accepted_ip_hash?: string | null
           brief?: NonNullable<Json>
           client_id: string
           created_at?: string
@@ -856,11 +1044,15 @@ export type Database = {
           number?: string
           public_token_hash?: string | null
           quote_id?: string | null
+          signer_name?: string | null
           source?: string
           status?: string
+          terms_version?: string | null
           total_cents?: number
         }
         Update: {
+          accepted_at?: string | null
+          accepted_ip_hash?: string | null
           brief?: NonNullable<Json>
           client_id?: string
           created_at?: string
@@ -872,8 +1064,10 @@ export type Database = {
           number?: string
           public_token_hash?: string | null
           quote_id?: string | null
+          signer_name?: string | null
           source?: string
           status?: string
+          terms_version?: string | null
           total_cents?: number
         }
         Relationships: [
@@ -1039,6 +1233,58 @@ export type Database = {
           status?: string
           tags?: string[]
           title?: NonNullable<Json>
+        }
+        Relationships: []
+      }
+      products: {
+        Row: {
+          active: boolean
+          cover_path: string | null
+          created_at: string
+          description: NonNullable<Json>
+          files: NonNullable<Json>
+          id: string
+          kind: string
+          languages: string[]
+          price_eur_cents: number | null
+          price_mga: number | null
+          sectors: string[]
+          slug: string
+          title: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          cover_path?: string | null
+          created_at?: string
+          description?: NonNullable<Json>
+          files?: NonNullable<Json>
+          id?: string
+          kind: string
+          languages?: string[]
+          price_eur_cents?: number | null
+          price_mga?: number | null
+          sectors?: string[]
+          slug: string
+          title: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          active?: boolean
+          cover_path?: string | null
+          created_at?: string
+          description?: NonNullable<Json>
+          files?: NonNullable<Json>
+          id?: string
+          kind?: string
+          languages?: string[]
+          price_eur_cents?: number | null
+          price_mga?: number | null
+          sectors?: string[]
+          slug?: string
+          title?: NonNullable<Json>
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1261,6 +1507,7 @@ export type Database = {
           price_eur_cents: number | null
           price_mga: number | null
           required_inputs: NonNullable<Json>
+          sectors: string[]
         }
         ComputedFields: never
         Insert: {
@@ -1276,6 +1523,7 @@ export type Database = {
           price_eur_cents?: number | null
           price_mga?: number | null
           required_inputs?: NonNullable<Json>
+          sectors?: string[]
         }
         Update: {
           active?: boolean
@@ -1290,6 +1538,7 @@ export type Database = {
           price_eur_cents?: number | null
           price_mga?: number | null
           required_inputs?: NonNullable<Json>
+          sectors?: string[]
         }
         Relationships: []
       }
@@ -1497,7 +1746,25 @@ export type Database = {
       }
     }
     Views: {
-      [_ in never]: never
+      catalog_items: {
+        Row: {
+          active: boolean | null
+          billing_interval: string | null
+          delivery_days: number | null
+          description: Json | null
+          item_type: string | null
+          kind: string | null
+          languages: string[] | null
+          orderable: boolean | null
+          price_eur_cents: number | null
+          price_mga: number | null
+          sectors: string[] | null
+          slug: string | null
+          title: Json | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       accept_quote: {
@@ -1522,6 +1789,15 @@ export type Database = {
         Args: { p_actor: string; p_amount_cents: number; p_payment_id: string }
         Returns: Json
       }
+      consume_download: {
+        Args: {
+          p_file_index?: number
+          p_grant_id: string
+          p_now?: string
+          p_token_hash: string
+        }
+        Returns: Json
+      }
       create_order: {
         Args: {
           p_body: Json
@@ -1533,6 +1809,21 @@ export type Database = {
           p_ip_hash: string
           p_items: Json
           p_locale: string
+          p_products?: Json
+          p_signer_name: string
+          p_terms_version: string
+          p_token_hash: string
+        }
+        Returns: Json
+      }
+      create_product_order: {
+        Args: {
+          p_client: Json
+          p_expected_total_cents: number
+          p_idempotency_key: string
+          p_ip_hash: string
+          p_locale: string
+          p_products: Json
           p_signer_name: string
           p_terms_version: string
           p_token_hash: string
@@ -1602,6 +1893,15 @@ export type Database = {
       reject_payment: {
         Args: { p_actor: string; p_payment_id: string; p_reason: string }
         Returns: undefined
+      }
+      renew_download_grant: {
+        Args: {
+          p_actor: string
+          p_days?: number
+          p_grant_id: string
+          p_now?: string
+        }
+        Returns: Json
       }
       request_lot_correction: {
         Args: { p_actor: string; p_feedback: string; p_lot_id: string }
@@ -1783,6 +2083,9 @@ export type CompositeTypes<
     : never
 
 export const Constants = {
+  graphql_public: {
+    Enums: {},
+  },
   public: {
     Enums: {},
   },

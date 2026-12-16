@@ -1,11 +1,10 @@
 import "server-only";
 import { createHmac, randomBytes } from "node:crypto";
-import { cookies } from "next/headers";
 import { after } from "next/server";
 import { site } from "@/config/site";
 import { createAdminClient } from "@/lib/supabase/admin";
 import type { Json } from "@/lib/supabase/database.types";
-import { hashToken, looksLikeToken, makeToken } from "@/lib/newsletter";
+import { hashToken } from "@/lib/newsletter";
 import { formatMoney, depositCents } from "../money";
 import { translator } from "@/lib/i18n-server";
 import { getSettings } from "@/lib/settings";
@@ -24,11 +23,13 @@ import {
   type PricedLine,
 } from "../order";
 import { toLocale } from "./data";
+import { ensureCart, sessionCartId, MAX_CARTS_PER_HOUR } from "./cart-session";
+import { clearProductCart, loadPricedProducts, readProductCart } from "@/lib/shop/server/cart";
+import { getProductCatalog } from "@/lib/shop/server/catalog";
+import { priceProducts } from "@/lib/shop/products";
 import { getDocument } from "./documents";
 
-const COOKIE = "aflec_cart";
-const COOKIE_MAX_AGE = 30 * 24 * 3600;
-export const MAX_CARTS_PER_HOUR = 20;
+export { MAX_CARTS_PER_HOUR };
 export const MAX_ORDERS_PER_HOUR = 5;
 /** Marqueur remplacé par le numéro de commande dans le contrat, au moment de sa création en base. */
 export const ORDER_NUMBER_PLACEHOLDER = "__ORDER_NUMBER__";
@@ -49,15 +50,6 @@ export async function getCatalog(): Promise<CatalogService[]> {
 // Panier : session par cookie (seule l'empreinte du jeton est stockée)
 // ---------------------------------------------------------------------------
 
-async function sessionCartId(): Promise<string | null> {
-  const jar = await cookies();
-  const v = jar.get(COOKIE)?.value;
-  if (!v || !looksLikeToken(v)) return null;
-  const db = createAdminClient();
-  const { data } = await db.from("carts").select("id").eq("session_hash", hashToken(v)).maybeSingle();
-  return data?.id ?? null;
-}
-
 export async function readCart(): Promise<CartLine[]> {
   const id = await sessionCartId();
   if (!id) return [];
@@ -67,31 +59,6 @@ export async function readCart(): Promise<CartLine[]> {
 }
 
 export type CartMutation = "ok" | "closed" | "unavailable" | "rate";
-
-async function ensureCart(ipHash: string): Promise<{ id: string } | "rate"> {
-  const existing = await sessionCartId();
-  if (existing) return { id: existing };
-  const db = createAdminClient();
-  const since = new Date(Date.now() - 3600_000).toISOString();
-  const { count } = await db
-    .from("carts")
-    .select("id", { count: "exact", head: true })
-    .eq("ip_hash", ipHash)
-    .gte("created_at", since);
-  if ((count ?? 0) >= MAX_CARTS_PER_HOUR) return "rate";
-  const { token, hash } = makeToken();
-  const { data, error } = await db.from("carts").insert({ session_hash: hash, ip_hash: ipHash }).select("id").single();
-  if (error || !data) throw new Error("panier non créé");
-  const jar = await cookies();
-  jar.set(COOKIE, token, {
-    httpOnly: true,
-    sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
-    path: "/",
-    maxAge: COOKIE_MAX_AGE,
-  });
-  return { id: data.id };
-}
 
 export async function addToCart(code: string, ipHash: string): Promise<CartMutation> {
   if (!(await getSettings()).orderingEnabled) return "closed";
@@ -131,6 +98,7 @@ export async function clearCart(): Promise<void> {
   const id = await sessionCartId();
   if (!id) return;
   await createAdminClient().from("cart_items").delete().eq("cart_id", id);
+  await clearProductCart();
 }
 
 /** Panier chiffré à partir du catalogue ; les articles devenus indisponibles sont retirés. */
@@ -156,9 +124,19 @@ export async function loadPricedCart(): Promise<{ items: PricedLine[]; totalCent
 
 /** Données de la page de commande : panier chiffré, récapitulatif, et une clé d'idempotence neuve. */
 export async function prepareOrder() {
-  const [cart, settings] = await Promise.all([loadPricedCart(), getSettings()]);
+  const [cart, settings, products] = await Promise.all([loadPricedCart(), getSettings(), loadPricedProducts()]);
   const summary = cart.items.length ? summarizeOrder(cart.items, settings.depositPercent, new Date()) : null;
-  return { ...cart, settings, summary, idempotencyKey: randomBytes(18).toString("base64url") };
+  return {
+    ...cart,
+    settings,
+    summary,
+    /** Produits numériques : livrés dès le paiement, hors acompte et hors délai de 5 jours. */
+    products: products.items,
+    productsCents: products.totalCents,
+    /** Total de la commande : forfaits + produits numériques (une seule facture). */
+    grandTotalCents: cart.totalCents + products.totalCents,
+    idempotencyKey: randomBytes(18).toString("base64url"),
+  };
 }
 
 /**
@@ -211,7 +189,13 @@ export async function submitOrder(
   }
   const priced = priceCart(lines, catalog);
   if (!priced.ok) return { ok: false, code: "empty" };
-  if (priced.totalCents !== ctx.expectedTotalCents) return { ok: false, code: "price_changed" };
+  // Produits numériques du même panier : prix lus en base, jamais dans le navigateur.
+  const productSlugs = await readProductCart();
+  const pricedProducts = productSlugs.length ? priceProducts(productSlugs, await getProductCatalog()) : null;
+  if (pricedProducts && !pricedProducts.ok) return { ok: false, code: "price_changed" };
+  const productItems = pricedProducts?.ok ? pricedProducts.items : [];
+  const productsCents = pricedProducts?.ok ? pricedProducts.totalCents : 0;
+  if (priced.totalCents + productsCents !== ctx.expectedTotalCents) return { ok: false, code: "price_changed" };
 
   try {
     const locale = toLocale(input.locale);
@@ -250,7 +234,8 @@ export async function submitOrder(
       p_signer_name: input.signerName,
       p_ip_hash: ctx.ipHash,
       p_deposit_percent: settings.depositPercent,
-      p_expected_total_cents: priced.totalCents,
+      p_expected_total_cents: priced.totalCents + productsCents,
+      p_products: productItems.map((p) => ({ slug: p.slug })) as unknown as Json,
     });
     if (error || !data) {
       return { ok: false, code: error?.message.includes("prix modifié") ? "price_changed" : "generic" };
@@ -259,7 +244,7 @@ export async function submitOrder(
     if (r.created) {
       await clearCart();
       // E-mails et PDF après la réponse : le client voit sa commande sans attendre.
-      after(() => afterOrder(r, input.client.email, input.client.name, locale, token, priced.totalCents, settings.depositPercent));
+      after(() => afterOrder(r, input.client.email, input.client.name, locale, token, priced.totalCents, settings.depositPercent, productsCents));
     }
     return { ok: true, token, number: r.number, created: r.created };
   } catch {
@@ -275,8 +260,10 @@ async function afterOrder(
   token: string,
   totalCents: number,
   depositPercent: number,
+  productsCents: number,
 ) {
-  const deposit = depositCents(totalCents, depositPercent);
+  // À régler maintenant : acompte des forfaits + produits numériques en totalité (une seule facture).
+  const deposit = depositCents(totalCents, depositPercent) + productsCents;
   await sendMail(
     email,
     contractSignedMail(locale, {
@@ -293,8 +280,8 @@ async function afterOrder(
       internalMail(
         `Nouvelle commande ${r.number}`,
         [
-          `${name} (${email}) a passé la commande ${r.number} : ${formatMoney(totalCents, "MGA", "fr")}.`,
-          `Contrat signé, facture d'acompte émise (${formatMoney(deposit, "MGA", "fr")}). Vérifiez le cadrage avant de confirmer l'acompte : l'horloge des 5 jours démarre à cette confirmation.`,
+          `${name} (${email}) a passé la commande ${r.number} : ${formatMoney(totalCents + productsCents, "MGA", "fr")}${productsCents > 0 ? ` (dont ${formatMoney(productsCents, "MGA", "fr")} de produits numériques)` : ""}.`,
+          `Contrat signé, facture émise (${formatMoney(deposit, "MGA", "fr")}, acompte des forfaits${productsCents > 0 ? " + produits numériques" : ""}). Vérifiez le cadrage avant de confirmer l'acompte : l'horloge des 5 jours démarre à cette confirmation.`,
         ],
         `${site.url}/admin/contrats/${r.contract_id}`,
       ),

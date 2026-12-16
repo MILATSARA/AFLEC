@@ -49,6 +49,21 @@ export async function GET(_req: Request, ctx: { params: Promise<{ kind: string }
       confirme_le: p.confirmed_at ?? "",
       confirme_par: p.confirmed_by ?? "",
     }));
+  } else if (kind === "inscriptions") {
+    // Inscriptions aux ressources gratuites, avec la date du consentement et celle de la confirmation par e-mail.
+    const { data } = await admin.supabase
+      .from("lead_magnet_signups")
+      .select("email,locale,consent,consent_at,confirmed_at,created_at, product:products(slug,title)")
+      .order("created_at", { ascending: false });
+    rows = (data ?? []).map((s) => ({
+      email: s.email,
+      produit: s.product?.slug ?? "",
+      langue: s.locale,
+      consentement: s.consent ? "oui" : "non",
+      consentement_le: s.consent_at,
+      confirme_le: s.confirmed_at ?? "",
+      inscrit_le: s.created_at,
+    }));
   } else {
     return new NextResponse("Not found", { status: 404 });
   }

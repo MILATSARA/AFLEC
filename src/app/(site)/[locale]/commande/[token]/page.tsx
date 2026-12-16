@@ -7,6 +7,10 @@ import { depositCents } from "@/lib/commercial/money";
 import { scheduleLots } from "@/lib/commercial/clock";
 import { findOrderByToken } from "@/lib/commercial/server/data";
 import { PaymentPanel } from "@/components/PaymentPanel";
+import { pickLabel } from "@/lib/i18n-server";
+import { grantPageUrl } from "@/lib/shop/products";
+import { ensureOrderGrants } from "@/lib/shop/server/grants";
+import { grantTokenFor } from "@/lib/shop/server/tokens";
 
 export const dynamic = "force-dynamic";
 
@@ -22,7 +26,7 @@ export default async function OrderTrackingPage({ params }: { params: Promise<{ 
   const { locale: rawLocale, token } = await params;
   const locale = asLocale(rawLocale);
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: "order" });
+  const [t, ts] = await Promise.all([getTranslations({ locale, namespace: "order" }), getTranslations({ locale, namespace: "shop.tracking" })]);
 
   const b = await findOrderByToken(token);
   if (!b) {
@@ -48,16 +52,25 @@ export default async function OrderTrackingPage({ params }: { params: Promise<{ 
       )
     : [];
   const tok = encodeURIComponent(token);
-  const acompteInvoice = b.invoices.find((i) => i.kind === "acompte");
+  // Facture à régler : l'acompte du contrat (qui porte aussi les produits numériques d'un panier mixte),
+  // ou la facture « boutique » d'une commande de produits seuls.
+  const acompteInvoice = b.invoices.find((i) => i.kind === "acompte") ?? b.invoices.find((i) => i.kind === "boutique");
+  const digitalOnly = !b.contract && b.products.length > 0;
+  const dueNow = acompteInvoice?.total_cents ?? deposit;
+  // Produits numériques : les droits de téléchargement sont créés (ou retrouvés) dès que la commande est réglée.
+  // Cette lecture répare aussi une livraison interrompue ; l'e-mail, lui, n'est jamais renvoyé deux fois.
+  const grants = b.products.length > 0 ? await ensureOrderGrants(b.order.id) : [];
 
   return (
     <div className="max-w-3xl">
       <h1 className="text-3xl font-bold">{t("doneTitle", { number: b.order.number })}</h1>
       <p role="status" className="mt-3 rounded border border-grow bg-white p-3">
-        <strong>{t(`status.${status}`)}</strong>
+        <strong>{digitalOnly && status === "en_attente_paiement" ? ts("statusPending") : t(`status.${status}`)}</strong>
       </p>
-      <p className="mt-3 text-muted">{t("doneText", { amount: formatMoney(deposit, "MGA", locale) })}</p>
-      <p className="mt-1 text-sm text-muted">{t("doneBookmark")}</p>
+      <p className="mt-3 text-muted">
+        {digitalOnly ? ts("amountDue", { amount: formatMoney(dueNow, "MGA", locale) }) : t("doneText", { amount: formatMoney(dueNow, "MGA", locale) })}
+      </p>
+      <p className="mt-1 text-sm text-muted">{digitalOnly ? ts("bookmark") : t("doneBookmark")}</p>
 
       {schedule.length > 0 ? (
         <section aria-labelledby="lots" className="mt-8">
@@ -76,11 +89,38 @@ export default async function OrderTrackingPage({ params }: { params: Promise<{ 
         </section>
       ) : null}
 
+      {b.products.length > 0 ? (
+        <section aria-labelledby="digital" className="mt-8">
+          <h2 id="digital" className="text-xl font-semibold">{ts("files")}</h2>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {b.products.map((p) => (
+              <li key={p.slug}>{pickLabel(p.title, locale)}</li>
+            ))}
+          </ul>
+          {grants.length > 0 ? (
+            <>
+              <p role="status" className="mt-3 rounded border border-grow bg-white p-3 text-sm">{ts("ready")}</p>
+              <ul className="mt-3 space-y-2">
+                {grants.map((g) => (
+                  <li key={g.id}>
+                    <a className="underline" href={grantPageUrl("", locale, g.id, grantTokenFor(g.id))}>
+                      {ts("open")} : {pickLabel(g.title, locale)}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ) : (
+            <p className="mt-3 rounded border border-line bg-white p-3 text-sm">{ts("pending")}</p>
+          )}
+        </section>
+      ) : null}
+
       {acompteInvoice ? <PaymentPanel locale={locale} scope="commande" token={token} invoiceId={acompteInvoice.id} /> : null}
 
       <ul className="mt-8 space-y-2">
         {b.contract ? <li><a className="underline" href={`/api/documents/commande/${tok}/contrat`}>{t("downloadContract")}</a></li> : null}
-        {acompteInvoice ? <li><a className="underline" href={`/api/documents/commande/${tok}/facture`}>{t("downloadInvoice")}</a></li> : null}
+        {acompteInvoice ? <li><a className="underline" href={`/api/documents/commande/${tok}/facture`}>{digitalOnly ? ts("invoice") : t("downloadInvoice")}</a></li> : null}
       </ul>
     </div>
   );

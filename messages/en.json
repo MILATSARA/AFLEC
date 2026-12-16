@@ -6,6 +6,7 @@
   "nav": {
     "home": "Home",
     "offers": "Offers",
+    "shop": "Shop",
     "method": "Method",
     "sectors": "Sectors",
     "work": "Case studies",
@@ -961,6 +962,201 @@
       "plan_unavailable": "The change is not possible right now.",
       "confirm": "Tick the box to confirm the cancellation.",
       "error": "Something went wrong. Please try again."
+    }
+  },
+  "shop": {
+    "metaTitle": "Shop: service packs, digital products and free resources",
+    "metaDescription": "AFLEC service packs, downloadable digital products and free resources: one catalogue, prices always visible.",
+    "title": "Shop",
+    "intro": "Service packs, downloadable digital products and free resources: AFLEC's whole catalogue in one place.",
+    "filters": {
+      "legend": "Filter the catalogue",
+      "type": "Type",
+      "allTypes": "All types",
+      "sector": "Sector",
+      "allSectors": "All sectors",
+      "sort": "Sort by",
+      "search": "Search",
+      "searchPlaceholder": "Title or description",
+      "apply": "Apply",
+      "reset": "Reset"
+    },
+    "types": {
+      "forfait": "Service pack",
+      "produit": "Digital product",
+      "abonnement": "Subscription"
+    },
+    "typeFilters": {
+      "forfait": "Service packs",
+      "produit": "Digital products",
+      "abonnement": "Subscription"
+    },
+    "sorts": {
+      "defaut": "By type",
+      "prix-asc": "Price, low to high",
+      "prix-desc": "Price, high to low",
+      "nom": "Name (A to Z)"
+    },
+    "results": "{count, plural, =0 {No item} one {# item} other {# items}}",
+    "empty": "No item matches these criteria. Change the filters or reset them.",
+    "emptyProducts": "The first digital products are coming soon. Meanwhile, discover our service packs.",
+    "card": {
+      "free": "Free",
+      "instant": "Instant download after payment",
+      "freeInstant": "Download by e-mail after confirmation",
+      "delay": "Delivered within {days} days",
+      "languages": "Languages: {list}",
+      "view": "View details",
+      "allSectors": "All sectors",
+      "per": {
+        "mois": "per month",
+        "trimestre": "per quarter",
+        "an": "per year"
+      }
+    },
+    "languageNames": {
+      "fr": "French",
+      "en": "English",
+      "mg": "Malagasy"
+    },
+    "product": {
+      "back": "Back to the shop",
+      "free": "Free resource",
+      "paid": "Digital product",
+      "languages": "Available languages",
+      "includes": "What you receive",
+      "files": "{count, plural, one {# file} other {# files}}",
+      "instant": "Instant delivery: your download links are sent as soon as the payment is confirmed.",
+      "requestPrice": "Ask for the price",
+      "closed": "Online sales are not open yet. Ask for the price and availability: we will get back to you quickly.",
+      "add": "Add to cart",
+      "sectors": "Sectors concerned",
+      "priceNote": "Prices in Ariary, taxes included where applicable [TO COMPLETE: tax regime].",
+      "preview": "Preview",
+      "previewSoon": "[TO COMPLETE: product preview]"
+    },
+    "faq": {
+      "title": "Frequently asked questions",
+      "deliveryQ": "How and when can I download?",
+      "deliveryA": "As soon as your payment is confirmed you receive an e-mail with your links, and you can find them in your client area under “My purchases”.",
+      "limitQ": "How long do the links stay valid?",
+      "limitA": "30 days, with 5 downloads per file. If a link expires you can ask for a new one (three times at most).",
+      "payQ": "How do I pay?",
+      "payA": "With the payment methods shown after the order. A manual payment (bank transfer, Mobile Money) is confirmed by AFLEC before the files are sent.",
+      "refundQ": "Can I get a refund?",
+      "refundA": "TODO_CONTENU: refund policy for digital products, to be validated by a lawyer before online sales open.",
+      "licenceQ": "What can I do with the files?",
+      "licenceA": "TODO_CONTENU: usage licence (internal use, no resale, etc.), to be validated by a lawyer before online sales open."
+    },
+    "signup": {
+      "title": "Get this resource for free",
+      "intro": "Enter your e-mail address: we send you a confirmation message, then your download link.",
+      "email": "Your e-mail address",
+      "consent": "I agree to receive this resource by e-mail and that AFLEC keeps my e-mail address for this request. I can ask for its deletion at any time.",
+      "privacy": "Privacy policy",
+      "submit": "Send it to my e-mail",
+      "pending": "Sending…",
+      "sent": "Thank you. If this address is valid, a confirmation e-mail has just been sent: click the link inside to get your download. Please check your spam folder.",
+      "errors": {
+        "email_invalid": "Invalid e-mail address.",
+        "consent_required": "Consent is required to receive the resource.",
+        "product_invalid": "This resource does not exist.",
+        "unavailable": "This resource is no longer available.",
+        "rate": "Too many requests from your connection. Please try again later.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Confirm your request",
+      "title": "Confirm your request",
+      "intro": "One last click to receive “{title}”.",
+      "button": "Confirm and get my download",
+      "invalid": "This link is no longer valid: it was already used or does not exist. Request the resource again from its page.",
+      "expired": "This link has expired (7 days). Request the resource again from its page.",
+      "toShop": "Back to the shop"
+    },
+    "grant": {
+      "metaTitle": "Your downloads",
+      "title": "Your downloads",
+      "invalid": "This link is not valid.",
+      "files": "Files",
+      "download": "Download",
+      "remaining": "{left, plural, =0 {No download left} one {# download left} other {# downloads left}} out of {max}",
+      "valid": "Valid until {date}",
+      "expired": "This link has expired.",
+      "exhausted": "The number of allowed downloads has been reached.",
+      "renew": "Ask for a new link",
+      "renewHelp": "Your purchase entitles you to a new 30-day link (three times at most).",
+      "renewed": "New link activated: you can download again.",
+      "renewLimit": "The number of renewals has been reached. Contact us and we will help.",
+      "renewSignup": "For a free resource, request it again from its page: a new link is sent to you by e-mail.",
+      "renewError": "This link cannot be renewed right now.",
+      "contact": "Contact us",
+      "toShop": "Back to the shop"
+    },
+    "cart": {
+      "productsTitle": "Digital products",
+      "instant": "Instant download after payment",
+      "languages": "Languages: {list}",
+      "remove": "Remove",
+      "servicesTotal": "Service packs",
+      "productsTotal": "Digital products",
+      "total": "Total",
+      "payNow": "To pay now: {amount}",
+      "payNowDetail": "deposit on the service packs ({percent}%) + digital products in full, on a single invoice",
+      "payNowProducts": "One payment; files delivered as soon as it is confirmed",
+      "mixedNote": "Each line follows its own delivery: digital products are delivered on payment, service packs start their 5-day clock after signature and deposit.",
+      "browseShop": "See the shop",
+      "unavailable": "A digital product in your cart is no longer available. It has been removed.",
+      "notPayable": "This product is not sold online."
+    },
+    "checkout": {
+      "title": "Order your digital products",
+      "intro": "You receive your files as soon as the payment is confirmed. No contract to sign: just accept the terms of sale.",
+      "summary": "Summary",
+      "total": "Total to pay: {amount}",
+      "backToCart": "Edit my cart",
+      "details": "Your details",
+      "name": "Full name",
+      "email": "E-mail address (your download links are sent there)",
+      "phone": "Phone",
+      "country": "Country",
+      "optional": "optional",
+      "acceptance": "Acceptance",
+      "signerName": "Your full name, as your acceptance",
+      "terms": "I have read and accept the terms of sale for digital products (refund and usage licence).",
+      "termsLink": "See the terms of sale",
+      "submit": "Place my order",
+      "pending": "Placing order…",
+      "errors": {
+        "name_required": "Enter your name (at least 2 characters).",
+        "email_invalid": "Invalid e-mail address.",
+        "terms_required": "You must accept the terms of sale.",
+        "key_invalid": "The form has expired. Reload the page.",
+        "price_changed": "The price has changed since it was displayed. Check your cart then submit again.",
+        "empty": "Your cart is empty.",
+        "closed": "Online ordering is not open yet.",
+        "rate": "Too many orders from your connection. Please try again later.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "tracking": {
+      "amountDue": "Amount to pay: {amount}. Your files are sent as soon as the payment is confirmed.",
+      "files": "Your files",
+      "pending": "Your files will be available as soon as the payment is confirmed. Come back to this page to check.",
+      "ready": "Your payment is confirmed: your files are ready.",
+      "open": "Open my download",
+      "digital": "Digital products",
+      "statusPending": "Awaiting payment",
+      "bookmark": "Keep this page: it gives you back your files as soon as the payment is confirmed.",
+      "invoice": "Download the invoice (PDF)"
+    },
+    "purchases": {
+      "title": "My purchases",
+      "empty": "No purchase yet. Your digital products appear here as soon as the payment is confirmed.",
+      "order": "Order {number}",
+      "download": "Download",
+      "open": "Manage my downloads"
     }
   }
 }
