@@ -723,7 +723,8 @@ test.describe("« Mes achats » et administration de la boutique avec connexion 
     await page.locator("li", { hasText: ref }).getByRole("checkbox").check();
     await page.locator("li", { hasText: ref }).getByRole("button", { name: "Valider le paiement" }).click();
     await expect(page.locator("main")).toContainText("Paiement validé");
-    // La validation a livré : un droit, sans que personne n'ait ouvert la page de suivi.
+    // La validation a livré (dans after(), juste après la réponse) : un droit, sans que personne n'ait ouvert la page de suivi.
+    await expect.poll(async () => (await db.from("download_grants").select("id").eq("order_id", a.orderId)).data?.length, { timeout: 30_000 }).toBe(1);
     const { data: grantA } = await db.from("download_grants").select("id,used").eq("order_id", a.orderId).single();
     expect(grantA).not.toBeNull();
 

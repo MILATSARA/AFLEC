@@ -19,7 +19,8 @@ const text = (formData: FormData, k: string) => String(formData.get(k) ?? "");
 
 function back(id: string | null, query: string): never {
   revalidatePath("/admin/boutique");
-  redirect(id ? `/admin/boutique/${id}?${query}` : `/admin/boutique?${query}`);
+  // Une erreur à la création ramène au formulaire vide (« nouveau »), jamais à la liste qui ne l'affiche pas.
+  redirect(`/admin/boutique/${id ?? "nouveau"}?${query}`);
 }
 
 /** Création ou modification d'un produit (le slug ne change plus une fois créé : il fait partie des liens). */
