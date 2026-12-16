@@ -52,7 +52,7 @@ export default async function LocaleLayout({
   const t = await getTranslations({ locale, namespace: "nav" });
   // Seuls les composants client ont besoin de messages : on n'envoie pas tout le JSON au navigateur.
   const all = await getMessages();
-  const clientMessages = { contact: all.contact, errors: all.errors, newsletter: all.newsletter, order: all.order, payment: all.payment, subscription: all.subscription };
+  const clientMessages = { contact: all.contact, errors: all.errors, newsletter: all.newsletter, order: all.order, payment: all.payment, subscription: all.subscription, shop: { signup: (all.shop as Record<string, unknown>)?.signup, checkout: (all.shop as Record<string, unknown>)?.checkout } };
 
   const address = { "@type": "PostalAddress", addressLocality: "Antsiranana", addressCountry: "MG" };
   const jsonLd = {

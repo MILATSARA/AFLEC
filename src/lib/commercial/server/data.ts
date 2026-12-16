@@ -56,7 +56,10 @@ export async function findQuoteByToken(token: string): Promise<QuoteBundle | nul
 export interface OrderBundle {
   order: OrderRow;
   client: ClientRow;
+  /** Lignes de forfait (livrées par lots, horloge de 5 jours). */
   items: { code: string; qty: number; unit_price_cents: number; lot_no: number; delivery_days: number; name: Json }[];
+  /** Lignes de produit numérique (livrées dès le paiement). */
+  products: { slug: string; unit_price_cents: number; title: Json }[];
   contract: (ContractRow & { lots: LotRow[] }) | null;
   invoices: InvoiceRow[];
 }
@@ -67,21 +70,26 @@ export async function getOrderBundle(id: string): Promise<OrderBundle | null> {
   if (!order || !order.client) return null;
   const { client, ...o } = order;
   const [{ data: items }, { data: contract }, { data: invoices }] = await Promise.all([
-    db.from("order_items").select("*, service:services(code,name)").eq("order_id", id).order("lot_no"),
+    db.from("order_items").select("*, service:services(code,name), product:products(slug,title)").eq("order_id", id).order("lot_no"),
     db.from("contracts").select("*, lots:contract_lots(*)").eq("order_id", id).maybeSingle(),
     db.from("invoices").select("*").eq("order_id", id).order("created_at"),
   ]);
   return {
     order: o,
     client: client as ClientRow,
-    items: (items ?? []).map((i) => ({
-      code: i.service?.code ?? "",
-      qty: i.qty,
-      unit_price_cents: i.unit_price_cents,
-      lot_no: i.lot_no,
-      delivery_days: i.delivery_days,
-      name: (i.service?.name ?? {}) as Json,
-    })),
+    items: (items ?? [])
+      .filter((i) => i.service_id !== null)
+      .map((i) => ({
+        code: i.service?.code ?? "",
+        qty: i.qty,
+        unit_price_cents: i.unit_price_cents,
+        lot_no: i.lot_no,
+        delivery_days: i.delivery_days ?? 0,
+        name: (i.service?.name ?? {}) as Json,
+      })),
+    products: (items ?? [])
+      .filter((i) => i.product_id !== null)
+      .map((i) => ({ slug: i.product?.slug ?? "", unit_price_cents: i.unit_price_cents, title: (i.product?.title ?? {}) as Json })),
     contract: contract ? { ...contract, lots: [...(contract.lots ?? [])].sort((a, b) => a.lot_no - b.lot_no) } : null,
     invoices: invoices ?? [],
   };
@@ -143,13 +151,13 @@ export async function invoicePdfData(invoiceId: string): Promise<InvoicePdfData 
   const db = createAdminClient();
   const { data: inv } = await db
     .from("invoices")
-    .select("*, client:clients(*), lines:invoice_lines(*), contract:contracts(body_snapshot, quote:quotes(number), order:orders(number)), subscription:subscriptions(number, locale)")
+    .select("*, client:clients(*), lines:invoice_lines(*), contract:contracts(body_snapshot, quote:quotes(number), order:orders(number)), order:orders(number, locale), subscription:subscriptions(number, locale)")
     .eq("id", invoiceId)
     .maybeSingle();
   if (!inv || !inv.client) return null;
   const body = (inv.contract?.body_snapshot ?? null) as unknown as ContractBody | null;
-  const locale = toLocale(body?.locale ?? inv.subscription?.locale);
-  const reference = inv.contract?.quote?.number ?? inv.contract?.order?.number ?? inv.subscription?.number ?? null;
+  const locale = toLocale(body?.locale ?? inv.subscription?.locale ?? inv.order?.locale);
+  const reference = inv.contract?.quote?.number ?? inv.contract?.order?.number ?? inv.order?.number ?? inv.subscription?.number ?? null;
   const lines = [...(inv.lines ?? [])].sort((a, b) => a.position - b.position);
   return {
     locale,

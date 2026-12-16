@@ -6,6 +6,7 @@
   "nav": {
     "home": "Accueil",
     "offers": "Offres",
+    "shop": "Boutique",
     "method": "Méthode",
     "sectors": "Secteurs",
     "work": "Réalisations",
@@ -961,6 +962,201 @@
       "plan_unavailable": "Changement impossible pour le moment.",
       "confirm": "Cochez la case pour confirmer la résiliation.",
       "error": "Une erreur est survenue. Réessayez."
+    }
+  },
+  "shop": {
+    "metaTitle": "Boutique : forfaits, produits numériques et ressources gratuites",
+    "metaDescription": "Forfaits de services, produits numériques à télécharger et ressources gratuites d'AFLEC : un seul catalogue, des prix toujours visibles.",
+    "title": "Boutique",
+    "intro": "Forfaits de services, produits numériques à télécharger et ressources gratuites : tout le catalogue d'AFLEC au même endroit.",
+    "filters": {
+      "legend": "Filtrer le catalogue",
+      "type": "Type",
+      "allTypes": "Tous les types",
+      "sector": "Secteur",
+      "allSectors": "Tous les secteurs",
+      "sort": "Trier par",
+      "search": "Rechercher",
+      "searchPlaceholder": "Titre ou description",
+      "apply": "Appliquer",
+      "reset": "Réinitialiser"
+    },
+    "types": {
+      "forfait": "Forfait de services",
+      "produit": "Produit numérique",
+      "abonnement": "Abonnement"
+    },
+    "typeFilters": {
+      "forfait": "Forfaits de services",
+      "produit": "Produits numériques",
+      "abonnement": "Abonnement"
+    },
+    "sorts": {
+      "defaut": "Par type",
+      "prix-asc": "Prix croissant",
+      "prix-desc": "Prix décroissant",
+      "nom": "Nom (A à Z)"
+    },
+    "results": "{count, plural, =0 {Aucun article} one {# article} other {# articles}}",
+    "empty": "Aucun article ne correspond à ces critères. Modifiez les filtres ou réinitialisez-les.",
+    "emptyProducts": "Les premiers produits numériques arrivent bientôt. En attendant, découvrez nos forfaits de services.",
+    "card": {
+      "free": "Gratuit",
+      "instant": "Téléchargement immédiat après paiement",
+      "freeInstant": "Téléchargement par e-mail après confirmation",
+      "delay": "Livraison sous {days} jours",
+      "languages": "Langues : {list}",
+      "view": "Voir la fiche",
+      "allSectors": "Tous secteurs",
+      "per": {
+        "mois": "par mois",
+        "trimestre": "par trimestre",
+        "an": "par an"
+      }
+    },
+    "languageNames": {
+      "fr": "français",
+      "en": "anglais",
+      "mg": "malagasy"
+    },
+    "product": {
+      "back": "Retour à la boutique",
+      "free": "Ressource gratuite",
+      "paid": "Produit numérique",
+      "languages": "Langues disponibles",
+      "includes": "Ce que vous recevez",
+      "files": "{count, plural, one {# fichier} other {# fichiers}}",
+      "instant": "Livraison immédiate : les liens de téléchargement vous sont envoyés dès que le paiement est confirmé.",
+      "requestPrice": "Demander le tarif",
+      "closed": "La vente en ligne n'est pas encore ouverte. Demandez le tarif et la disponibilité : nous revenons vers vous rapidement.",
+      "add": "Ajouter au panier",
+      "sectors": "Secteurs concernés",
+      "priceNote": "Prix en Ariary, taxes comprises le cas échéant [À COMPLÉTER : régime fiscal].",
+      "preview": "Aperçu",
+      "previewSoon": "[À COMPLÉTER : aperçu du produit]"
+    },
+    "faq": {
+      "title": "Questions fréquentes",
+      "deliveryQ": "Comment et quand puis-je télécharger ?",
+      "deliveryA": "Dès que votre paiement est confirmé, vous recevez un e-mail avec vos liens, et vous les retrouvez dans votre espace client, rubrique « Mes achats ».",
+      "limitQ": "Combien de temps les liens restent-ils valables ?",
+      "limitA": "30 jours, avec 5 téléchargements par fichier. Si un lien expire, vous pouvez en demander un nouveau (trois fois au plus).",
+      "payQ": "Comment payer ?",
+      "payA": "Par les moyens de paiement indiqués après la commande. Un paiement manuel (virement, Mobile Money) est confirmé par AFLEC avant l'envoi des fichiers.",
+      "refundQ": "Puis-je être remboursé ?",
+      "refundA": "TODO_CONTENU : politique de remboursement des produits numériques, à faire valider par un juriste avant l'ouverture de la vente en ligne.",
+      "licenceQ": "Que puis-je faire des fichiers ?",
+      "licenceA": "TODO_CONTENU : licence d'usage (usage interne, revente interdite, etc.), à faire valider par un juriste avant l'ouverture de la vente en ligne."
+    },
+    "signup": {
+      "title": "Recevoir cette ressource gratuitement",
+      "intro": "Indiquez votre adresse e-mail : nous vous envoyons un message de confirmation, puis votre lien de téléchargement.",
+      "email": "Votre adresse e-mail",
+      "consent": "J'accepte de recevoir cette ressource par e-mail et qu'AFLEC conserve mon adresse e-mail pour cette demande. Je peux demander son effacement à tout moment.",
+      "privacy": "Politique de confidentialité",
+      "submit": "Recevoir par e-mail",
+      "pending": "Envoi en cours…",
+      "sent": "Merci. Si cette adresse est valide, un e-mail de confirmation vient de vous être envoyé : cliquez sur le lien qu'il contient pour obtenir votre téléchargement. Pensez à vérifier vos courriers indésirables.",
+      "errors": {
+        "email_invalid": "Adresse e-mail invalide.",
+        "consent_required": "Le consentement est nécessaire pour recevoir la ressource.",
+        "product_invalid": "Cette ressource n'existe pas.",
+        "unavailable": "Cette ressource n'est plus disponible.",
+        "rate": "Trop de demandes depuis votre connexion. Réessayez plus tard.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "confirm": {
+      "metaTitle": "Confirmer votre demande",
+      "title": "Confirmer votre demande",
+      "intro": "Un dernier clic pour recevoir « {title} ».",
+      "button": "Confirmer et obtenir mon téléchargement",
+      "invalid": "Ce lien n'est plus valable : il a déjà été utilisé ou il n'existe pas. Redemandez la ressource depuis sa fiche.",
+      "expired": "Ce lien a expiré (7 jours). Redemandez la ressource depuis sa fiche.",
+      "toShop": "Retour à la boutique"
+    },
+    "grant": {
+      "metaTitle": "Vos téléchargements",
+      "title": "Vos téléchargements",
+      "invalid": "Ce lien n'est pas valable.",
+      "files": "Fichiers",
+      "download": "Télécharger",
+      "remaining": "{left, plural, =0 {Aucun téléchargement restant} one {# téléchargement restant} other {# téléchargements restants}} sur {max}",
+      "valid": "Valable jusqu'au {date}",
+      "expired": "Ce lien a expiré.",
+      "exhausted": "Le nombre de téléchargements autorisés est atteint.",
+      "renew": "Demander un nouveau lien",
+      "renewHelp": "Votre achat vous donne droit à un nouveau lien de 30 jours (trois fois au plus).",
+      "renewed": "Nouveau lien activé : vous pouvez télécharger de nouveau.",
+      "renewLimit": "Le nombre de renouvellements est atteint. Contactez-nous, nous vous aiderons.",
+      "renewSignup": "Pour une ressource gratuite, redemandez-la depuis sa fiche : un nouveau lien vous est envoyé par e-mail.",
+      "renewError": "Impossible de renouveler ce lien pour le moment.",
+      "contact": "Nous contacter",
+      "toShop": "Retour à la boutique"
+    },
+    "cart": {
+      "productsTitle": "Produits numériques",
+      "instant": "Téléchargement immédiat après paiement",
+      "languages": "Langues : {list}",
+      "remove": "Retirer",
+      "servicesTotal": "Forfaits",
+      "productsTotal": "Produits numériques",
+      "total": "Total",
+      "payNow": "À régler maintenant : {amount}",
+      "payNowDetail": "acompte des forfaits ({percent} %) + produits numériques en totalité, sur une seule facture",
+      "payNowProducts": "Paiement en une fois, fichiers livrés dès sa confirmation",
+      "mixedNote": "Chaque ligne suit sa livraison : les produits numériques sont livrés dès le paiement, les forfaits démarrent leur délai de 5 jours après la signature et l'acompte.",
+      "browseShop": "Voir la boutique",
+      "unavailable": "Un produit numérique de votre panier n'est plus disponible. Il a été retiré.",
+      "notPayable": "Ce produit n'est pas vendu en ligne."
+    },
+    "checkout": {
+      "title": "Commander vos produits numériques",
+      "intro": "Vous recevez vos fichiers dès que le paiement est confirmé. Aucun contrat à signer : il suffit d'accepter les conditions de vente.",
+      "summary": "Récapitulatif",
+      "total": "Total à régler : {amount}",
+      "backToCart": "Modifier mon panier",
+      "details": "Vos coordonnées",
+      "name": "Nom complet",
+      "email": "Adresse e-mail (vos liens de téléchargement y seront envoyés)",
+      "phone": "Téléphone",
+      "country": "Pays",
+      "optional": "facultatif",
+      "acceptance": "Acceptation",
+      "signerName": "Votre nom complet, pour valoir acceptation",
+      "terms": "J'ai lu et j'accepte les conditions de vente des produits numériques (remboursement et licence d'usage).",
+      "termsLink": "Voir les conditions de vente",
+      "submit": "Valider ma commande",
+      "pending": "Validation en cours…",
+      "errors": {
+        "name_required": "Indiquez votre nom (2 caractères au moins).",
+        "email_invalid": "Adresse e-mail invalide.",
+        "terms_required": "Vous devez accepter les conditions de vente.",
+        "key_invalid": "Le formulaire a expiré. Rechargez la page.",
+        "price_changed": "Le prix a changé depuis l'affichage. Vérifiez votre panier puis validez de nouveau.",
+        "empty": "Votre panier est vide.",
+        "closed": "La commande en ligne n'est pas encore ouverte.",
+        "rate": "Trop de commandes depuis votre connexion. Réessayez plus tard.",
+        "generic": "Une erreur est survenue. Réessayez."
+      }
+    },
+    "tracking": {
+      "amountDue": "Montant à régler : {amount}. Vos fichiers vous sont envoyés dès que le paiement est confirmé.",
+      "files": "Vos fichiers",
+      "pending": "Vos fichiers seront disponibles dès la confirmation du paiement. Cette page se met à jour toute seule : revenez la consulter.",
+      "ready": "Votre paiement est confirmé : vos fichiers sont prêts.",
+      "open": "Ouvrir mon téléchargement",
+      "digital": "Produits numériques",
+      "statusPending": "En attente de paiement",
+      "bookmark": "Conservez cette page : elle vous redonne vos fichiers dès que le paiement est confirmé.",
+      "invoice": "Télécharger la facture (PDF)"
+    },
+    "purchases": {
+      "title": "Mes achats",
+      "empty": "Aucun achat pour le moment. Vos produits numériques apparaissent ici dès la confirmation du paiement.",
+      "order": "Commande {number}",
+      "download": "Télécharger",
+      "open": "Gérer mes téléchargements"
     }
   }
 }

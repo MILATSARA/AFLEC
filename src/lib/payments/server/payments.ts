@@ -17,6 +17,7 @@ import {
 import { availableMethods, type MobileOperator } from "../config";
 import { checkProof, type ProofCheck } from "../proof";
 import { getPaymentSettings } from "./settings";
+import { deliverPaidProducts } from "@/lib/shop/server/delivery";
 
 export const PROOF_BUCKET = "payment-proofs";
 
@@ -217,6 +218,9 @@ export async function afterPaymentConfirmed(paymentId: string, actor: string): P
   const remaining = inv.total_cents - (paid ?? []).reduce((s, x) => s + x.amount_cents, 0);
   const settled = inv.status === "payee" || remaining <= 0;
   const reference = body?.reference ?? inv.number;
+
+  // Produits numériques de la commande : livrés dès que la facture est soldée (idempotent, ne lève jamais).
+  if (settled) await deliverPaidProducts(inv.id);
 
   if (inv.kind === "abonnement" && settled && inv.subscription) {
     // Abonnement : période accordée par la base ; le client reçoit la date de fin et, après un retard, la reprise.

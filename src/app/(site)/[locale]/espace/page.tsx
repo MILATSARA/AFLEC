@@ -11,6 +11,9 @@ import { loadDashboard, type DashLot } from "@/lib/portal/server/dashboard";
 import { SubmitButton } from "@/components/SubmitButton";
 import { SubscriptionCard } from "@/components/SubscriptionCard";
 import { loadClientSubscriptions, plansToSwitchTo } from "@/lib/subscriptions/server/data";
+import { grantPageUrl } from "@/lib/shop/products";
+import { listPurchases } from "@/lib/shop/server/grants";
+import { grantTokenFor } from "@/lib/shop/server/tokens";
 import { postMessageAction, requestCorrectionAction, signOutAction, validateLotAction } from "./actions";
 
 export const dynamic = "force-dynamic";
@@ -42,11 +45,13 @@ export default async function EspacePage({
   setRequestLocale(locale);
   const t = await getTranslations({ locale, namespace: "portal" });
   const ts = await getTranslations({ locale, namespace: "subscription" });
+  const tp = await getTranslations({ locale, namespace: "shop" });
 
   const session = await getClientSession();
   if (!session) redirect(`/${locale}/espace/connexion`);
   const data = await loadDashboard(session);
   const subscriptions = await loadClientSubscriptions(session);
+  const purchases = await listPurchases(session.db);
   const switchPlans = await Promise.all(subscriptions.map((b) => plansToSwitchTo(b.plan.id)));
   const flashKey = flash && FLASH.has(flash) ? flash : null;
 
@@ -165,6 +170,47 @@ export default async function EspacePage({
           ))}
         </section>
       ) : null}
+
+      <section aria-labelledby="purchases" className="mt-10">
+        <h2 id="purchases" className="text-2xl font-semibold">{tp("purchases.title")}</h2>
+        {purchases.length === 0 ? (
+          <p className="mt-2 text-muted">{tp("purchases.empty")}</p>
+        ) : (
+          <div className="mt-3 space-y-4">
+            {purchases.map((o) => (
+              <div key={o.orderNumber} className="rounded border border-line bg-white p-4">
+                <h3 className="font-semibold">{tp("purchases.order", { number: o.orderNumber })}</h3>
+                <ul className="mt-2 space-y-3">
+                  {o.grants.map((g) => (
+                    <li key={g.id}>
+                      <p className="font-medium">{pickLabel(g.title, locale)}</p>
+                      <p className="text-sm text-muted">
+                        {tp("grant.valid", { date: formatDate(g.expiresAt, locale) })} · {tp("grant.remaining", { left: Math.max(g.maxDownloads - g.used, 0), max: g.maxDownloads })}
+                      </p>
+                      {g.state === "ok" ? (
+                        <ul className="mt-1 flex flex-wrap gap-2">
+                          {g.files.map((f, i) => (
+                            <li key={f.path}>
+                              <a className="inline-flex min-h-11 items-center rounded border border-ink px-3 py-1 text-sm font-semibold" href={`/api/espace/telechargement/${g.id}?f=${i}`}>
+                                {tp("purchases.download")} : {f.name}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="mt-1 text-sm">
+                          {g.state === "expired" ? tp("grant.expired") : tp("grant.exhausted")}{" "}
+                          <a className="underline" href={grantPageUrl("", locale, g.id, grantTokenFor(g.id))}>{tp("purchases.open")}</a>
+                        </p>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
 
       <section aria-labelledby="invoices" className="mt-10">
         <h2 id="invoices" className="text-2xl font-semibold">{t("invoices")}</h2>
